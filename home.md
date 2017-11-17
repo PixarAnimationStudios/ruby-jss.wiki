@@ -6,4 +6,6 @@ Welcome to the ruby-jss wiki!
 
 [Scripts](scripts) - Full on scripts that use ruby-jss. Might need some modification to work in your environment.
 
-For more info and live QnA, check out the [#jss-api](https://macadmins.slack.com/messages/C0EP2SNJX/) and [#ruby](https://macadmins.slack.com/messages/C067VRKMY/) channels in the Macadmins Slack workspace.
+For more info and live QnA, check out the
+[#jss-api](https://macadmins.slack.com/messages/C0EP2SNJX/) and
+[#ruby](https://macadmins.slack.com/messages/C067VRKMY/) channels in the Macadmins Slack workspace.
