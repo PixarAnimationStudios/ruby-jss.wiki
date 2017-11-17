@@ -1,0 +1,9 @@
+Welcome to the ruby-jss wiki!
+
+[Tidbits](tidbits) - General thoughts, experiences, and wisdom about using ruby-jss
+
+[Code Samples](code_samples) - short snippets of code showing real-life usage examples
+
+[Scripts] - Full on scripts that use ruby-jss. Might need some modification to work in your environment.
+
+For more info and live QnA, check out the [#jss-api](https://macadmins.slack.com/messages/C0EP2SNJX/) and [#ruby](https://macadmins.slack.com/messages/C067VRKMY/) channels in the Macadmins Slack workspace.
