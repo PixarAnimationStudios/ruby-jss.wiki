@@ -1,4 +1,6 @@
-Welcome to the ruby-jss wiki!
+# Welcome to the ruby-jss wiki!
+
+This is a repository of shared info about ruby-jss. Please feel free to contribute!
 
 [Tidbits](tidbits) - General thoughts, experiences, and wisdom about using ruby-jss
 
