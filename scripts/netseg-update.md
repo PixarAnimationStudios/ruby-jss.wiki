@@ -1,3 +1,4 @@
+```ruby
 #!/usr/bin/ruby
 
 ### Copyright 2017 Pixar
@@ -384,3 +385,4 @@ rescue
   puts 'Backtrace:' if debug
   puts $ERROR_POSITION if debug
 end
+```
