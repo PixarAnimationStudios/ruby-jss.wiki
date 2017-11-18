@@ -12,4 +12,4 @@ For full documentation, auto-generated from the source code, see [RubyDoc.info](
 
 For more info and live chat, check out the
 [#jss-api](https://macadmins.slack.com/messages/C0EP2SNJX/) and
-[#ruby](https://macadmins.slack.com/messages/C067VRKMY/) channels in the Macadmins Slack workspace.
+[#ruby](https://macadmins.slack.com/messages/C067VRKMY/) channels in the MacAdmins Slack workspace.
