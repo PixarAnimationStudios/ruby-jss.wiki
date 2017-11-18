@@ -8,6 +8,8 @@ This is a repository of shared info about ruby-jss. Please feel free to contribu
 
 [Scripts](scripts) - Full on scripts that use ruby-jss. Might need some modification to work in your environment.
 
-For more info and live QnA, check out the
+For full documentation, auto-generated from the source code, see [RubyDoc.info](http://www.rubydoc.info/gems/ruby-jss)
+
+For more info and live chat, check out the
 [#jss-api](https://macadmins.slack.com/messages/C0EP2SNJX/) and
 [#ruby](https://macadmins.slack.com/messages/C067VRKMY/) channels in the Macadmins Slack workspace.
