@@ -6,7 +6,7 @@ Please feel free to contribute! Just add a page, then link to it from one of the
 
 [Tidbits](tidbits) - General thoughts, experiences, and wisdom about using ruby-jss
 
-[Code Samples](code_samples) - short snippets of code showing real-life usage examples
+[Code Samples](code-samples) - short snippets of code showing real-life usage examples
 
 [Scripts](scripts) - Full on scripts that use ruby-jss. Might need some modification to work in your environment.
 
