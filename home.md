@@ -1,6 +1,8 @@
 # Welcome to the ruby-jss wiki!
 
-This is a repository of shared info about ruby-jss. Please feel free to contribute!
+This is a repository of shared info about ruby-jss. 
+
+Please feel free to contribute! Just add a page, then link to it from one of these pages:
 
 [Tidbits](tidbits) - General thoughts, experiences, and wisdom about using ruby-jss
 
