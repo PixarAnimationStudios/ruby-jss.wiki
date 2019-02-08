@@ -10,7 +10,6 @@ You may need to add more connection settings (e.g. port, ssl_version) for your e
 ```ruby
 #!/usr/bin/ruby
 require 'ruby-jss'
-require 'csv'
 
 JSS_SERVER = 'myjss.myplace.org'
 JSS_USER = 'reportUser'
@@ -20,14 +19,24 @@ OUTFILE = '/tmp/adv_search_results.csv'
 
 JSS.api.connect server: JSS_SERVER, user: JSS_SERVER, pw: :prompt
 
-search_results = JSS::AdvancedComputerSearch.fetch(name: ADV_SEARCH_NAME).search_results
+search = JSS::AdvancedComputerSearch.fetch(name: ADV_SEARCH_NAME)
+
+search.export OUTFILE # format defaults to CSV
+
+# That's it!
+
+# For an example of using ruby's CSV library yourself:
+
+require 'csv'
+
+search_results = search.search_results
 
 fields = search_results.sample.keys
 
 CSV.open(OUTFILE, "wb") do |csv|
   csv << fields
   search_results.each do |result| 
-   csv << result.values
+    csv << result.values
   end
 end
 ```
