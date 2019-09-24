@@ -1,6 +1,6 @@
 # Welcome to the ruby-jss wiki!
 
-This is a repository of shared info about ruby-jss. 
+This is a repository of shared info about ruby-jss.
 
 Please feel free to contribute! Just add a page, then link to it from one of these pages:
 
@@ -10,8 +10,10 @@ Please feel free to contribute! Just add a page, then link to it from one of the
 
 [Scripts](scripts) - Full on scripts that use ruby-jss. Might need some modification to work in your environment.
 
+[JNUC 2019 Interactive Lab](JNUC-2019)
+
 For full documentation, auto-generated from the source code, see [RubyDoc.info](http://www.rubydoc.info/gems/ruby-jss)
 
 For more info and live chat, check out the
-[#jss-api](https://macadmins.slack.com/messages/C0EP2SNJX/) and
+[#jamf-api](https://macadmins.slack.com/messages/C0EP2SNJX/) and
 [#ruby](https://macadmins.slack.com/messages/C067VRKMY/) channels in the MacAdmins Slack workspace.
