@@ -10,7 +10,7 @@ Please feel free to contribute! Just add a page, then link to it from one of the
 
 [Scripts](scripts) - Full on scripts that use ruby-jss. Might need some modification to work in your environment.
 
-[JNUC 2019 Interactive Lab](JNUC-2019)
+[JNUC 2019 Interactive Lab](JNUC-2019) - Info and links for lab participants
 
 For full documentation, auto-generated from the source code, see [RubyDoc.info](http://www.rubydoc.info/gems/ruby-jss)
 
