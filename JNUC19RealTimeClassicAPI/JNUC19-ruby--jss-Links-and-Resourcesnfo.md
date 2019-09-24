@@ -1,6 +1,4 @@
-# Hands On, Real-time Classic API Using ruby-jss
-
-## Links and Resources
+Online info about ruby-jss, and Ruby programming.
 
 ### ruby-jss
 ----
