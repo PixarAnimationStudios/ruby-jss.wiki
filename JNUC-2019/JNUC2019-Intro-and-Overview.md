@@ -58,11 +58,13 @@ When using ruby-jss, you don't have to worry about the details of the connection
 
  Ruby's syntax may be a bit different from bash, but it isn't hard to learn, especially when you have API tasks to automate.
 
- Not only will it be easier to write programs to automate repeated tasks, you can also use ruby-jss with Interactive Ruby, a.k.a. `irb` to act as a sort of 'shell' to your Jamf Pro server, allowing you to easily perform on-off tasks using the Classic API
+ Not only will it be easier to write programs to automate repeated tasks, you can also use ruby-jss with Interactive Ruby, a.k.a. `irb` to act as a sort of live 'shell' to your Jamf Pro server.
 
-## Today's Lab
+ This allows you to easily perform all sorts of one-off tasks using the Classic API in real-time.
 
-Today we're going to do just that.
+## The JNUC Interactive Lab
+
+In the 2019 JNUC interactive lab *Hands on, Real-time Classic API Using ruby-jss* we're going to do just that.
 
 We'll use `irb` and ruby-jss to connect to a Jamf Pro server and do things in realtime.
 
@@ -84,14 +86,14 @@ Here's what we'll cover:
   - updating extension attribute values
   - disabling all policies RIGHT NOW!!
   - ...
-* security considerations
-* QuickLook at the documentation, and how to read it.
-
-
+* a quick look at the documentation, and how to read it.
 
 More advanced stuff we won't cover in the lab, but should be mentioned:
 
 * Client-side coding
-* Scoping
-* Group and Search criteria
+* Scoping & Scope objects
+* Criteria & Criterion objects
 * Multiple simultaneous API connections
+* security considerations
+* The Jamf Pro API
+* Server Clustering
