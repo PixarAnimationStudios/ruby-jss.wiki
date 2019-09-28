@@ -88,7 +88,7 @@ Here's what we'll cover:
   - ...
 * a quick look at the documentation, and how to read it.
 
-More advanced stuff we won't cover in the lab, but should be mentioned:
+More advanced stuff we won't cover in the lab, but will be mentioned:
 
 * Client-side coding
 * Scoping & Scope objects
