@@ -1,3 +1,33 @@
+<!-- TOC -->
+
+- [Hands On, Real-time Classic API Using ruby-jss](#hands-on-real-time-classic-api-using-ruby-jss)
+  - [Lab Session Contents](#lab-session-contents)
+    - [installing ruby-jss and launching irb](#installing-ruby-jss-and-launching-irb)
+    - [ruby basics](#ruby-basics)
+      - [Methods](#methods)
+      - [Variables, & Constants](#variables--constants)
+      - [Strings](#strings)
+      - [Collections: Arrays & Hashes](#collections-arrays--hashes)
+      - [Iterators](#iterators)
+      - [Symbols](#symbols)
+      - [Nil and Truth](#nil-and-truth)
+    - [ruby-jss basics](#ruby-jss-basics)
+      - [connecting to the Classic API](#connecting-to-the-classic-api)
+      - [Listing objects](#listing-objects)
+        - [Cached lists & refreshing](#cached-lists--refreshing)
+      - [Fetching objects](#fetching-objects)
+      - [changing and updating objects](#changing-and-updating-objects)
+      - [creating objects](#creating-objects)
+      - [deleting objects](#deleting-objects)
+    - [Real-life examples](#real-life-examples)
+      - [updating extension attribute values](#updating-extension-attribute-values)
+      - [disabling all policies RIGHT NOW!](#disabling-all-policies-right-now)
+    - [Creating an executable script](#creating-an-executable-script)
+    - [Documentation](#documentation)
+    - [Advanced ruby-jss](#advanced-ruby-jss)
+
+<!-- /TOC -->
+
 # Hands On, Real-time Classic API Using ruby-jss
 
 ## Lab Session Contents
@@ -489,17 +519,20 @@ a_computer.usage_logs
 
 These are just a tiny sample of the data available in these objects.
 
-#### changing and updating objects
-#### creating objects
-#### deleting objects
+#### Changing and updating objects
+#### Creating objects
+#### Deleting objects
 
-### Real-life examples
-#### updating extension attribute values
-#### disabling all policies RIGHT NOW!
+### Real-life real-time examples
+#### Updating extension attribute values
+
+#### Disabling all policies RIGHT NOW!
 
 ### Creating an executable script
 
 ### Documentation
+
+The full documentation for ruby-jss is available at
 
 ### Advanced ruby-jss
 
