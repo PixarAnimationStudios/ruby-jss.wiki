@@ -49,10 +49,14 @@ Feel free to have it open during the lab to help you follow along, and come back
   xcode-select --install
   sudo gem install ruby-jss --bindir /usr/local/bin
   ```
-  - Sam introduces himself, and Dev. Relations
-  - Sam talks a little about ruby-jss, introduces Chris
-  - Chris introduces himself, gives short history of ruby-jss
   - The link to this page is shown
+
+  - Sam introduces himself, and Dev. Relations
+
+  - Sam talks a little about ruby-jss, introduces Chris
+
+  - Chris introduces himself, gives short history of ruby-jss
+
 
 - Slide 2: Lab Objectives
   - Hands-on experience with the Classic API using ruby-jss and irb as a live 'shell' to a JSS
@@ -79,7 +83,7 @@ Feel free to have it open during the lab to help you follow along, and come back
 
 - We're going to jump right in and do realtime things with a live JSS.
 
-- These tasks are definittely contrived, but will hopefully give you an idea of the possibilities.
+- These tasks are definitely contrived, but will hopefully give you an idea of the possibilities.
 
 - I do these kinds of one-off tasks frequently. In my world, they mostly have to do with moving data between Jamf Pro and our LDAP server.
 
