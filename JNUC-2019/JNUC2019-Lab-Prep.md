@@ -28,6 +28,9 @@ code and see the results in realtime. We'll be using irb for most of the lab.
 The [Links and Resources](JNUC2019-Links-and-Resources) page lists some useful online tutorials and ruby references to get you
 started with ruby and irb.
 
+Particularly appropriate for this lab, my JNUC 2016 presentation 'Alleviating the Apprehension of Coding in Ruby' is [available online](https://www.youtube.com/watch?v=aUyzu5-zkcM).
+That presentation was more focused on the ruby language, while this lab is more focused on ruby-jss itself.
+
 You're also welcome to join the [#ruby channel in the worldwide MacAdmins Slack Workspace](https://macadmins.slack.com/messages/C067VRKMY) where
 you can ask questions and learn more about ruby from those who use it.
 

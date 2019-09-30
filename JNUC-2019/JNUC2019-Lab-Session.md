@@ -1,30 +1,34 @@
-<!-- TOC -->
+<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Hands On, Real-time Classic API Using ruby-jss](#hands-on-real-time-classic-api-using-ruby-jss)
-  - [Lab Session Contents](#lab-session-contents)
-    - [installing ruby-jss and launching irb](#installing-ruby-jss-and-launching-irb)
-    - [ruby basics](#ruby-basics)
-      - [Methods](#methods)
-      - [Variables, & Constants](#variables--constants)
-      - [Strings](#strings)
-      - [Collections: Arrays & Hashes](#collections-arrays--hashes)
-      - [Iterators](#iterators)
-      - [Symbols](#symbols)
-      - [Nil and Truth](#nil-and-truth)
-    - [ruby-jss basics](#ruby-jss-basics)
-      - [connecting to the Classic API](#connecting-to-the-classic-api)
-      - [Listing objects](#listing-objects)
-        - [Cached lists & refreshing](#cached-lists--refreshing)
-      - [Fetching objects](#fetching-objects)
-      - [changing and updating objects](#changing-and-updating-objects)
-      - [creating objects](#creating-objects)
-      - [deleting objects](#deleting-objects)
-    - [Real-life examples](#real-life-examples)
-      - [updating extension attribute values](#updating-extension-attribute-values)
-      - [disabling all policies RIGHT NOW!](#disabling-all-policies-right-now)
-    - [Creating an executable script](#creating-an-executable-script)
-    - [Documentation](#documentation)
-    - [Advanced ruby-jss](#advanced-ruby-jss)
+	- [Lab Session Contents](#lab-session-contents)
+		- [Intro](#intro)
+		- [Launching irb, loading ruby-jss](#launching-irb-loading-ruby-jss)
+			- [connecting to the Classic API](#connecting-to-the-classic-api)
+		- [Working with API objects](#working-with-api-objects)
+			- [Listing API objects](#listing-api-objects)
+			- [Ruby-basics: Collections & Symbols](#ruby-basics-collections-symbols)
+			- [Symbols](#symbols)
+			- [More API object listing](#more-api-object-listing)
+			- [Ruby Basics: Iterators](#ruby-basics-iterators)
+				- [Cached lists & refreshing](#cached-lists-refreshing)
+			- [Fetching objects](#fetching-objects)
+			- [Changing and updating objects](#changing-and-updating-objects)
+			- [Creating objects](#creating-objects)
+			- [Deleting objects](#deleting-objects)
+		- [Real-life real-time examples](#real-life-real-time-examples)
+			- [Updating extension attribute values](#updating-extension-attribute-values)
+			- [Disabling all policies RIGHT NOW!](#disabling-all-policies-right-now)
+		- [Creating an executable script](#creating-an-executable-script)
+		- [Documentation](#documentation)
+		- [Advanced ruby-jss](#advanced-ruby-jss)
+		- [ruby basics](#ruby-basics)
+			- [Methods](#methods)
+			- [Variables, & Constants](#variables-constants)
+			- [Strings](#strings)
+			- [Collections: Arrays & Hashes](#collections-arrays-hashes)
+			- [Symbols](#symbols)
+			- [Nil and Truth](#nil-and-truth)
 
 <!-- /TOC -->
 
@@ -32,127 +36,166 @@
 
 ## Lab Session Contents
 
-
-### installing ruby-jss and launching irb
-
-Hopefully you've installed ruby-jss on your computers already. If not, enter these commands in a terminal window:
-
-     xcode-select --install
-     sudo gem install ruby-jss --bindir /usr/local/bin
-
-Once its installed, lets fire up `irb` in a terminal window. Just type `irb` and hit return.
-
-`irb` stands for Interactive Ruby - its a realtime ruby interpreter - you can type ruby code into it just like you type bash code into a shell.
-
-When you enter a line of ruby code into irb, it always displays the 'return value' of what you typed, after a `=> `
-
-The default prompt for irb usually looks something like this: `irb(main):001:0> ` where 001 is the line number.
-
-For clarity, in this document, the irb examples will use `:>` as the prompt
+Since this is an interactive lab, and not a presentation, there aren't many slides.
+This page is the basic script or playbook for the session.
+Feel free to have it open during the lab to help you follow along, and come back afterwards for reference.
 
 
-### ruby basics
+### Intro
 
-Before we get into ruby-jss, lets cover just a few basics of using ruby itself.
-Follow along in your irb window as we explore some ruby basics.
+- Slide 1:  Introductions
+  - get ruby-jss installed during rest of intro
+  ```
+  xcode-select --install
+  sudo gem install ruby-jss --bindir /usr/local/bin
+  ```
+  - Sam introduces himself, and Dev. Relations
+  - Sam talks a little about ruby-jss, introduces Chris
+  - Chris introduces himself, gives short history of ruby-jss
+  - The link to this page is shown
 
-#### Methods
+- Slide 2: Lab Objectives
+  - Hands-on experience with the Classic API using ruby-jss and irb as a live 'shell' to a JSS
+  - Write an executable script automating an API task
+  - Documentation overview & Online resources
 
-A 'method' is just a function - a command that you send to ruby, or some object in ruby, that executes some code.
+- Slide 3: Agenda (only top-level items on slide)
+  - Launching irb, connecting to the Classic API
+  - Realtime tasks
+    - A report of all managed, but unsupervised iPads whose user's also have a mac
+      - API object lists, and the `all*` methods
+    - Changing an extension attribute for all computers in a group
+      - Fetching objects
+      - Working with group objects
+      - Working with computer objects
+      - Working with extension attributes
+  - Real life example
+    - Disable all policies NOW! (but remember which ones we disabled)
+  - Scripted task
+    - Update static computer group from text file
+  - Advanced ruby-jss
+  - Documentation & Resources
+  - Q & A
 
-To call a method on ruby itself, you just type it, like `puts`  which is short for 'put string' - it prints a
-string followed by a newline to stdout .
+- We're going to jump right in and do realtime things with a live JSS.
 
-```
-:>  puts 'Hi There'
-Hi There
-=> nil
-```
+- These tasks are definittely contrived, but will hopefully give you an idea of the possibilities.
+
+- I do these kinds of one-off tasks frequently. In my world, they mostly have to do with moving data between Jamf Pro and our LDAP server.
 
 
-To call a method on an object, attach it to the object with a dot.
-The 'class' method returns the class of an object, what kind of a thing it is.
+### Launching irb, loading ruby-jss
 
-```
-:> 'Hi There'.class
-=> String
-```
+- Slide 4 "Launching `irb` & Connecting to the Classic API"
+- Switch to Terminal session
+-  run `irb`
 
-Methods _always_ return a value, though sometimes the return value doesn't matter. For example, `puts` always returns nil (more on nil later)
-because the point of `puts` is what it _does_ not what it _returns_. However, the point of the `class` method is what it returns.
 
-#### Variables, & Constants
+**A little about irb**
 
-Local variables are always lower-case alphanumerics, can include undescores, and cannot start with a number.
-They are usually in `snake_case`. They are assigned with `=`
+- `irb` stands for Interactive Ruby - its a realtime ruby interpreter - you can type ruby code into it just like you type bash code into a shell.
 
-```
-:> a_variable = 'A String'
-  => "A String"
-```
+- When you enter a line of ruby code into irb, it always displays the 'return value' of what you typed, after a `=> `
 
-Constants must start with an uppercase letter, and are usually in SCREAMING_SNAKE_CASE. They are usually stored inside 'modules' or 'classes'
+- The default prompt for irb usually looks something like this: `irb(main):001:0> ` where 001 is the line number.
 
-Here's the constant `PI` from the built-in module `Math`
+- If you're reading along, for clarity in this document, the irb examples will use `:>` as the prompt, and lots of the return values will be omitted.
 
-```
-:>  Math::PI
-=> 3.141592653589793
-```
+**require ruby-jss**
 
-Ruby has other kinds of variables that are beyond the scope of this lab.
-
-#### Strings
-
-A quick note about defining and working with Strings: They work very similarly to how they work in bash.
-
-When you use single-quotes, none of the characters inside are treated as special, the string is literally what's between the single-quotes
+- Once you're in irb, you have to tell ruby that you want to use ruby-jss. Do that with
 
 ```
-:> oneliner = 'This string is \n one line'
-=> "This string is \\n one line"
-
-:> puts oneliner
-This string is \n one line
-  => nil
+:> require 'ruby-jss'
+=> true
 ```
 
-When you use double-quotes, special things can happen. For example, `\n` is interpreted as a newline.
+- Don't worry if you ever `require` something and it returns `false` - that just means that the thing you are requiring has already been required.
+
+- Once ruby-jss has been required, ruby is now aware of a module called `JSS` which contains all of the ruby-jss.
+
+- While we're requiring, lets do this
 
 ```
-:> twoliner = "This string is\ntwo lines"
-=> "This string is\ntwo lines"
-
-:> puts twoliner
-This string is
-two lines
-=> nil
+:> require 'pp'
+=> true
 ```
 
-More importantly, inside double-quotes, you can do 'String interpolation', embedding variables and other values within the string,
-like bash does.
-With bash, you use `${variable}` and the {}'s are usually optional.
-In ruby, you do it with `#{variable}` and the {}'s  are required.
+pp is the 'Pretty Print' library, and it allows us to print out ruby objects in irb in a more readable format.
+
+#### connecting to the Classic API
 
 ```
-:> puts "The variable 'oneliner' contains: #{oneliner}"
-The variable 'oneliner' contains: This string is \n one line
-=> nil
+:> JSS.api.connect server: 'someserver.jamfcloud.com', user: 'api_user', pw: :prompt
+Enter the password for JSS user api_user@someserver.jamfcloud.com:
+=> "someserver.jamfcloud.com"
 ```
 
-And is isn't just variables that work inside the `#{}` - any ruby expression will work.
+Here's what we did:
+- The JSS module has a method (function) `api` that returns the default APIConnection
+- The APIConnection has a method `connect` that takes the parameters needed to connect to the server
+- We call that method with the server name, user name, and we tell it to prompt us for the password
+  - If you know the password, you can pass it directly, in quotes. Just beware of security issues.
+- If the password is correct, the connection is made, and the `connect` method returns the server name.
+
+### Working with API objects
+
+- You probably already think about the stuff in you JSS as 'objects' - things like Computers, Mobile Devices, Policies, Packages, Scripts, Profiles, and so on.
+
+- The API also presents those things as objects, and so does ruby-jss.
+
+- In ruby, objects are defined in 'classes'  - a class is a kind of object.
+
+- The JSS module contains classes representing most of the kinds of objects in the JSS
+
+- To refer to them, append them to the module name with two colons
 
 ```
-:> puts "The value in the variable 'oneliner' is a #{oneliner.class}"
-The value in the variable 'oneliner' is a String
-=> nil
+:> JSS::Computer
+=> JSS::Computer
+
+:> JSS::Policy
+=> JSS::Policy
 ```
 
-#### Collections: Arrays & Hashes
+The first thing you'll want to use them for is to ask the API for a list of all of the objects of each class
 
-Lots of the data that you deal with in the API is in collections, either Arrays or Hashes, and often Arrays OF Hashes.
+#### Listing API objects
 
-Array: an ordered group of values, accessed by their numeric, zero-based index. Values can be any kind of object.
+- These classses have methods (functions) that can retrieve lists of the individual objects in the JSS:-
+
+```
+:> JSS::Policy.all
+=> [lots of stuff]
+```
+
+That's kinda hard to read, so lets use pretty-print!
+
+```
+:> pp JSS::Policy.all ;0
+[lots of more readable stuff]
+=> 0
+```
+
+- Whats up with the `;0` at the end?
+  Because of how irb works, after we pretty-print the result of `JSS::Policy.all`, irb spits it out to the screen again, not pretty-printed. When the thing we're looking at is big, we'd have to scroll back up to see even the end of the pretty-printed version. The `;0` prevents that.
+
+- As you can see, the `.all` method returns an Array of Hashes, one for each policy. Each Hash contains the policy's :id and :name
+
+#### Ruby-basics: Collections & Symbols
+
+- A 'collection' is a kind of object that holds zero or more other objects.
+
+- Most programming languages have at least one kind of collection
+
+- Ruby has several, we'll look at two
+
+**Arrays**
+- An array is an ordered list of values
+- The values can be any kind of object
+- You define them comma-separated in square-brackets
+- You access the values by their numeric, zero-based index, in square-brackets
+
 ```
 :> my_array = ['a String', 12, 3.1415]
 => ["a String", 12, 3.1415]
@@ -162,9 +205,6 @@ Array: an ordered group of values, accessed by their numeric, zero-based index. 
 
 :> my_array[2]
 => 3.1415
-
-:> my_array[6]
-=> nil
 
 :> my_array.last
 => 3.1415
@@ -176,7 +216,13 @@ Array: an ordered group of values, accessed by their numeric, zero-based index. 
 => ["a new String", 12, 3.1415]
 ```
 
-Hash: a group of key-value pairs, values are accessed by their key. Keys and values can be any kind of object, but keys are unique within the hash.
+**Hashes**
+- A Hash is a group of key-value pairs
+- The values and the keys can be any kind of object
+  - keys are unique within a Hash
+- You define them comma-separated in curly-braces
+- You access the values by their keys, in square-brackets
+- In other languages called: dicts, records, assocaiative arrays, objects, etc
 
 ```
 :> my_hash = { 'name' => 'Herman', 'address' => '1313 Mockingbird Lane' }
@@ -195,45 +241,150 @@ Hash: a group of key-value pairs, values are accessed by their key. Keys and val
 => {"name"=>"Herman", "address"=>"1313 Mockingbird Lane", "city"=>"Mockingbird Heights"}
 ```
 
-Arrays and Hashes have LOTS of useful methods, please check out the documentation for them when you have a chance.
-For now, we'll look at some special ones called Iterators.
+- Arrays and Hashes have LOTS of useful methods, please check out the documentation for them when you have a chance.
 
-#### Iterators
+#### Symbols
 
-While ruby has for-loops, they aren't used often, iterators are used instead.
+- As you saw, the `.all` method for `JSS::Policy` returned an Array full of Hashes.  The keys in those hashes aren't quoted like strings, they start with a colon.
 
-Iterators are methods that loop through ('iterate over') the items in a collection, executing a block code on each of item.
+- Those are 'Symbols'. They are sort of like strings, but not really - you can think of them as 'labels'
 
-There are lots of iterators, we will look at three.
+- When used appropriately they are far more computationally efficient than strings
 
-The most common and general purpose is:
+- The most common use for them is as Hash keys, in fact its so common there's a shortcut
+
+```
+:> new_hash = { :key1 => 'string1', :key2 => 'string2' }
+=> {:key1=>"string1", :key2=>"string2"}
+
+:> new_hash = { key1: 'string1', key2: 'string2' }
+=> {:key1=>"string1", :key2=>"string2"}
+```
+
+- Back to ruby-jss
+
+#### More API object listing
+
+- The list-info for Policies is just the names and ids of all the policies
+
+- Every kinds of object has at least name and id, some have more
+
+```
+:>  pp JSS::ComputerGroup.all ;0
+[lots of readable stuff]
+=> 0
+```
+- Groups have an `:is_smart` key
+
+```
+:>  pp JSS::MobileDevice.all ;0
+[lots of readable stuff]
+=> 0
+```
+- Mobile Devices (and Computers) have even more useful info
+  - including other unique identifiers like serial number
+
+- Sometimes you just want an array of names, or serial numbers or whatever, not the whole hash for each object
+
+- ruby-jss can help with that
+
+```
+:>  pp JSS::Computer.all_serial_numbers ;0
+[lots of readable stuff]
+=> 0
+
+:>  pp JSS::Policy.all_names ;0
+[lots of readable stuff]
+=> 0
+
+:>  pp JSS::MobileDevice.all_ipads ;0
+[lots of readable stuff]
+=> 0
+```
+
+#### Ruby Basics: Iterators
+
+- When we have an array or hash, we'll almost certainly need to loop thru its items at some point.
+
+- While ruby has for-loops, they aren't used often, iterators are used instead.
+
+- Iterators are methods that loop through ('iterate over') the items in a collection, executing a block code on each of item.
+
+- There are lots of iterators, we will look at two.
 
 **each**
 
-The `each` method just passes each item of the collection into one or two variables used in your block of code and then executes the block.
+- The most common and general purpose is `each`
 
-The code block starts with the word 'do' followed by a pair of vertical pipes containing the variables to use.
-Below that are the lines of your code block. The block is ended by the word 'end' on a line by itself.
+- It passes each item of the collection into one or two variables used in your block of code and then executes the block.
+
+- The code block starts with the word 'do' followed by a pair of vertical pipes containing the variables to use, and ends with the word 'end'.  In between are the lines of your code that use the variables.
+
+- Lets loop through the array of all computers and fill another array with the id numbers of those that are managed
+
+- first make an empty array to hold the ids
 
 ```
-:> my_array.each do |item|
-:> puts item.class
-:> end
-String
-Fixnum
-Float
-=> ["a new String", 12, 3.1415]
-
-:> my_hash.each do |key, val|
-:> puts "#{key} is: #{val}"
-:> end
-name is: Herman
-address is: 1313 Mockingbird Lane
-city is: Mockingbird Heights
-=> {"name"=>"Herman", "address"=>"1313 Mockingbird Lane", "city"=>"Mockingbird Heights"}
+:> managed_comp_ids = []
+=> []
 ```
 
-You can also use curly braces instead of 'do' and 'end'. This is preferred if your code block is only one line long:
+ - then start our loop through `JSS::Computer.all` using `each`
+
+ - Each item of the array is a hash, which will be put into the variable `comp_hash` each time through the loop
+
+```
+:> JSS::Computer.all.each do |comp_hash|
+:>
+```
+
+- irb knows we opened a code block with `do` and is waiting for the contents of the block
+
+- this line skips those that aren't managed, going to the next one in the array
+
+```
+:> next unless comp_hash[:managed]
+:>
+```
+
+- This line appends the id to our new array
+
+```
+:> managed_comp_ids << comp_hash[:id]
+:>
+```
+
+- and this ends the loop, the zero is for nicer output
+
+```
+:> end ;0
+=> 0
+```
+
+- now just type `managed_comp_ids` and irb will show us the new array
+
+- the whole loop looks like this
+
+
+```
+managed_comp_ids = []
+JSS::Computer.all.each do |comp_hash|
+  next unless comp_hash[:man
+  managed_comp_ids << comp_hash[:id]
+end ;0
+```
+
+
+
+- This example also shows the use of 'puts' to print a line to stdout with a newline
+  - like `echo` in bash
+- It also shows how to embed variables and other ruby expressions into a double-quote string
+  - like `"${var}"` in bash
+
+- The return value of `each` is the collection itself, which can get annoying in irb if the collection is large, so to suppress is, add `;0` to the end.
+
+
+- You can also use curly braces instead of 'do' and 'end'. This is preferred if your code block is only one line long:
 
 ```
 :> my_array.each { |item|  puts item.class }
@@ -243,7 +394,7 @@ Float
 => ["a String", 12, 3.1415]
 ```
 
-The return value of `each` is the collection itself, which can get annoying in irb if the collection is large, so to suppress is, add `;0` to the end.
+
 ```
 :>  my_array.each { |item|  puts item.class } ;0
 String
@@ -285,105 +436,8 @@ It isn't common to call `map` on Hashes, but when you do, you get back an Array 
 
 There's a matching method `reject` which returns a new collection containing the items that do NOT evaluate to true.
 
-#### Symbols
 
-Symbols in ruby are best thought of as 'labels'. They are often compared to Strings, but are used very diferently. A symbol is an
-group of characters, usually in `snake_case` starting with a colon.
 
-```
-:> :foo_bar
-=> :foo_bar
-```
-
-Using symbols where appropriate is faster and far more efficient than using Strings or other kinds of objects. The most
-common use of symbols is as the keys of a Hash, and this is true of all Hashes in ruby-jss. To decide whether to use a String
-or a Symnol, ask yourself: Am I using this value as a piece of text, or as a label to refer to someting else?
-
-#### Nil and Truth
-
-Nil is 'nothing' it is the non-value. It is often returned when there is nothing to return, for example when accessing a non-existing item in
-an Array or Hash.
-
-When doing boolean comparisons, nil is false. In fact, nil is the _only_ thing that is 'falsey', other than `false`, unlike most other languages.
-
-```
-:> puts "TRUE" if false
-=> nil
-
-:> puts "TRUE" if nil
-=> nil
-
-:> puts "TRUE" if 0
-TRUE
-=> nil
-```
-
-### ruby-jss basics
-
-Once you're in irb, you have to tell ruby that you want to use ruby-jss. Do that with
-
-```
-:> require 'ruby-jss'
-=> true
-```
-
-Don't worry if you ever `require` something and it returns `false` - that just means that the thing you are requiring has already been required.
-
-Once ruby-jss has been required, ruby is now aware of a module called `JSS` which contains all of the ruby-jss.
-
-While we're requiring, lets do this
-
-```
-:> require 'pp'
-=> true
-```
-
-pp is the 'Pretty Print' library, and it allows us to print out ruby objects in irb in a more readable format.
-
-#### connecting to the Classic API
-
-```
-:> JSS.api.connect server: 'someserver.jamfcloud.com', user: 'api_user', pw: :prompt
-Enter the password for JSS user api_user@someserver.jamfcloud.com:
-=> "someserver.jamfcloud.com"
-```
-
-Here's what we did:
-- The JSS module has a method `api` that returns the default APIConnection
-- The APIConnection has a method `connect` that takes the parameters needed to connect to the server
-- We call that method with the server name, user name, and we tell it to prompt us for the password
-  - If you know the password, you can pass it directly, in quotes. Just beware of security issues.
-- If the password is correct, the connection is made, and the `connect` method returns the server name.
-
-#### Listing objects
-
-The JSS module contains 'classes' (kinds of objects) representing most of the kinds of objects in the JSS. In ruby, modules and classes can
-contain other modules and classes, much like how folders can contain other folders.  As with folders, you use a separator to join them together
-into the hierarchical 'path'. The separator for this is `::`.
-
-So, to use the `Computer` class, you refer to it as `JSS::Computer`, Policies are `JSS::Policy` and so on. Class names are always singular.
-
-These classses have methods that can retrieve lists of the individual objects in the JSS:
-
-```
-:> JSS::Policy.all
-=> [lots of stuff]
-```
-
-That's kinda hard to read, so lets use pretty print!
-
-```
-:> pp JSS::Policy.all ;0
-[lots of readable stuff]
-=> 0
-```
-
-Whats up with the `;0` at the end?  Well, pp prints the thing it was asked to, in this case the thing returned by `JSS::Policy.all`, but irb
-will still show the return value of pp, which is the whole list as a blob. Adding the `;0` makes the value of the whole expression just a
-zero, which is what irb shows after the prettyprint. To see the difference, try it without the ;0, you'll have to scroll up to see the
-pretty print.
-
-As you can see, the `.all` method returns an Array of Hashes, one for each policy. Each Hash contains the policy's :id and :name
 
 Now lets look at the list of Computers
 
@@ -543,3 +597,185 @@ The full documentation for ruby-jss is available at
 * security considerations
 * The Jamf Pro API
 * Server Clustering
+
+----
+----
+----
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### ruby basics
+
+Before we get into ruby-jss, lets cover just a few basics of using ruby itself.
+Follow along in your irb window as we explore some ruby basics.
+
+#### Methods
+
+A 'method' is just a function - a command that you send to ruby, or some object in ruby, that executes some code.
+
+To call a method on ruby itself, you just type it, like `puts`  which is short for 'put string' - it prints a
+string followed by a newline to stdout .
+
+```
+:>  puts 'Hi There'
+Hi There
+=> nil
+```
+
+
+To call a method on an object, attach it to the object with a dot.
+The 'class' method returns the class of an object, what kind of a thing it is.
+
+```
+:> 'Hi There'.class
+=> String
+```
+
+Methods _always_ return a value, though sometimes the return value doesn't matter. For example, `puts` always returns nil (more on nil later)
+because the point of `puts` is what it _does_ not what it _returns_. However, the point of the `class` method is what it returns.
+
+#### Variables, & Constants
+
+Local variables are always lower-case alphanumerics, can include undescores, and cannot start with a number.
+They are usually in `snake_case`. They are assigned with `=`
+
+```
+:> a_variable = 'A String'
+  => "A String"
+```
+
+Constants must start with an uppercase letter, and are usually in SCREAMING_SNAKE_CASE. They are usually stored inside 'modules' or 'classes'
+
+Here's the constant `PI` from the built-in module `Math`
+
+```
+:>  Math::PI
+=> 3.141592653589793
+```
+
+Ruby has other kinds of variables that are beyond the scope of this lab.
+
+#### Strings
+
+A quick note about defining and working with Strings: They work very similarly to how they work in bash.
+
+When you use single-quotes, none of the characters inside are treated as special, the string is literally what's between the single-quotes
+
+```
+:> oneliner = 'This string is \n one line'
+=> "This string is \\n one line"
+
+:> puts oneliner
+This string is \n one line
+  => nil
+```
+
+When you use double-quotes, special things can happen. For example, `\n` is interpreted as a newline.
+
+```
+:> twoliner = "This string is\ntwo lines"
+=> "This string is\ntwo lines"
+
+:> puts twoliner
+This string is
+two lines
+=> nil
+```
+
+More importantly, inside double-quotes, you can do 'String interpolation', embedding variables and other values within the string,
+like bash does.
+With bash, you use `${variable}` and the {}'s are usually optional.
+In ruby, you do it with `#{variable}` and the {}'s  are required.
+
+```
+:> puts "The variable 'oneliner' contains: #{oneliner}"
+The variable 'oneliner' contains: This string is \n one line
+=> nil
+```
+
+And is isn't just variables that work inside the `#{}` - any ruby expression will work.
+
+```
+:> puts "The value in the variable 'oneliner' is a #{oneliner.class}"
+The value in the variable 'oneliner' is a String
+=> nil
+```
+
+#### Collections: Arrays & Hashes
+
+Lots of the data that you deal with in the API is in collections, either Arrays or Hashes, and often Arrays OF Hashes.
+
+Array: an ordered group of values, accessed by their numeric, zero-based index. Values can be any kind of object.
+```
+:> my_array = ['a String', 12, 3.1415]
+=> ["a String", 12, 3.1415]
+
+:> my_array[0]
+=> "a String"
+
+:> my_array[2]
+=> 3.1415
+
+:> my_array[6]
+=> nil
+
+:> my_array.last
+=> 3.1415
+
+:> my_array[0] = 'a new String'
+=> "a new String"
+
+:> my_array
+=> ["a new String", 12, 3.1415]
+```
+
+
+
+#### Symbols
+
+Symbols in ruby are best thought of as 'labels'. They are often compared to Strings, but are used very diferently. A symbol is an
+group of characters, usually in `snake_case` starting with a colon.
+
+```
+:> :foo_bar
+=> :foo_bar
+```
+
+Using symbols where appropriate is faster and far more efficient than using Strings or other kinds of objects. The most
+common use of symbols is as the keys of a Hash, and this is true of all Hashes in ruby-jss. To decide whether to use a String
+or a Symnol, ask yourself: Am I using this value as a piece of text, or as a label to refer to someting else?
+
+#### Nil and Truth
+
+Nil is 'nothing' it is the non-value. It is often returned when there is nothing to return, for example when accessing a non-existing item in
+an Array or Hash.
+
+When doing boolean comparisons, nil is false. In fact, nil is the _only_ thing that is 'falsey', other than `false`, unlike most other languages.
+
+```
+:> puts "TRUE" if false
+=> nil
+
+:> puts "TRUE" if nil
+=> nil
+
+:> puts "TRUE" if 0
+TRUE
+=> nil
+```
