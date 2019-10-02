@@ -66,7 +66,7 @@ Feel free to have it open during the lab to help you follow along, and come back
 - Slide 3: Agenda (only top-level items on slide)
   - Launching irb, connecting to the Classic API
   - Realtime tasks
-    - A report of all managed, but unsupervised iPads whose user's also have a mac
+    - A report of all managed, but unsupervised iPads whose users also have a mac laptop
       - API object lists, and the `all*` methods
     - Changing an extension attribute for all computers in a group
       - Fetching objects
@@ -82,10 +82,6 @@ Feel free to have it open during the lab to help you follow along, and come back
   - Q & A
 
 - We're going to jump right in and do realtime things with a live JSS.
-
-- These tasks are definitely contrived, but will hopefully give you an idea of the possibilities.
-
-- I do these kinds of one-off tasks frequently. In my world, they mostly have to do with moving data between Jamf Pro and our LDAP server.
 
 
 ### Launching irb, loading ruby-jss
@@ -141,6 +137,136 @@ Here's what we did:
 - We call that method with the server name, user name, and we tell it to prompt us for the password
   - If you know the password, you can pass it directly, in quotes. Just beware of security issues.
 - If the password is correct, the connection is made, and the `connect` method returns the server name.
+
+### Realtime Tasks
+
+- Now that we're connected, we're going to do some real-time tasks with our JSS.
+
+- These tasks are definitely contrived, but will hopefully give you an idea of the possibilities.
+
+- I do these kinds of one-off tasks frequently. In my world, they mostly have to do with moving data between Jamf Pro and our LDAP server.
+
+- along we way, we'll take some tangents to look a little more deeply into ruby-jss
+
+
+#### A quick report
+
+- Jamf pro has a way to automate the generation of some kinds of reports. But occasionally you'll want something a bit more complex
+
+- For example, A report listing the device name and user name for all iPads that are managed, and supervised, whose users also have a managed Mac laptop.
+
+```ruby
+mgd_laptops = JSS::Computer.all_laptops.select { |mac_summ| mac_summ[:managed] }
+
+mgd_laptop_users = mgd_laptops.map { |mac_summ| mac_summ[:username] }
+
+mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && ipad[:supervised] }
+
+mgd_supd_ipads.each do |ipad|
+  next unless mgd_laptop_users.include? ipad[:username]
+
+  puts "Supervised iPad '#{ipad[:name]}' SN: '#{ipad[:serial_number]}' - User '#{ipad[:username]}' has a managed mac laptop"
+end ;0
+```
+
+- Lets look at this line-by-line and see what it did
+
+```
+:> mgd_laptops = JSS::Computer.all_laptops.select { |mac| mac[:managed] }
+=> [lots of stuff]
+
+:> pp mgd_laptops ;0
+[lots of more readable stuff]
+=> 0
+```
+
+- The core of this first line is `JSS::Computer.all_laptops`
+  - This is calling the 'all_laptops' method (function) on the Computer class in the JSS module.
+
+- Everything we do with ruby-jss will be in the JSS module
+
+- There are lots of 'classes' in the JSS module which represent the different kinds of objects in the API
+  - Computer, MobileDevice, Policy, ComputerGroup, NetworkSegment, and so on
+
+- Those classes have a bunch of methods that retrieve lists of them. The most general being 'all'
+
+```
+:> pp JSS::Computer.all ;0
+[lots of readable stuff]
+=> 0
+
+:> JSS::Computer.all.size
+=> 3762
+```
+
+- these methods return Arrays of Hashes. Each Hash with some identifying data about the items in the list.
+  - Every class has at least 'name' and 'id' in theese hashes, some have more.
+
+- The other methods that start with `all_` are just manipulations of the `all` list:
+  - all_names, all_ids, all_managed, all_laptops, all_ipads, and so on.
+  - The documentation, which we will look at later, shows whats available in each class
+
+- These methods cache their data - after you've retrieved the `all` list, it's saved in RAM and used from them on.
+  - To re-read the list from the api, pass the ':refresh' parameter
+
+```
+:> JSS::Computer.all(:refresh).size
+=> 3762
+```
+
+- Back to our first line
+```
+:> mgd_laptops = JSS::Computer.all_laptops.select { |mac| mac[:managed] }
+=> [lots of stuff]
+```
+
+- `all_laptops` just filters out the list items where the model shows it isn't a laptop
+
+- but we want to apply a second filter, getinng only the items where the computer is managed
+  - fortunately the managed state of the computer is included in the summary data in the Hash.
+
+- the `select` method is called an `iterator` - it loops (iterates) over the array and returns another array containing only the items we want.
+
+- it passes each hash into the variable 'mac_summ' and runs the code between the braces.
+  - If that code returns 'true' the item is added to a new array
+
+
+
+
+  and returns to us a new array with only the items where :managed is true.
+  - Each
+
+
+
+
+#### Changing Extention Attribute Values
+
+
+### A Real Life Example
+
+#### Emergency Policy Shutdown
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### Working with API objects
 
