@@ -1,37 +1,42 @@
-<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
+<!-- TOC -->
 
 - [Hands On, Real-time Classic API Using ruby-jss](#hands-on-real-time-classic-api-using-ruby-jss)
-	- [Lab Session Contents](#lab-session-contents)
-		- [Intro](#intro)
-		- [Launching irb, loading ruby-jss](#launching-irb-loading-ruby-jss)
-			- [connecting to the Classic API](#connecting-to-the-classic-api)
-		- [Working with API objects](#working-with-api-objects)
-			- [Listing API objects](#listing-api-objects)
-			- [Ruby-basics: Collections & Symbols](#ruby-basics-collections-symbols)
-			- [Symbols](#symbols)
-			- [More API object listing](#more-api-object-listing)
-			- [Ruby Basics: Iterators](#ruby-basics-iterators)
-				- [Cached lists & refreshing](#cached-lists-refreshing)
-			- [Fetching objects](#fetching-objects)
-			- [Changing and updating objects](#changing-and-updating-objects)
-			- [Creating objects](#creating-objects)
-			- [Deleting objects](#deleting-objects)
-		- [Real-life real-time examples](#real-life-real-time-examples)
-			- [Updating extension attribute values](#updating-extension-attribute-values)
-			- [Disabling all policies RIGHT NOW!](#disabling-all-policies-right-now)
-		- [Creating an executable script](#creating-an-executable-script)
-		- [Documentation](#documentation)
-		- [Advanced ruby-jss](#advanced-ruby-jss)
-		- [ruby basics](#ruby-basics)
-			- [Methods](#methods)
-			- [Variables, & Constants](#variables-constants)
-			- [Strings](#strings)
-			- [Collections: Arrays & Hashes](#collections-arrays-hashes)
-			- [Symbols](#symbols)
-			- [Nil and Truth](#nil-and-truth)
+  - [Lab Session Contents](#lab-session-contents)
+    - [Intro](#intro)
+    - [Launching irb, loading ruby-jss](#launching-irb-loading-ruby-jss)
+      - [connecting to the Classic API](#connecting-to-the-classic-api)
+    - [Realtime Tasks](#realtime-tasks)
+      - [A Simple List of Static and Smart Computer Groups](#a-simple-list-of-static-and-smart-computer-groups)
+      - [A quick report](#a-quick-report)
+      - [Changing Extention Attribute Values](#changing-extention-attribute-values)
+    - [A Real Life Example](#a-real-life-example)
+      - [Emergency Policy Shutdown](#emergency-policy-shutdown)
+    - [Working with API objects](#working-with-api-objects)
+      - [Listing API objects](#listing-api-objects)
+      - [Ruby-basics: Collections & Symbols](#ruby-basics-collections--symbols)
+      - [Symbols](#symbols)
+      - [More API object listing](#more-api-object-listing)
+      - [Ruby Basics: Iterators](#ruby-basics-iterators)
+        - [Cached lists & refreshing](#cached-lists--refreshing)
+      - [Fetching objects](#fetching-objects)
+      - [Changing and updating objects](#changing-and-updating-objects)
+      - [Creating objects](#creating-objects)
+      - [Deleting objects](#deleting-objects)
+    - [Real-life real-time examples](#real-life-real-time-examples)
+      - [Updating extension attribute values](#updating-extension-attribute-values)
+      - [Disabling all policies RIGHT NOW!](#disabling-all-policies-right-now)
+    - [Creating an executable script](#creating-an-executable-script)
+    - [Documentation](#documentation)
+    - [Advanced ruby-jss](#advanced-ruby-jss)
+    - [ruby basics](#ruby-basics)
+      - [Methods](#methods)
+      - [Variables, & Constants](#variables--constants)
+      - [Strings](#strings)
+      - [Collections: Arrays & Hashes](#collections-arrays--hashes)
+      - [Symbols](#symbols-1)
+      - [Nil and Truth](#nil-and-truth)
 
 <!-- /TOC -->
-
 # Hands On, Real-time Classic API Using ruby-jss
 
 ## Lab Session Contents
@@ -39,7 +44,6 @@
 Since this is an interactive lab, and not a presentation, there aren't many slides.
 This page is the basic script or playbook for the session.
 Feel free to have it open during the lab to help you follow along, and come back afterwards for reference.
-
 
 ### Intro
 
@@ -56,30 +60,35 @@ Feel free to have it open during the lab to help you follow along, and come back
   - Sam talks a little about ruby-jss, introduces Chris
 
   - Chris introduces himself, gives short history of ruby-jss
+    - Notice, as we go, that you will never see or type any XML or JSON
 
 
 - Slide 2: Lab Objectives
-  - Hands-on experience with the Classic API using ruby-jss and irb as a live 'shell' to a JSS
-  - Write an executable script automating an API task
+  - Learn a little about Ruby and irb
+  - Use ruby-jss and irb as a live 'shell' to a JSS, performing realtime tasks
+  - Write an executable script automating a task
   - Documentation overview & Online resources
 
 - Slide 3: Agenda (only top-level items on slide)
   - Launching irb, connecting to the Classic API
   - Realtime tasks
+    - Simple Lists of Static & Smart Computer Groups
     - A report of all managed, but unsupervised iPads whose users also have a mac laptop
-      - API object lists, and the `all*` methods
-    - Changing an extension attribute for all computers in a group
-      - Fetching objects
-      - Working with group objects
-      - Working with computer objects
-      - Working with extension attributes
+    - Finding all Policies with Custom Triggers
+    - Creating a Static Group
+    - Creating 5 Computers
+    - Adding Those Computers to the Static Group
+    - Changing an extension attribute for the computers in the group
+    - Deleting a Computer
   - Real life example
     - Disable all policies NOW! (but remember which ones we disabled)
   - Scripted task
-    - Update static computer group from text file
+    - Update static computer and device groups from members of smart user group
   - Advanced ruby-jss
   - Documentation & Resources
   - Q & A
+
+- While we can't spend tons of time talking about the Ruby language, I will point out some useful stuff for ruby-newbies
 
 - We're going to jump right in and do realtime things with a live JSS.
 
@@ -88,7 +97,7 @@ Feel free to have it open during the lab to help you follow along, and come back
 
 - Slide 4 "Launching `irb` & Connecting to the Classic API"
 - Switch to Terminal session
--  run `irb`
+- run `irb`
 
 
 **A little about irb**
@@ -121,15 +130,19 @@ Feel free to have it open during the lab to help you follow along, and come back
 => true
 ```
 
-pp is the 'Pretty Print' library, and it allows us to print out ruby objects in irb in a more readable format.
+- pp is the 'Pretty Print' library, and it allows us to print out ruby objects in irb in a more readable format.
+
+- You'll also see me ending a lot of my ruby commands with `;0` - this is just makes the irb responses even easier to read.  When writing scripts there's no need to do it.
 
 #### connecting to the Classic API
 
 ```
-:> JSS.api.connect server: 'someserver.jamfcloud.com', user: 'api_user', pw: :prompt
+:> JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
 Enter the password for JSS user api_user@someserver.jamfcloud.com:
 => "someserver.jamfcloud.com"
 ```
+
+enter anything you'd like for the password
 
 Here's what we did:
 - The JSS module has a method (function) `api` that returns the default APIConnection
@@ -148,93 +161,250 @@ Here's what we did:
 
 - along we way, we'll take some tangents to look a little more deeply into ruby-jss
 
+#### Simple Lista of Static and Smart Computer Groups
 
-#### A quick report
+- Lets start simple, just a listing of the names of all the static computer groups, then the smart ones.
 
-- Jamf pro has a way to automate the generation of some kinds of reports. But occasionally you'll want something a bit more complex
-
-- For example, A report listing the device name and user name for all iPads that are managed, and supervised, whose users also have a managed Mac laptop.
-
-```ruby
-mgd_laptops = JSS::Computer.all_laptops.select { |mac_summ| mac_summ[:managed] }
-
-mgd_laptop_users = mgd_laptops.map { |mac_summ| mac_summ[:username] }
-
-mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && ipad[:supervised] }
-
-mgd_supd_ipads.each do |ipad|
-  next unless mgd_laptop_users.include? ipad[:username]
-
-  puts "Supervised iPad '#{ipad[:name]}' SN: '#{ipad[:serial_number]}' - User '#{ipad[:username]}' has a managed mac laptop"
-end ;0
+```
+:> JSS::ComputerGroup.all.each do |grp_data|
+:> next if grp_data[:is_smart]
+:> puts "Static Group: #{grp_data[:name]}"
+:> end ;0
+[list of names embedded in strings]
+=> 0
 ```
 
 - Lets look at this line-by-line and see what it did
 
+`JSS::ComputerGroup.all.each do |grp_data|`
+
+- The JSS module has lots of classes that represent objects in the JSS, in this case we're using the class `ComputerGroup`
+
+- Those classes have methods for dealing with the list of all the objects of that class. The `all` method returns a list with summary data about each object.
+
+- That list is an Array, and its items are Hashes. To see them, try this:
+
 ```
-:> mgd_laptops = JSS::Computer.all_laptops.select { |mac| mac[:managed] }
-=> [lots of stuff]
+:> pp JSS::ComputerGroup.all ;0
+[ lots of stuff ]
+=> 0
+```
+
+- The Hashes in the `all` Array have at least `:id` and `:name`, some classes have more info, as you can see groups have `:is_smart`
+
+- We then called the `each` method on the array.
+
+- `each` is an 'iterator' method - it loops through the contents of the array, putting each array item into a temp. variable for use in the block of code that it will run for each item in the array.
+
+- we use the variable `grp_data` to hold each hash as we loop thru
+
+- The block of code we're running for each Hash is
+
+```
+next if grp_data[:is_smart]
+puts "Static Group: #{grp_data[:name]}"
+```
+
+- The first line skips to the next Hash if this is a smart group
+
+- The second line prints a string to stdout, containing the group name
+  - Note that embedding stuff in strings is very similar to how Bash works.
+
+- the `end` marks the end of the code block started by `do`
+
+- While that's a totally valid way to do that, ruby-jss has some built-in shortcuts
+
+- lets list the smart groups, but more concisely, using one line of code
+
+```
+:> JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
+[list of names]
+=> 0
+```
+
+- When using blocks of code with `each` or other iterators, you can use curly-braces, rather than `do` and `and`
+  - This is preferred when your code block is only one line, for multi-line blocks, `do` and `end` are standard
+
+- The Group classes in ruby-jss have shortcut methods `all_smart` and `all_static`, which filter the Array you get from `all`
+
+- Other classes have other shortcuts, for example Computers and MobileDevices have methods like `all_managed`, `all_laptops`, `all_ipads`
+
+- There are also methods that give you simpler arrays - `all_ids`, and `all_names` are always there, but some, like Computers, also have `all_serial_numbers`, `all_mac_addresses` and so on.
+
+```
+:> pp JSS::DistributionPoint.all_names ;0
+[array of names]
+=> 0
+
+:> pp JSS::MobileDevice.all_wifi_mac_addresses ;0
+[array of macaddrs]
+=> 0
+```
+
+#### A Quick Report
+
+- Jamf pro has a way to automate the generation of some kinds of reports. But occasionally you'll want something a bit more complex
+
+- For example, A report listing the device name, serial, and username for all iPads that are managed, and supervised, whose users also have a managed Mac laptop.
+
+```
+:> mgd_laptops = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] } ;0
+=> 0
 
 :> pp mgd_laptops ;0
-[lots of more readable stuff]
+[array of hashes]
+=>0
+
+:> mgd_laptops.size
+=> 85
+```
+
+- Here we are using the `all_laptops` method to get the list of laptops
+
+- But we only want the managed ones, so we use another iterator `select` to filter them out.
+
+- Like `each` select loops thru and passes each hash into a block of code.
+
+- as we loop thru, `select` remembers the ones where the code block evaluated to `true`
+
+- our codeblock look at the `:managed` value in each array, which is true or false
+
+- `select` then returns a new array, with only the hashes that were 'true'
+
+- and we store that in the variable `mdg_laptops` to use later.
+
+```
+:> mgd_laptop_users = mgd_laptops.map { |macinfo| macinfo[:username] }  ;0
+=> 0
+
+:> pp mgd_laptop_users ;0
+[array of usernames]
 => 0
 ```
 
-- The core of this first line is `JSS::Computer.all_laptops`
-  - This is calling the 'all_laptops' method (function) on the Computer class in the JSS module.
+- Now we're using yet another iterator: `map`
 
-- Everything we do with ruby-jss will be in the JSS module
+- This loops thru the Hashes in the array, building another array with the value calculated in the code block
 
-- There are lots of 'classes' in the JSS module which represent the different kinds of objects in the API
-  - Computer, MobileDevice, Policy, ComputerGroup, NetworkSegment, and so on
+- Our code block is just extracting the :username value from the Hash
 
-- Those classes have a bunch of methods that retrieve lists of them. The most general being 'all'
+- so we end up with an array of username, which we store in the var. `mgd_laptop_users` to use later
 
 ```
-:> pp JSS::Computer.all ;0
-[lots of readable stuff]
+mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && ipad[:supervised] } ;0
+=> 0
+```
+
+- here we're using `select` again, and using it on the Array of `all_ipads`. We're selecting the ipads thare are both managed and supervised
+
+- and we're saving them in the var. `mgd_supd_ipads`
+
+```
+:> mgd_supd_ipads.each do |ipad|
+:> next unless mgd_laptop_users.include? ipad[:username]
+:> puts "Supervised iPad '#{ipad[:name]}' SN: '#{ipad[:serial_number]}' - User '#{ipad[:username]}' has a managed Mac laptop"
+:> end ;0
+[lines of output]
+=> 0
+```
+
+- and finally we put it all together using `each` to loop through our managed, supervised ipads
+
+- we skip the ipad unless its user's name is in the list of laptop usernames we saved above
+
+- and then we print a line of output
+
+#### Finding all Policies with Custom Triggers
+
+- Lets get a report of all policies with custom triggers...
+
+- Unfortunately, the list-data for Policies.all only includes their name and id.
+
+- If you want any other info about them you have to fetch each full policy from the API and look at it, so lets do that
+
+- its way slower than using the list data
+
+```
+:> JSS::Policy.all_ids.each do |polid|
+:> pol = JSS::Policy.fetch id: polid
+:> next unless pol.trigger_events[:trigger_other]
+:> puts "Name: '#{pol.name}', Custom Trigger: '#{pol.trigger_events[:trigger_other]}'"
+:> end ;0
+[lines of output]
+=> 0
+```
+
+- Here we're using `each` to loop thru the ids of all policies
+
+- we're using the id to fetch the full Policy object from the API and store it in the variable `pol`
+
+- we now have whats called an 'instance' of the class `JSS::Policy` stored in that variable
+
+- Policy objects have a 'trigger_events' method that returns a hash of event keys with the values true or false
+
+- Except the `:trigger_other` key contains either a string with  the trigger, or `nil` (which acts like 'false')
+
+- so the `next` command skips those that have nil
+
+- and we print out a line with the policy name and the trigger string.
+
+#### Creting a Static Group
+
+- Lets create a static group and do some work with it.
+
+- ruby-jss can be used to create smart groups, but dealing with criteria programmatically is a bit more complex than we have time for today
+
+- I'll mention that and some other advanced things later, with info about documentation
+
+- first, figure out a name for your group - somethign that no one else in this room is likely to use
+
+```
+:> grp_name = 'chrisl-computer-group'
+=> "chrisl-computer-group"
+```
+
+- now lets create our group object in ruby - this just creates it locally in memory
+
+```
+:> my_grp = JSS::ComputerGroup.make name: grp_name, type: :static ;0
 => 0
 
-:> JSS::Computer.all.size
-=> 3762
+:> pp my_grp ;0
+[group info]
+=> 0
 ```
 
-- these methods return Arrays of Hashes. Each Hash with some identifying data about the items in the list.
-  - Every class has at least 'name' and 'id' in theese hashes, some have more.
-
-- The other methods that start with `all_` are just manipulations of the `all` list:
-  - all_names, all_ids, all_managed, all_laptops, all_ipads, and so on.
-  - The documentation, which we will look at later, shows whats available in each class
-
-- These methods cache their data - after you've retrieved the `all` list, it's saved in RAM and used from them on.
-  - To re-read the list from the api, pass the ':refresh' parameter
+- Now we can save it in the JSS, and we'll get back the id of the newly-created group
 
 ```
-:> JSS::Computer.all(:refresh).size
-=> 3762
+:> my_grp_id = my_grp.save
+=> 61
 ```
 
-- Back to our first line
-```
-:> mgd_laptops = JSS::Computer.all_laptops.select { |mac| mac[:managed] }
-=> [lots of stuff]
-```
+- Plasae make a note somewhere of the name and id of your group, in case you need to fetch it later
 
-- `all_laptops` just filters out the list items where the model shows it isn't a laptop
+#### Creating 5 computers
 
-- but we want to apply a second filter, getinng only the items where the computer is managed
-  - fortunately the managed state of the computer is included in the summary data in the Hash.
+#### Adding Those Computers to the Group
 
-- the `select` method is called an `iterator` - it loops (iterates) over the array and returns another array containing only the items we want.
+#### Changing and Extention Attribute for the Computers in a Group
 
-- it passes each hash into the variable 'mac_summ' and runs the code between the braces.
-  - If that code returns 'true' the item is added to a new array
+#### Deleting Computers
 
 
+----
+----
+END
+----
+----
 
 
-  and returns to us a new array with only the items where :managed is true.
-  - Each
+
+
+
+Everything down here is cruft/notes, etc.  it'll go away eventually
+
+
 
 
 
@@ -245,20 +415,6 @@ end ;0
 ### A Real Life Example
 
 #### Emergency Policy Shutdown
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
