@@ -1,42 +1,3 @@
-<!-- TOC -->
-
-- [Hands On, Real-time Classic API Using ruby-jss](#hands-on-real-time-classic-api-using-ruby-jss)
-  - [Lab Session Contents](#lab-session-contents)
-    - [Intro](#intro)
-    - [Launching irb, loading ruby-jss](#launching-irb-loading-ruby-jss)
-      - [connecting to the Classic API](#connecting-to-the-classic-api)
-    - [Realtime Tasks](#realtime-tasks)
-      - [A Simple List of Static and Smart Computer Groups](#a-simple-list-of-static-and-smart-computer-groups)
-      - [A quick report](#a-quick-report)
-      - [Changing Extention Attribute Values](#changing-extention-attribute-values)
-    - [A Real Life Example](#a-real-life-example)
-      - [Emergency Policy Shutdown](#emergency-policy-shutdown)
-    - [Working with API objects](#working-with-api-objects)
-      - [Listing API objects](#listing-api-objects)
-      - [Ruby-basics: Collections & Symbols](#ruby-basics-collections--symbols)
-      - [Symbols](#symbols)
-      - [More API object listing](#more-api-object-listing)
-      - [Ruby Basics: Iterators](#ruby-basics-iterators)
-        - [Cached lists & refreshing](#cached-lists--refreshing)
-      - [Fetching objects](#fetching-objects)
-      - [Changing and updating objects](#changing-and-updating-objects)
-      - [Creating objects](#creating-objects)
-      - [Deleting objects](#deleting-objects)
-    - [Real-life real-time examples](#real-life-real-time-examples)
-      - [Updating extension attribute values](#updating-extension-attribute-values)
-      - [Disabling all policies RIGHT NOW!](#disabling-all-policies-right-now)
-    - [Creating an executable script](#creating-an-executable-script)
-    - [Documentation](#documentation)
-    - [Advanced ruby-jss](#advanced-ruby-jss)
-    - [ruby basics](#ruby-basics)
-      - [Methods](#methods)
-      - [Variables, & Constants](#variables--constants)
-      - [Strings](#strings)
-      - [Collections: Arrays & Hashes](#collections-arrays--hashes)
-      - [Symbols](#symbols-1)
-      - [Nil and Truth](#nil-and-truth)
-
-<!-- /TOC -->
 # Hands On, Real-time Classic API Using ruby-jss
 
 ## Lab Session Contents
@@ -108,15 +69,16 @@ Feel free to have it open during the lab to help you follow along, and come back
 
 - The default prompt for irb usually looks something like this: `irb(main):001:0> ` where 001 is the line number.
 
-- If you're reading along, for clarity in this document, the irb examples will use `:>` as the prompt, and lots of the return values will be omitted.
+- If you're reading along, for clarity in this document, the irb examples will use NO prompt, so you can easily copy/paste the lines into your terminal
+  - WARNING: Don't copy/paste lines where you need to create a new uniq name, or use one you created earlier
 
 **require ruby-jss**
 
 - Once you're in irb, you have to tell ruby that you want to use ruby-jss. Do that with
 
 ```
-:> require 'ruby-jss'
-=> true
+require 'ruby-jss'
+# => true
 ```
 
 - Don't worry if you ever `require` something and it returns `false` - that just means that the thing you are requiring has already been required.
@@ -126,8 +88,8 @@ Feel free to have it open during the lab to help you follow along, and come back
 - While we're requiring, lets do this
 
 ```
-:> require 'pp'
-=> true
+require 'pp'
+# => true
 ```
 
 - pp is the 'Pretty Print' library, and it allows us to print out ruby objects in irb in a more readable format.
@@ -137,9 +99,9 @@ Feel free to have it open during the lab to help you follow along, and come back
 #### connecting to the Classic API
 
 ```
-:> JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
-Enter the password for JSS user api_user@someserver.jamfcloud.com:
-=> "someserver.jamfcloud.com"
+JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
+# Enter the password for JSS user jnuc2019@tryitout.jamfcloud.com:
+# => "tryitout.jamfcloud.com"
 ```
 
 enter anything you'd like for the password
@@ -161,17 +123,19 @@ Here's what we did:
 
 - along we way, we'll take some tangents to look a little more deeply into ruby-jss
 
+----
+
 #### Simple Lista of Static and Smart Computer Groups
 
 - Lets start simple, just a listing of the names of all the static computer groups, then the smart ones.
 
 ```
-:> JSS::ComputerGroup.all.each do |grp_data|
-:> next if grp_data[:is_smart]
-:> puts "Static Group: #{grp_data[:name]}"
-:> end ;0
-[list of names embedded in strings]
-=> 0
+JSS::ComputerGroup.all.each do |grp_data|
+  next if grp_data[:is_smart]
+  puts "Static Group: #{grp_data[:name]}"
+end ;0
+# [list of names embedded in strings]
+# => 0
 ```
 
 - Lets look at this line-by-line and see what it did
@@ -185,9 +149,9 @@ Here's what we did:
 - That list is an Array, and its items are Hashes. To see them, try this:
 
 ```
-:> pp JSS::ComputerGroup.all ;0
-[ lots of stuff ]
-=> 0
+pp JSS::ComputerGroup.all ;0
+# [ Array of Hashes ]
+# => 0
 ```
 
 - The Hashes in the `all` Array have at least `:id` and `:name`, some classes have more info, as you can see groups have `:is_smart`
@@ -217,9 +181,9 @@ puts "Static Group: #{grp_data[:name]}"
 - lets list the smart groups, but more concisely, using one line of code
 
 ```
-:> JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
-[list of names]
-=> 0
+JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
+# [lines of output]
+# => 0
 ```
 
 - When using blocks of code with `each` or other iterators, you can use curly-braces, rather than `do` and `and`
@@ -232,31 +196,53 @@ puts "Static Group: #{grp_data[:name]}"
 - There are also methods that give you simpler arrays - `all_ids`, and `all_names` are always there, but some, like Computers, also have `all_serial_numbers`, `all_mac_addresses` and so on.
 
 ```
-:> pp JSS::DistributionPoint.all_names ;0
-[array of names]
-=> 0
+pp JSS::DistributionPoint.all_names ;0
+# [array of names]
+# => 0
 
-:> pp JSS::MobileDevice.all_wifi_mac_addresses ;0
-[array of macaddrs]
-=> 0
+pp JSS::MobileDevice.all_wifi_mac_addresses ;0
+# [array of macaddrs]
+# => 0
 ```
+
+- These `all_*` methods are really just manipulationg the same array of Hashes that you get from `all`
+
+- You might have noticed that if you call one of the `all` methods on a a class more than once, the second and later calls are very fast
+
+- Thats because the `all` method caches the data in RAM the first time its used on a class.
+
+- To refresh the cache and re-read the data from the API, just pass in the :refresh parameter
+
+- here's the same list we just looked at - when we run it again, its fast, when we provide :refresh, its slower
+
+```
+pp JSS::MobileDevice.all_wifi_mac_addresses ;0
+# [array of macaddrs]
+# => 0
+
+pp JSS::MobileDevice.all_wifi_mac_addresses :refresh ;0
+# [array of macaddrs]
+# => 0
+```
+
+----
 
 #### A Quick Report
 
-- Jamf pro has a way to automate the generation of some kinds of reports. But occasionally you'll want something a bit more complex
+- The Jamf Pro UI has a way to automate the generation of some kinds of reports. But occasionally you'll want something a bit more complex
 
 - For example, A report listing the device name, serial, and username for all iPads that are managed, and supervised, whose users also have a managed Mac laptop.
 
 ```
-:> mgd_laptops = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] } ;0
-=> 0
+mgd_laptops = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] } ;0
+# => 0
 
-:> pp mgd_laptops ;0
-[array of hashes]
-=>0
+pp mgd_laptops ;0
+# [array of hashes]
+# =>0
 
-:> mgd_laptops.size
-=> 85
+mgd_laptops.size
+# => 85
 ```
 
 - Here we are using the `all_laptops` method to get the list of laptops
@@ -274,12 +260,12 @@ puts "Static Group: #{grp_data[:name]}"
 - and we store that in the variable `mdg_laptops` to use later.
 
 ```
-:> mgd_laptop_users = mgd_laptops.map { |macinfo| macinfo[:username] }  ;0
-=> 0
+mgd_laptop_users = mgd_laptops.map { |macinfo| macinfo[:username] }  ;0
+# => 0
 
-:> pp mgd_laptop_users ;0
-[array of usernames]
-=> 0
+pp mgd_laptop_users ;0
+# [array of usernames]
+# => 0
 ```
 
 - Now we're using yet another iterator: `map`
@@ -292,7 +278,7 @@ puts "Static Group: #{grp_data[:name]}"
 
 ```
 mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && ipad[:supervised] } ;0
-=> 0
+# => 0
 ```
 
 - here we're using `select` again, and using it on the Array of `all_ipads`. We're selecting the ipads thare are both managed and supervised
@@ -300,12 +286,12 @@ mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && i
 - and we're saving them in the var. `mgd_supd_ipads`
 
 ```
-:> mgd_supd_ipads.each do |ipad|
-:> next unless mgd_laptop_users.include? ipad[:username]
-:> puts "Supervised iPad '#{ipad[:name]}' SN: '#{ipad[:serial_number]}' - User '#{ipad[:username]}' has a managed Mac laptop"
-:> end ;0
-[lines of output]
-=> 0
+mgd_supd_ipads.each do |ipad|
+next unless mgd_laptop_users.include? ipad[:username]
+puts "Supervised iPad '#{ipad[:name]}' SN: '#{ipad[:serial_number]}' - User '#{ipad[:username]}' has a managed Mac laptop"
+end ;0
+# [lines of output]
+# => 0
 ```
 
 - and finally we put it all together using `each` to loop through our managed, supervised ipads
@@ -313,6 +299,8 @@ mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && i
 - we skip the ipad unless its user's name is in the list of laptop usernames we saved above
 
 - and then we print a line of output
+
+----
 
 #### Finding all Policies with Custom Triggers
 
@@ -325,13 +313,13 @@ mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && i
 - its way slower than using the list data
 
 ```
-:> JSS::Policy.all_ids.each do |polid|
-:> pol = JSS::Policy.fetch id: polid
-:> next unless pol.trigger_events[:trigger_other]
-:> puts "Name: '#{pol.name}', Custom Trigger: '#{pol.trigger_events[:trigger_other]}'"
-:> end ;0
-[lines of output]
-=> 0
+JSS::Policy.all_ids.each do |polid|
+  pol = JSS::Policy.fetch id: polid
+  next unless pol.trigger_events[:trigger_other]
+  puts "Name: '#{pol.name}', Custom Trigger: '#{pol.trigger_events[:trigger_other]}'"
+end ;0
+# [lines of output]
+# => 0
 ```
 
 - Here we're using `each` to loop thru the ids of all policies
@@ -348,6 +336,8 @@ mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && i
 
 - and we print out a line with the policy name and the trigger string.
 
+----
+
 #### Creting a Static Group
 
 - Lets create a static group and do some work with it.
@@ -356,36 +346,93 @@ mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && i
 
 - I'll mention that and some other advanced things later, with info about documentation
 
-- first, figure out a name for your group - somethign that no one else in this room is likely to use
+- first, figure out a name for your group - something that no one else in this room is likely to use
 
 ```
-:> grp_name = 'chrisl-computer-group'
-=> "chrisl-computer-group"
+grp_name = 'my-awesome-computer-group'
+# => "my-awesome-computer-group"
 ```
 
 - now lets create our group object in ruby - this just creates it locally in memory
 
 ```
-:> my_grp = JSS::ComputerGroup.make name: grp_name, type: :static ;0
-=> 0
+my_grp = JSS::ComputerGroup.make name: grp_name, type: :static ;0
+# => 0
 
-:> pp my_grp ;0
-[group info]
-=> 0
+pp my_grp ;0
+# [group info]
+# => 0
 ```
 
 - Now we can save it in the JSS, and we'll get back the id of the newly-created group
 
 ```
-:> my_grp_id = my_grp.save
-=> 61
+my_grp_id = my_grp.save
+# => 61
 ```
 
 - Plasae make a note somewhere of the name and id of your group, in case you need to fetch it later
 
 #### Creating 5 computers
 
+- You rarely ever need to create computer records in the JSS using the API. But we need to do that here, just so we each can have our own computer records to work with during this lab.
+
+- We're going to create very minimal records, just enough to do what we need now.
+
+- First, pick another unique name to use as the base name for your computers
+
+```
+comp_base_name = 'my-awesome-computer'
+# => "my-awesome-computer"
+```
+
+- now make an empty array to hold the ids of the computers we create
+
+```
+new_comp_ids = []
+# => []
+```
+
+- now we're going to do a loop 5 times and make 5 new computer records using the name and the pass-number thru the loop
+
+```
+5.times do |pass_num|
+  comp_name = "#{comp_base_name}-#{pass_num}"
+  comp_sn = comp_name + "-sn"
+  comp_udid = `uuidgen`.chomp
+  comp = JSS::Computer.make name: comp_name, sn: comp_sn, udid: comp_udid; 0
+  new_comp_ids << comp.save
+  puts "Created Computer '#{comp_name}', id: #{new_comp_ids.last}"
+end
+# [ lines of output]
+# => 5
+```
+
+- Oh look!  An iterator method! They aren't just for arrays, this one works with integers.
+
+- Each time thru the loop, we take the integer we're on - starting with 0 - and create the computer name by joining it to the base name with a dash
+
+- then we create the serialnumber by appending '-sn'
+
+- then we create the udid by execting a shell command `uuidgen`  the `chomp` method removes the trailing newline we got from the shell
+
+- then we make our local ruby computer instance, again, until we save it, it only exists in RAM, not in the JSS
+
+- Then, in one step, we save it to the JSS, and append the resulting id number to the array of ids we created above.
+
+- finally, we output a line saying what we did
+
+
 #### Adding Those Computers to the Group
+
+- There are several ways to add and remove members from static groups
+
+- This one uses the ability of the API to add and remove members directly, locally changing the membership list and then saving the whole group
+
+```
+my_grp.change_membership add_members: new_comp_ids
+
+```
 
 #### Changing and Extention Attribute for the Computers in a Group
 
@@ -437,11 +484,11 @@ Everything down here is cruft/notes, etc.  it'll go away eventually
 - To refer to them, append them to the module name with two colons
 
 ```
-:> JSS::Computer
-=> JSS::Computer
+JSS::Computer
+# => JSS::Computer
 
-:> JSS::Policy
-=> JSS::Policy
+JSS::Policy
+# => JSS::Policy
 ```
 
 The first thing you'll want to use them for is to ask the API for a list of all of the objects of each class
@@ -451,16 +498,16 @@ The first thing you'll want to use them for is to ask the API for a list of all 
 - These classses have methods (functions) that can retrieve lists of the individual objects in the JSS:-
 
 ```
-:> JSS::Policy.all
-=> [lots of stuff]
+JSS::Policy.all
+# => [lots of stuff]
 ```
 
 That's kinda hard to read, so lets use pretty-print!
 
 ```
-:> pp JSS::Policy.all ;0
+pp JSS::Policy.all ;0
 [lots of more readable stuff]
-=> 0
+# => 0
 ```
 
 - Whats up with the `;0` at the end?
@@ -483,23 +530,23 @@ That's kinda hard to read, so lets use pretty-print!
 - You access the values by their numeric, zero-based index, in square-brackets
 
 ```
-:> my_array = ['a String', 12, 3.1415]
-=> ["a String", 12, 3.1415]
+my_array = ['a String', 12, 3.1415]
+# => ["a String", 12, 3.1415]
 
-:> my_array[0]
-=> "a String"
+my_array[0]
+# => "a String"
 
-:> my_array[2]
-=> 3.1415
+my_array[2]
+# => 3.1415
 
-:> my_array.last
-=> 3.1415
+my_array.last
+# => 3.1415
 
-:> my_array[0] = 'a new String'
-=> "a new String"
+my_array[0] = 'a new String'
+# => "a new String"
 
-:> my_array
-=> ["a new String", 12, 3.1415]
+my_array
+# => ["a new String", 12, 3.1415]
 ```
 
 **Hashes**
@@ -511,20 +558,20 @@ That's kinda hard to read, so lets use pretty-print!
 - In other languages called: dicts, records, assocaiative arrays, objects, etc
 
 ```
-:> my_hash = { 'name' => 'Herman', 'address' => '1313 Mockingbird Lane' }
-=> {"name"=>"Herman", "address"=>"1313 Mockingbird Lane"}
+my_hash = { 'name' => 'Herman', 'address' => '1313 Mockingbird Lane' }
+# => {"name"=>"Herman", "address"=>"1313 Mockingbird Lane"}
 
-:> my_hash['address']
-=> "1313 Mockingbird Lane"
+my_hash['address']
+# => "1313 Mockingbird Lane"
 
-:> my_hash['city']
-=> nil
+my_hash['city']
+# => nil
 
-:> my_hash['city'] = 'Mockingbird Heights'
-=> "Mockingbird Heights"
+my_hash['city'] = 'Mockingbird Heights'
+# => "Mockingbird Heights"
 
-:> my_hash
-=> {"name"=>"Herman", "address"=>"1313 Mockingbird Lane", "city"=>"Mockingbird Heights"}
+my_hash
+# => {"name"=>"Herman", "address"=>"1313 Mockingbird Lane", "city"=>"Mockingbird Heights"}
 ```
 
 - Arrays and Hashes have LOTS of useful methods, please check out the documentation for them when you have a chance.
@@ -540,11 +587,11 @@ That's kinda hard to read, so lets use pretty-print!
 - The most common use for them is as Hash keys, in fact its so common there's a shortcut
 
 ```
-:> new_hash = { :key1 => 'string1', :key2 => 'string2' }
-=> {:key1=>"string1", :key2=>"string2"}
+new_hash = { :key1 => 'string1', :key2 => 'string2' }
+# => {:key1=>"string1", :key2=>"string2"}
 
-:> new_hash = { key1: 'string1', key2: 'string2' }
-=> {:key1=>"string1", :key2=>"string2"}
+new_hash = { key1: 'string1', key2: 'string2' }
+# => {:key1=>"string1", :key2=>"string2"}
 ```
 
 - Back to ruby-jss
@@ -556,16 +603,16 @@ That's kinda hard to read, so lets use pretty-print!
 - Every kinds of object has at least name and id, some have more
 
 ```
-:>  pp JSS::ComputerGroup.all ;0
+ pp JSS::ComputerGroup.all ;0
 [lots of readable stuff]
-=> 0
+# => 0
 ```
 - Groups have an `:is_smart` key
 
 ```
-:>  pp JSS::MobileDevice.all ;0
+ pp JSS::MobileDevice.all ;0
 [lots of readable stuff]
-=> 0
+# => 0
 ```
 - Mobile Devices (and Computers) have even more useful info
   - including other unique identifiers like serial number
@@ -575,17 +622,17 @@ That's kinda hard to read, so lets use pretty-print!
 - ruby-jss can help with that
 
 ```
-:>  pp JSS::Computer.all_serial_numbers ;0
+ pp JSS::Computer.all_serial_numbers ;0
 [lots of readable stuff]
-=> 0
+# => 0
 
-:>  pp JSS::Policy.all_names ;0
+ pp JSS::Policy.all_names ;0
 [lots of readable stuff]
-=> 0
+# => 0
 
-:>  pp JSS::MobileDevice.all_ipads ;0
+ pp JSS::MobileDevice.all_ipads ;0
 [lots of readable stuff]
-=> 0
+# => 0
 ```
 
 #### Ruby Basics: Iterators
@@ -611,8 +658,8 @@ That's kinda hard to read, so lets use pretty-print!
 - first make an empty array to hold the ids
 
 ```
-:> managed_comp_ids = []
-=> []
+managed_comp_ids = []
+# => []
 ```
 
  - then start our loop through `JSS::Computer.all` using `each`
@@ -620,7 +667,7 @@ That's kinda hard to read, so lets use pretty-print!
  - Each item of the array is a hash, which will be put into the variable `comp_hash` each time through the loop
 
 ```
-:> JSS::Computer.all.each do |comp_hash|
+JSS::Computer.all.each do |comp_hash|
 :>
 ```
 
@@ -629,22 +676,22 @@ That's kinda hard to read, so lets use pretty-print!
 - this line skips those that aren't managed, going to the next one in the array
 
 ```
-:> next unless comp_hash[:managed]
+next unless comp_hash[:managed]
 :>
 ```
 
 - This line appends the id to our new array
 
 ```
-:> managed_comp_ids << comp_hash[:id]
+managed_comp_ids << comp_hash[:id]
 :>
 ```
 
 - and this ends the loop, the zero is for nicer output
 
 ```
-:> end ;0
-=> 0
+end ;0
+# => 0
 ```
 
 - now just type `managed_comp_ids` and irb will show us the new array
@@ -673,20 +720,20 @@ end ;0
 - You can also use curly braces instead of 'do' and 'end'. This is preferred if your code block is only one line long:
 
 ```
-:> my_array.each { |item|  puts item.class }
+my_array.each { |item|  puts item.class }
 String
 Fixnum
 Float
-=> ["a String", 12, 3.1415]
+# => ["a String", 12, 3.1415]
 ```
 
 
 ```
-:>  my_array.each { |item|  puts item.class } ;0
+ my_array.each { |item|  puts item.class } ;0
 String
 Fixnum
 Float
-=> 0
+# => 0
 ```
 
 **map**
@@ -694,18 +741,18 @@ Float
 `map` returns a new Array, where each item is the result of executing some code on the items of the original array:
 
 ```
-:> nums = [1, 2, 3, 4]
-=> [1, 2, 3, 4]
+nums = [1, 2, 3, 4]
+# => [1, 2, 3, 4]
 
-:> dbls = nums.map { |a_num| a_num * 2 }
-=> [2, 4, 6, 8]
+dbls = nums.map { |a_num| a_num * 2 }
+# => [2, 4, 6, 8]
 ```
 
 It isn't common to call `map` on Hashes, but when you do, you get back an Array with one item for each key-value pair in the Hash.
 
 ```
-:> my_hash.map { |k,v| "#{k}:#{v}" }
-=> ["name:Jeaux", "address:1313 Mockingbird Lane"]
+my_hash.map { |k,v| "#{k}:#{v}" }
+# => ["name:Jeaux", "address:1313 Mockingbird Lane"]
 ```
 
 **select**
@@ -713,11 +760,11 @@ It isn't common to call `map` on Hashes, but when you do, you get back an Array 
 `select` returns a new collection containing only the items from the original where the code block evaluates to true:
 
 ```
-:> my_array.select { |i| i.is_a? Numeric }
-=> [12, 3.1415]
+my_array.select { |i| i.is_a? Numeric }
+# => [12, 3.1415]
 
-:> my_hash.select { |k,v| v.length < 12 }
-=> {"name"=>"Jeaux"}
+my_hash.select { |k,v| v.length < 12 }
+# => {"name"=>"Jeaux"}
 ```
 
 There's a matching method `reject` which returns a new collection containing the items that do NOT evaluate to true.
@@ -730,7 +777,7 @@ Now lets look at the list of Computers
 ```
 pp JSS::Computer.all ;0
 [lots of computer stuff]
-=> 0
+# => 0
 ```
 
 We still get an Array of Hashes, but the Hashes have more data than just name and id.  Every API object class in ruby-jss has an `all` method
@@ -741,15 +788,15 @@ Sometimes we want something simpler - just a list of the names, or the ids.
 ```
 pp JSS::Computer.all_names ;0
 [array of names]
-=> 0
+# => 0
 
 pp JSS::Computer.all_ids ;0
 [array of ids]
-=> 0
+# => 0
 
 pp JSS::Computer.all_serial_numbers ;0
 [array of sns]
-=> 0
+# => 0
 ```
 
 All API object classes have the `all_names` and `all_ids` methods too. Some have lots more.
@@ -759,7 +806,7 @@ How about a Hash mapping the id to the serial number,
 ```
 pp JSS::Computer.map_all_ids_to :serial_number ;0
 [Hash of ids => sns]
-=> 0
+# => 0
 ```
 
 If we invert that hash, the SN's become the keys, and the id's are the values, so we can easily look up the JSS id of
@@ -768,7 +815,7 @@ a computer when we know the SN
 ```
 sn = 'XXYYXXYYXXYY'
 JSS::Computer.map_all_ids_to(:serial_number).invert[sn]
-=> 3762
+# => 3762
 ```
 
 Using the `select` iterator, we can get just the Mobile Devices whose names start with a capital M
@@ -776,18 +823,18 @@ Using the `select` iterator, we can get just the Mobile Devices whose names star
 ```
 pp JSS::MobileDevice.all_names.select { |name|  name.start_with? 'M' } ;0
 [array of names]
-=> 0
+# => 0
 ```
 
 This is what's used in various methods like these
 ```
 pp JSS::Computer.all_laptops ;0
 [...]
-=> 0
+# => 0
 
 pp JSS::MobileDevice.all_apple_tvs ;0
 [...]
-=> 0
+# => 0
 ```
 
 ##### Cached lists & refreshing
@@ -919,9 +966,9 @@ To call a method on ruby itself, you just type it, like `puts`  which is short f
 string followed by a newline to stdout .
 
 ```
-:>  puts 'Hi There'
+ puts 'Hi There'
 Hi There
-=> nil
+# => nil
 ```
 
 
@@ -929,8 +976,8 @@ To call a method on an object, attach it to the object with a dot.
 The 'class' method returns the class of an object, what kind of a thing it is.
 
 ```
-:> 'Hi There'.class
-=> String
+'Hi There'.class
+# => String
 ```
 
 Methods _always_ return a value, though sometimes the return value doesn't matter. For example, `puts` always returns nil (more on nil later)
@@ -942,7 +989,7 @@ Local variables are always lower-case alphanumerics, can include undescores, and
 They are usually in `snake_case`. They are assigned with `=`
 
 ```
-:> a_variable = 'A String'
+a_variable = 'A String'
   => "A String"
 ```
 
@@ -951,8 +998,8 @@ Constants must start with an uppercase letter, and are usually in SCREAMING_SNAK
 Here's the constant `PI` from the built-in module `Math`
 
 ```
-:>  Math::PI
-=> 3.141592653589793
+ Math::PI
+# => 3.141592653589793
 ```
 
 Ruby has other kinds of variables that are beyond the scope of this lab.
@@ -964,10 +1011,10 @@ A quick note about defining and working with Strings: They work very similarly t
 When you use single-quotes, none of the characters inside are treated as special, the string is literally what's between the single-quotes
 
 ```
-:> oneliner = 'This string is \n one line'
-=> "This string is \\n one line"
+oneliner = 'This string is \n one line'
+# => "This string is \\n one line"
 
-:> puts oneliner
+puts oneliner
 This string is \n one line
   => nil
 ```
@@ -975,13 +1022,13 @@ This string is \n one line
 When you use double-quotes, special things can happen. For example, `\n` is interpreted as a newline.
 
 ```
-:> twoliner = "This string is\ntwo lines"
-=> "This string is\ntwo lines"
+twoliner = "This string is\ntwo lines"
+# => "This string is\ntwo lines"
 
-:> puts twoliner
+puts twoliner
 This string is
 two lines
-=> nil
+# => nil
 ```
 
 More importantly, inside double-quotes, you can do 'String interpolation', embedding variables and other values within the string,
@@ -990,17 +1037,17 @@ With bash, you use `${variable}` and the {}'s are usually optional.
 In ruby, you do it with `#{variable}` and the {}'s  are required.
 
 ```
-:> puts "The variable 'oneliner' contains: #{oneliner}"
+puts "The variable 'oneliner' contains: #{oneliner}"
 The variable 'oneliner' contains: This string is \n one line
-=> nil
+# => nil
 ```
 
 And is isn't just variables that work inside the `#{}` - any ruby expression will work.
 
 ```
-:> puts "The value in the variable 'oneliner' is a #{oneliner.class}"
+puts "The value in the variable 'oneliner' is a #{oneliner.class}"
 The value in the variable 'oneliner' is a String
-=> nil
+# => nil
 ```
 
 #### Collections: Arrays & Hashes
@@ -1009,26 +1056,26 @@ Lots of the data that you deal with in the API is in collections, either Arrays 
 
 Array: an ordered group of values, accessed by their numeric, zero-based index. Values can be any kind of object.
 ```
-:> my_array = ['a String', 12, 3.1415]
-=> ["a String", 12, 3.1415]
+my_array = ['a String', 12, 3.1415]
+# => ["a String", 12, 3.1415]
 
-:> my_array[0]
-=> "a String"
+my_array[0]
+# => "a String"
 
-:> my_array[2]
-=> 3.1415
+my_array[2]
+# => 3.1415
 
-:> my_array[6]
-=> nil
+my_array[6]
+# => nil
 
-:> my_array.last
-=> 3.1415
+my_array.last
+# => 3.1415
 
-:> my_array[0] = 'a new String'
-=> "a new String"
+my_array[0] = 'a new String'
+# => "a new String"
 
-:> my_array
-=> ["a new String", 12, 3.1415]
+my_array
+# => ["a new String", 12, 3.1415]
 ```
 
 
@@ -1039,8 +1086,8 @@ Symbols in ruby are best thought of as 'labels'. They are often compared to Stri
 group of characters, usually in `snake_case` starting with a colon.
 
 ```
-:> :foo_bar
-=> :foo_bar
+:foo_bar
+# => :foo_bar
 ```
 
 Using symbols where appropriate is faster and far more efficient than using Strings or other kinds of objects. The most
@@ -1055,13 +1102,13 @@ an Array or Hash.
 When doing boolean comparisons, nil is false. In fact, nil is the _only_ thing that is 'falsey', other than `false`, unlike most other languages.
 
 ```
-:> puts "TRUE" if false
-=> nil
+puts "TRUE" if false
+# => nil
 
-:> puts "TRUE" if nil
-=> nil
+puts "TRUE" if nil
+# => nil
 
-:> puts "TRUE" if 0
+puts "TRUE" if 0
 TRUE
-=> nil
+# => nil
 ```
