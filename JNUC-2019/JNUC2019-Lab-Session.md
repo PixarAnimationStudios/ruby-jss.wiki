@@ -373,9 +373,11 @@ my_grp_id = my_grp.save
 
 - Plasae make a note somewhere of the name and id of your group, in case you need to fetch it later
 
+- Once you have an object
+
 #### Creating 5 computers
 
-- You rarely ever need to create computer records in the JSS using the API. But we need to do that here, just so we each can have our own computer records to work with during this lab.
+- You rarely ever need to create computer records using the API. But we need to do that here, just so we each can have our own computer records to work with during this lab.
 
 - We're going to create very minimal records, just enough to do what we need now.
 
@@ -393,7 +395,7 @@ new_comp_ids = []
 # => []
 ```
 
-- now we're going to do a loop 5 times and make 5 new computer records using the name and the pass-number thru the loop
+- now we're going to do a loop 5 times and make new computer records using the name and the pass-number thru the loop
 
 ```
 5.times do |pass_num|
@@ -408,7 +410,7 @@ end
 # => 5
 ```
 
-- Oh look!  An iterator method! They aren't just for arrays, this one works with integers.
+- Oh look! An iterator method! They aren't just for arrays, `times` works with integers.
 
 - Each time thru the loop, we take the integer we're on - starting with 0 - and create the computer name by joining it to the base name with a dash
 
@@ -422,21 +424,104 @@ end
 
 - finally, we output a line saying what we did
 
+- to see that your computers were created, try this
+
+```
+pp JSS::Computer.all_names(:refresh).select { |name| name.start_with? comp_base_name } ;0
+```
 
 #### Adding Those Computers to the Group
 
-- There are several ways to add and remove members from static groups
+- There are a couple of ways to add and remove members from static groups
 
-- This one uses the ability of the API to add and remove members directly, locally changing the membership list and then saving the whole group
+- The original way is to add them individually by name or id, then save the group back to the JSS
+
+- `change_membership` is a little different from most methods that change objects. It uses the ability of the API to add and remove members directly via non-standard `PUT` tags, without locally changing the membership list and then saving the whole group,
 
 ```
 my_grp.change_membership add_members: new_comp_ids
-
+# => array of member data
 ```
+
+- There's no need to do a `my_grp.save` when using `change_membership` - the changes are immediately applied to the JSS
+
+- You can also provide a `remove_members:` parameter to add and remove at the same time.
 
 #### Changing and Extention Attribute for the Computers in a Group
 
-#### Deleting Computers
+- here's something a bit more practical - Lets change an extension attribute value for all the members of our group
+
+- this would work for smart groups, as well as static groups.
+
+- first, fetch the gruop you're interested in - we'll use the group we just created
+
+```
+group = JSS::ComputerGroup.fetch name: grp_name ;0
+# => 0
+```
+
+- now, put the name and desired value for the ext. attrib. into variables. This EA already exists, so use this one
+
+- use your own name for the value
+
+```
+ea_name = 'JNUC-2019-LabUser'
+# => "JNUC-2019-LabUser"
+
+ea_value = 'Chris Lasell'
+# => "Chris Lasell"
+```
+
+- and now we loop through the group members, fetching each computer, setting the ea, and saving our change
+
+```
+group.member_ids.each do |comp_id|
+  computer = JSS::Computer.fetch id: comp_id
+  orig_val = computer.ext_attrs[ea_name]
+  computer.set_ext_attr ea_name, ea_value
+  computer.save
+  puts "Set EA for computer '#{computer.name}' from '#{orig_val}' to #{ea_value}"
+end
+# [ lines of output]
+# => [ array of member ids, from 'each' ]
+```
+
+- To check our work, re-fetch one of the computers, and look at the value
+
+```
+comp_to_check = JSS::Computer.fetch id: group.member_ids.sample ;0
+# => 0
+
+comp_to_check.ext_attrs[ea_name]
+# => "Chris Lasell"
+```
+
+#### Deleting Things
+
+- There are two ways to delete API objects in ruby-jss
+
+- If you already have a fetched instance of the object, you can just call its `delete` method
+
+```
+comp_to_check.delete
+# => nil
+```
+
+- but if you haven't fetched the thing yet, you can use the `delete` method on the class itself, and pass it an array of ids
+
+```
+JSS::Computer.delete group.member_ids
+# => [568]
+```
+
+- When using this method, what you get back is an array of the ids that it did not delete, because they didn't exist. In this case, thats the id of the individual one we just deleted above.
+
+
+
+
+
+
+
 
 
 ----

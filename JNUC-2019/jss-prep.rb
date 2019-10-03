@@ -1,5 +1,5 @@
 require 'ruby-jss'
-
+JSS::VERSION
 JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: 'setup'
 
 # Make sure that at least one user of a managed & supervised ipad has a laptop also
@@ -38,10 +38,27 @@ if pols_with_cust_triggers.size < 2
   end
 end
 
-# Clean up any items made in testing
+# make sure our computer ext attr is what we want
+ea_name = 'JNUC-2019-LabUser'
+ea_id = JSS::ComputerExtensionAttribute.valid_id ea_name, :refresh
+JSS::ComputerExtensionAttribute.delete ea_id if ea_id ; pp JSS.api.object_list_cache
 
+sleep 5 # let the JSS catch up
+
+# TODO  Note concerns of speed/timing to sam
+
+
+ea = nil
+ea = JSS::ComputerExtensionAttribute.make name: ea_name
+ea.data_type = 'String'
+ea.description = 'The name of the lab attendee who created this computer'
+ea.input_type = 'Text Field'
+ea.save
+
+# Clean up any items made in testing
 grp_name = 'my-awesome-computer-group'
-JSS::ComputerGroup.delete JSS::ComputerGroup.map_all_ids_to(:name).invert[grp_name]
+grp_id = JSS::ComputerGroup.valid_id grp_name
+JSS::ComputerGroup.delete grp_id if grp_id
 
 comp_base_name = 'my-awesome-computer'
 victim_ids = JSS::Computer.map_all_ids_to(:name, :refresh).select { |id, name| name.start_with? comp_base_name }.keys
