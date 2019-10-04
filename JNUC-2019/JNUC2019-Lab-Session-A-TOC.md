@@ -12,7 +12,7 @@ Feel free to have it open during the lab to help you follow along, and come back
   - [Simple Lists of Computer Groups](JNUC2019-Lab-Session-D-Listing-Objects)
   - [A Quick Report](JNUC2019-Lab-Session-E-Quick-Report)
   - [Fetching Objects](JNUC2019-Lab-Session-F-Fetching-Objects)
-  - [Creting Objects](JNUC2019-Lab-Session-G-Creating-Objects)
+  - [Creating Objects](JNUC2019-Lab-Session-G-Creating-Objects)
   - [Adding Computers to a Group](JNUC2019-Lab-Session-H-Adding-to-Groups)
   - [Changing an Extention Attribute Value](JNUC2019-Lab-Session-I-Changing-EAs)
   - [Deleting Things](JNUC2019-Lab-Session-J-Deleting-Things)
