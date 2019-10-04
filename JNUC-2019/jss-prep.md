@@ -1,3 +1,5 @@
+```ruby
+
 # This file is for chris to prep the JSS at 'tryitout.jamfcloud.com'
 # before the lab session.
 
@@ -115,3 +117,5 @@ crtn_0 = JSS::Criteriable::Criterion.new(
 )
 grp.criteria =  JSS::Criteriable::Criteria.new [crtn_0]
 grp.save
+
+```
