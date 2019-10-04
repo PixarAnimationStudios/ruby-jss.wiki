@@ -1,21 +1,29 @@
-#### Creting a Static Group
+# Hands On, Real-time Classic API Using ruby-jss
+
+## Lab Session Contents - 5 - Creating Objects
+
+[Previous](JNUC2019-Lab-Session-F-Fetching-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-H-Adding-to-Groups)
+
+### Creating a Static Group
 
 - Lets create a static group and do some work with it.
 
-- ruby-jss can be used to create smart groups, but dealing with criteria programmatically is a bit more complex than we have time for today
 
-- I'll mention that and some other advanced things later, with info about documentation
+- ruby-jss can be used to create smart groups, but
+  - dealing with criteria programmatically is more complex than we have time for today
 
-- first, figure out a name for your group - something that no one else in this room is likely to use
 
-```
+- First, invent a unique name for your group, and store it in a variable
+  - something that no one else in this room is will to use
+
+```ruby
 grp_name = 'my-awesome-computer-group'
 # => "my-awesome-computer-group"
 ```
 
-- now lets create our group object in ruby - this just creates it locally in memory
+- now lets create our group object in ruby
 
-```
+```ruby
 my_grp = JSS::ComputerGroup.make name: grp_name, type: :static ;0
 # => 0
 
@@ -24,69 +32,94 @@ pp my_grp ;0
 # => 0
 ```
 
-- Now we can save it in the JSS, and we'll get back the id of the newly-created group
+- For objects in ruby-jss that are 'creatable', you use the `make` class method
+  - you must always provide a name, some classes require other info
 
-```
+
+- this just creates a local instance of the `ComputerGroup` class, and stores it in the variable `my_grp`
+
+- For now, we don't need to set any other values for this group, so lets save it to the JSS
+
+
+```ruby
 my_grp_id = my_grp.save
 # => 61
 ```
 
-- Plasae make a note somewhere of the name and id of your group, in case you need to fetch it later
-
-- Once you have an object
+- Whenever you use `save`, or `create` or `update` on a ruby-jss object, you get back the id number of the thing you created or updated.
 
 
-#### Creating 5 computers
 
-- You rarely ever need to create computer records using the API. But we need to do that here, just so we each can have our own computer records to work with during this lab.
+### Creating Five Computers
+
+- You rarely need to create computer records using the API.
+
+
+- But we need to do that here, so we each can have our own computer records to work with during this lab.
+
 
 - We're going to create very minimal records, just enough to do what we need now.
+  - Computer objects have LOTS of data in them - way more than we can look at today
 
-- First, pick another unique name to use as the base name for your computers
 
-```
+- First, pick another unique name to use as the base-name for your computers
+  - again, choose something no one else will
+
+```ruby
 comp_base_name = 'my-awesome-computer'
 # => "my-awesome-computer"
 ```
 
 - now make an empty array to hold the ids of the computers we create
 
-```
+```ruby
 new_comp_ids = []
 # => []
 ```
 
-- now we're going to do a loop 5 times and make new computer records using the name and the pass-number thru the loop
+- now we're going to do a loop 5 times and make new computer records
 
-```
+```ruby
 5.times do |pass_num|
   comp_name = "#{comp_base_name}-#{pass_num}"
   comp_sn = comp_name + "-sn"
   comp_udid = `uuidgen`.chomp
   comp = JSS::Computer.make name: comp_name, sn: comp_sn, udid: comp_udid; 0
   new_comp_ids << comp.save
-  puts "Created Computer '#{comp_name}', id: #{new_comp_ids.last}"
+  puts "Created Computer '#{comp_name}'"
+  puts "  id: #{new_comp_ids.last}"
+  puts "  sn: #{comp_sn}"
+  puts "  udid: #{comp_udid}"
 end
 # [ lines of output]
 # => 5
 ```
 
-- Oh look! An iterator method! They aren't just for arrays, `times` works with integers.
+- Oh look! An iterator method!
+  - They aren't just for Arrays, `times` works with integers.
 
-- Each time thru the loop, we take the integer we're on - starting with 0 - and create the computer name by joining it to the base name with a dash
 
-- then we create the serialnumber by appending '-sn'
+- We use the base-name and pass-number thru the loop to create a unique name and serialnumber
 
-- then we create the udid by execting a shell command `uuidgen`  the `chomp` method removes the trailing newline we got from the shell
 
-- then we make our local ruby computer instance, again, until we save it, it only exists in RAM, not in the JSS
+- then we create the udid from the output of a shell command `uuidgen`
+  - the `chomp` method removes the trailing newline we got from the shell
 
-- Then, in one step, we save it to the JSS, and append the resulting id number to the array of ids we created above.
 
-- finally, we output a line saying what we did
+- then we make our local ruby Computer instance
+  - again, until we save it, it only exists in RAM, not in the JSS
+
+
+- In one step, we save it to the JSS, and append the new id number to the array we created above.
+  - `<<` will append something to the end of an array
+
+
+- finally, we output some lines saying what we did
 
 - to see that your computers were created, try this
 
-```
+```ruby
 pp JSS::Computer.all_names(:refresh).select { |name| name.start_with? comp_base_name } ;0
 ```
+
+[Previous](JNUC2019-Lab-Session-F-Fetching-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-H-Adding-to-Groups)

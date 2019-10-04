@@ -1,24 +1,59 @@
-### Saving a Scripted Task
+# Hands On, Real-time Classic API Using ruby-jss
 
-- while its great to have a live, interactive shell to do things in your JSS like this, you'll also probably want to write scripts to be run as needed, either manually or with launchd or cron
+## Lab Session Contents - 8 - Scripts
 
-- Lets write a little script that updates a Static Computer Group and a Static MobileDevice Group, based on the contents of a Smart User Group
+[Previous](JNUC2019-Lab-Session-J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-L-Advanced)
 
-- For example, say you have a User Extension Attribute that marks users as VIPs, and you have a smart group of those users
+- If there's not time for this, don't have folks run it now
+  - just take a quick look at it, or just mention it
+  - have folks check back here on their own
 
-- You can't create Computer or Device smart groups based on a User extension attribute - so here's how to automatically maintain computer and devices groups for those users
 
-- To make this work, we'll have to all create or own computer and device groups, so when we update them, we don't stomp on each other
+- Its great to have a live, interactive shell to do things in your JS
+
+- Now lets save some ruby into a script we can run whenever we need
+
+
+- We have:
+  - a User Extension Attribute that marks some users as VIPs
+  - a smart user group of those users
+  - our company is volatile, people go in and out of this group a lot
+
+
+- We want:
+  - A Computer Group of computers assigned to those VIPs
+  - A Mobile Device group of devices assigned to those VIPs
+
+
+- In the Jamf UI, you can't create Computer or Device smart groups based on a User extension attribute
+
+- Here's a script to automatically maintain static Computer and Device groups
+
+- To make this work here in the lab, we'll each have to create our own computer and device groups, so when we can update the
+
+- The user group and user EA already exists
 
 - Think up a couple of unique names for your two groups and create them now:
 
-```
+```ruby
 JSS::ComputerGroup.make(name: 'ChrissVIP-Computers', type: :static).save ;0
 # => 0
 
 JSS::MobileDeviceGroup.make(name: 'ChrissVIP-Devices', type: :static).save ;0
 # => 0
 ```
+
+- Notice that I'm using `make` and `save` on one line
+
+- Doing so requires that I use parentheses around the parameters for `make`, otherwise ruby wouldn't understand the whole line.
+
+
+- Open up a text editor and paste in the script below.
+  - If needed, open another terminal window, don't quit irb yet.
+
+
+- Change the COMPUTER_GROUP and DEVICE_GROUP values to the names of the groups you just created.
+  - make sure to stay inside the quotes
 
 ```ruby
 #!/usr/bin/ruby
@@ -30,10 +65,11 @@ DEVICE_GROUP = 'YOUR GROUP NAME HERE'
 
 JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
 
-# Smart group based on User Ext Attrib 'vip' containing 'yes'
+# Fetch the Smart User Group
+# Its based on User Ext Attrib 'vip' containing 'yes'
 user_group = JSS::UserGroup.fetch name: 'VIPs'
 
-# Static Groups
+# Fetch the Static Groups
 comp_group = JSS::ComputerGroup.fetch name: COMPUTER_GROUP
 dev_group = JSS::MobileDeviceGroup.fetch name: DEVICE_GROUP
 
@@ -77,16 +113,25 @@ puts 'All Done!'
 
 ```
 
-- Open your preferred text editor, and save this code into a file named 'update-vip-hardware-groups'
+- Save the script some where on your computer
 
-- make the file executable, `chmod 755 update-vip-hardware-groups`
+- make the file executable, `chmod 755 /path/to/script`
 
-- Now you can run it by name `./update-vip-hardware-groups`
 
-- You'll be prompted for the password, and off it goes
+- before we run the script, take a moment to look through it
+  - The comments explain what its doing
 
-- In the real world, this script would be more robust, for example, catching errors and reporting them properly, but for now this will do for
 
-### Advanced ruby-jss
+- Now you can run it by name `/path/to/scripts`
 
-### Documentation and Resources
+- You'll be prompted for the password, use anything
+
+
+- In the real world, this script would be more robust and refined
+  - catching errors and reporting them properly
+  - adding and removing the members as needed, not clearing and re-adding them every time
+  - If automated, output would go to a log file
+
+
+
+[Previous](JNUC2019-Lab-Session-J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-L-Advanced)
