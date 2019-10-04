@@ -20,4 +20,4 @@ Feel free to have it open during the lab to help you follow along, and come back
 - [Advanced ruby-jss](JNUC2019-Lab-Session-L-Advanced)
 - [Documentation and Resources](JNUC2019-Lab-Session-M-Docs)
 
-[Lets get started!](JNUC2019-Lab-Session-D-Listing-Objects)
+[Lets get started...](JNUC2019-Lab-Session-B-intro)
