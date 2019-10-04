@@ -44,7 +44,6 @@ Feel free to have it open during the lab to help you follow along, and come back
   - Chris introduces himself, gives short history of ruby-jss
     - Notice, as we go, that you will never see or type any XML or JSON
 
-
 - Slide 2: Lab Objectives
   - Learn a little about Ruby and irb
   - Use ruby-jss and irb as a live 'shell' to a JSS, performing realtime tasks
