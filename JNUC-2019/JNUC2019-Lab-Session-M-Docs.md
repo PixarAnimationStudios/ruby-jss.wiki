@@ -2,7 +2,7 @@
 
 ## Lab Session Contents - 10 - Documentation and Resources
 
-[Previous](JNUC2019-Lab-Session-K-Scripts) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Next
+[Previous](JNUC2019-Lab-Session-L-Advanced) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Next
 
 
 ### Slide 6: Documentation and Resources
@@ -27,4 +27,4 @@ The [Links and Resources page](https://github.com/PixarAnimationStudios/ruby-jss
 
 #### Thank You!!!
 
-[Previous](JNUC2019-Lab-Session-K-Scripts) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Next
+[Previous](JNUC2019-Lab-Session-L-Advanced) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Next
