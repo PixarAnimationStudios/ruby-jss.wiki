@@ -1,6 +1,6 @@
 # Hands On, Real-time Classic API Using ruby-jss
 
-## Lab Session Contents - 7 - Changing an Extention Attribute for the Computers in a Group
+## Lab Session Contents - 8 - Changing an Extention Attribute for the Computers in a Group
 
 [Previous](JNUC2019-Lab-Session-H-Adding-to-Groups) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-J-Deleting-Things)
 

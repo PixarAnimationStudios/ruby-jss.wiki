@@ -1,6 +1,6 @@
 # Hands On, Real-time Classic API Using ruby-jss
 
-## Lab Session Contents - 8 - Scripts
+## Lab Session Contents -10 - Scripts
 
 [Previous](JNUC2019-Lab-Session-J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-L-Advanced)
 

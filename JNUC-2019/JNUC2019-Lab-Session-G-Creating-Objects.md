@@ -1,6 +1,6 @@
 # Hands On, Real-time Classic API Using ruby-jss
 
-## Lab Session Contents - 5 - Creating Objects
+## Lab Session Contents - 6 - Creating Objects
 
 [Previous](JNUC2019-Lab-Session-F-Fetching-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-H-Adding-to-Groups)
 

@@ -1,6 +1,6 @@
 # Hands On, Real-time Classic API Using ruby-jss
 
-## Lab Session Contents - 9 - Advanced ruby-jss
+## Lab Session Contents - 11 - Advanced ruby-jss
 
 [Previous](JNUC2019-Lab-Session-K-Scripts) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-M-Docs)
 

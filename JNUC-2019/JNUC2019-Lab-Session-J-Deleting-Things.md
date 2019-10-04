@@ -1,6 +1,6 @@
 # Hands On, Real-time Classic API Using ruby-jss
 
-## Lab Session Contents - 8 - Deleting Things
+## Lab Session Contents - 9 - Deleting Things
 
 [Previous](JNUC2019-Lab-Session-I-Changing-EAs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-K-Scripts)
 

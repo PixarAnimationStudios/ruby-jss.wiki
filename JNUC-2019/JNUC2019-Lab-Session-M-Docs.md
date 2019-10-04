@@ -1,6 +1,6 @@
 # Hands On, Real-time Classic API Using ruby-jss
 
-## Lab Session Contents - 10 - Documentation and Resources
+## Lab Session Contents - 12 - Documentation and Resources
 
 [Previous](JNUC2019-Lab-Session-L-Advanced) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Next
 
