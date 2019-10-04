@@ -1,5 +1,11 @@
 # Hands On, Real-time Classic API Using ruby-jss
 
+**Please Install ruby-jss ASAP**
+```
+xcode-select --install
+sudo gem install ruby-jss --bindir /usr/local/bin
+```
+
 Since this is an interactive lab, and not a presentation, there aren't many slides.
 
 These pages are the basic script for the lab, and we'll be working directly from them.
