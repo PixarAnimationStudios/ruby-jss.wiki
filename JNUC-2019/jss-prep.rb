@@ -1,11 +1,20 @@
+# This file is for chris to prep the JSS at 'tryitout.jamfcloud.com'
+# before the lab session.
+
+# Its a good example of a one-off task that he regularly does in irb
+# usin ruby-jss.
+
+
 require 'ruby-jss'
-JSS::VERSION
-JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: 'setup'
+
+JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
 
 # Make sure that at least one user of a managed & supervised ipad has a laptop also
 # if not, make two
 mgd_laptop_users = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] }.map { |macinfo| macinfo[:username] }
+
 mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && ipad[:supervised] }
+
 reportable_count = mgd_supd_ipads.select { |ipad| mgd_laptop_users.include? ipad[:username] }.size
 
 if reportable_count.zero?
@@ -63,3 +72,46 @@ JSS::ComputerGroup.delete grp_id if grp_id
 comp_base_name = 'my-awesome-computer'
 victim_ids = JSS::Computer.map_all_ids_to(:name, :refresh).select { |id, name| name.start_with? comp_base_name }.keys
 JSS::Computer.delete victim_ids
+
+# Make sure there's a 'vip' user ext attrib
+
+ea_name = 'vip'
+ea_id = JSS::UserExtensionAttribute.valid_id ea_name, :refresh
+JSS::UserExtensionAttribute.delete ea_id if ea_id ; pp JSS.api.object_list_cache
+
+ea = nil
+ea = JSS::UserExtensionAttribute.make name: ea_name
+ea.data_type = 'String'
+ea.description = 'If yes, this user is a Very Important Pigeon'
+ea.input_type = 'Text Field'
+ea.save
+
+# make sure at least 5 users have yes in that ea
+user_ids = []
+
+until user_ids.size == 5
+  id = JSS::User.all_ids.sample
+  user_ids << id unless user_ids.include? id
+end
+
+user_ids.each do |uid|
+  user = JSS::User.fetch id: uid
+  user.set_ext_attr ea_name, 'yes'
+  user.save
+end
+
+# and a 'VIPs' Users smart group that uses it
+ugrp_name = 'VIPs'
+grp_id = JSS::UserGroup.valid_id ugrp_name, :refresh
+JSS::UserGroup.delete grp_id if grp_id
+
+grp = JSS::UserGroup.make name: ugrp_name, type: :smart
+
+crtn_0 = JSS::Criteriable::Criterion.new(
+  and_or: :and,
+  name: 'vip',
+  search_type: 'is',
+  value: 'yes'
+)
+grp.criteria =  JSS::Criteriable::Criteria.new [crtn_0]
+grp.save
