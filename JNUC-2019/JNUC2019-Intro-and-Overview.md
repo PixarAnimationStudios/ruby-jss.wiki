@@ -73,27 +73,27 @@ The things we do in irb are directly translatable to writing programs to run as 
 Here's what we'll cover:
 
 * installing ruby-jss and launching irb
-* ruby basics
-  - collections: Arrays & Hashes
-  - iterators
 * ruby-jss basics
   - connecting to the API
   - listing objects
   - fetching objects
   - changing and updating objects
   - deleting objects
+* ruby basics
+  - classes & methods
+  - collections: Arrays & Hashes
+  - iterators
 * real-life examples
   - updating extension attribute values
-  - disabling all policies RIGHT NOW!!
-  - ...
+  - maintaining 'dynamic' static groups between object types
 * a quick look at the documentation, and how to read it.
 
-More advanced stuff we won't cover in the lab, but will be mentioned:
+More advanced stuff we won't cover in the lab, but may be mentioned:
 
 * Client-side coding
 * Scoping & Scope objects
 * Criteria & Criterion objects
 * Multiple simultaneous API connections
-* security considerations
+* Security considerations
 * The Jamf Pro API
 * Server Clustering
