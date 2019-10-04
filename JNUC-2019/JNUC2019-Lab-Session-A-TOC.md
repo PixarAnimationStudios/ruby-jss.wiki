@@ -10,7 +10,7 @@ Since this is an interactive lab, and not a presentation, there aren't many slid
 
 These pages are the basic script for the lab, and we'll be working directly from them.
 
-Please have them open during the lab to help you follow along and to speed things up by copying and pasting lines of code into a termina.
+Please have them open during the lab to help you follow along and to speed things up by copying and pasting lines of code into a terminal.
 
 You can also come back afterwards for reference.
 
