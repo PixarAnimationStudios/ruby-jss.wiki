@@ -2,9 +2,11 @@
 
 Since this is an interactive lab, and not a presentation, there aren't many slides.
 
-These pages are the basic script for the lab work we'll be doing.
+These pages are the basic script for the lab, and we'll be working directly from them.
 
-Feel free to have it open during the lab to help you follow along, and come back afterwards for reference.
+Please have it open during the lab to help you follow along and to speed things up by copying and pasting lines of code into a termina.
+
+You can also come back afterwards for reference.
 
 - [Intro](JNUC2019-Lab-Session-B-intro)
 - [Launching irb & connecting to the Classic API ](JNUC2019-Lab-Session-C-Connecting)
