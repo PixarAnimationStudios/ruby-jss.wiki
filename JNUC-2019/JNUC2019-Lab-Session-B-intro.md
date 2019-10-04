@@ -4,7 +4,7 @@
 
 Previous &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-D-Listing-Objects)
 
-### Slide 1:  Introductions
+### Slides 1 & 2:  Introductions
 
 - If needed, please get ruby-jss installed during rest of intro
 ```
@@ -14,18 +14,20 @@ sudo gem install ruby-jss --bindir /usr/local/bin
 - The link to this page is shown
 - Sam introduces himself, and Dev. Relations
 - Sam talks a little about ruby-jss, introduces Chris
+
+
 - Chris introduces himself, gives short history of ruby-jss
   - Notice, as we go, that you will never see or type any XML or JSON
 
 
-### Slide 2: Lab Objectives
+### Slide 3: Lab Objectives
 
 - Use ruby-jss and irb as a live 'shell' to a JSS, performing realtime tasks
 - Learn a little about Ruby and irb
 - Write an executable script automating a task
 - Overview of Documentation & Online resources
 
-### Slide 3: Agenda
+### Slide 4: Agenda
 
 - Getting connected
   - Launching irb, requiring ruby-jss, connection to the API
