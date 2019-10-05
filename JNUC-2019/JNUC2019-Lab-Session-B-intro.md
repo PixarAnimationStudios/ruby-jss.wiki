@@ -2,7 +2,7 @@
 
 ## Lab Session Contents - 1 - Intro
 
-Previous &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-D-Listing-Objects)
+Previous &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-C-Connecting)
 
 ### Slide 1:  Introductions
 
@@ -44,4 +44,4 @@ sudo gem install ruby-jss --bindir /usr/local/bin
 
 -- Lets just jump right in and do realtime things with a live JSS.
 
-Previous &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-D-Listing-Objects)
+Previous &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-C-Connecting)
