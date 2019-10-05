@@ -24,6 +24,11 @@ The [Links and Resources page](https://github.com/PixarAnimationStudios/ruby-jss
 - ruby language tutorials and docs
 - info about ruby gems
 
+#### Contribute!
+
+- ruby-jss is open-source software, and it doesn't implement the entire Classic API.
+
+- If you enjoy coding in ruby and would like to help expand ruby-jss, please do! I'm happy to help!
 
 #### Thank You!!!
 
