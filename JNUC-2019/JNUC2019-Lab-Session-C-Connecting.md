@@ -32,7 +32,7 @@ irb(main):001:0>
 
 - In irb, tell ruby that you want to use ruby-jss:
 
-```
+```ruby
 require 'ruby-jss'
 # => true
 ```
@@ -43,7 +43,7 @@ require 'ruby-jss'
 
 - While we're requiring, lets do this
 
-```
+```ruby
 require 'pp'
 # => true
 ```
@@ -57,7 +57,7 @@ require 'pp'
 
 #### connecting to the Classic API
 
-```
+```ruby
 JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
 
 # Enter the password for JSS user jnuc2019@tryitout.jamfcloud.com:
