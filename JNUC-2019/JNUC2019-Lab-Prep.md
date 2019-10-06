@@ -3,8 +3,10 @@
 **Interactive Lab, Thursday, Nov. 14, 10:15am, Regency Room**
 
 ## Prepare for Attending the Lab
-tldr:
 
+----
+
+> tldr:
 ```
 xcode-select --install
 sudo gem install ruby-jss --bindir /usr/local/bin
@@ -13,6 +15,10 @@ or if you already have ruby-jss installed:
 ```
 sudo gem update ruby-jss --bindir /usr/local/bin
 ```
+
+----
+
+
 
 If you plan on attending the lab, please do the following before you arrive.
 
