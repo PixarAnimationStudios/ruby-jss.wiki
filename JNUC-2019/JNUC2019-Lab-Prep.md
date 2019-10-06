@@ -5,8 +5,7 @@
 ## Prepare for Attending the Lab
 
 ----
-
-> tldr:
+tldr:
 ```
 xcode-select --install
 sudo gem install ruby-jss --bindir /usr/local/bin
