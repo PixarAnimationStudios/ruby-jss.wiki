@@ -1,4 +1,8 @@
-Online info about ruby-jss, and Ruby programming.
+# Hands On, Real-time Classic API Using ruby-jss
+## Jamf Nation User Conference 2019, Hyatt Regency Minneapolis
+**Interactive Lab, Thursday, Nov. 14, 10:15am, Regency Room**
+
+## Online info about ruby-jss, and Ruby programming.
 
 ### ruby-jss
 ----

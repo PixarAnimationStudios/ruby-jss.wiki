@@ -1,14 +1,23 @@
 # Hands On, Real-time Classic API Using ruby-jss
+## Jamf Nation User Conference 2019, Hyatt Regency Minneapolis
+**Interactive Lab, Thursday, Nov. 14, 10:15am, Regency Room**
 
 ## Prepare for Attending the Lab
-
-If you plan on attending the lab, please do the following before you arrive.
-Doing so will allow more time for learning about ruby-jss itself.
-
 tldr:
 
-     xcode-select --install
-     sudo gem install ruby-jss --bindir /usr/local/bin
+```
+xcode-select --install
+sudo gem install ruby-jss --bindir /usr/local/bin
+```
+or if you already have ruby-jss installed:
+```
+sudo gem update ruby-jss --bindir /usr/local/bin
+```
+
+If you plan on attending the lab, please do the following before you arrive.
+
+Doing so will allow more time for learning about ruby-jss itself.
+
 
 **IMPORTANT** Please make sure you have installed ruby-jss version 1.1.4 or higher. It contains fixes for some bugs discovered while creating this lab!
 
@@ -42,13 +51,15 @@ to install the XCode command-line tools on your mac.
 
 To do so, run
 
-     xcode-select --install
+```
+xcode-select --install
+```
 
 in a terminal window. You'll be prompted in the GUI to install the latest version from the Apple Developer site.
 
 This is needed because one of the libraries used by ruby-jss has to be compiled.
 
-### Install ruby-jss
+### Install or update ruby-jss
 
 Along with ruby itself, macOS currently has the `gem` command pre-installed. Gems are ruby software
 packages, and `gem` is the command for installing, updating and maintaining them. Thousands are
@@ -56,11 +67,15 @@ available at [rubygems.org](https://rubygems.org), which is where they are downl
 
 To install ruby-jss, just run this command in a terminal window in an admin account on your mac
 
-    sudo gem install ruby-jss --bindir /usr/local/bin
+```
+sudo gem install ruby-jss --bindir /usr/local/bin
+```
 
 If you already have ruby-jss installed, please update it
 
-  sudo gem update ruby-jss --bindir /usr/local/bin
+```
+sudo gem update ruby-jss --bindir /usr/local/bin
+```
 
 **IMPORTANT** Please make sure you have installed ruby-jss version 1.1.4 or higher. It contains fixes for some bugs discovered while creating this lab!
 

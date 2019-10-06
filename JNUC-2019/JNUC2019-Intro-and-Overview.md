@@ -1,4 +1,8 @@
-# Welcome to ruby-jss
+# Hands On, Real-time Classic API Using ruby-jss
+## Jamf Nation User Conference 2019, Hyatt Regency Minneapolis
+**Interactive Lab, Thursday, Nov. 14, 10:15am, Regency Room**
+
+## Welcome to ruby-jss
 
 Jamf Pro's Classic API provides RESTful, programmatic access to much of what's available in the Jamf Pro web interface, in either JSON or XML format.
 
@@ -54,39 +58,37 @@ Which one would your mother understand more easily?
 
 Not only your mother, which one will you understand more easily in 2 years, when you need to make some changes to the script or adapt it for some other purpose?  Or your co-workers who need to work with it while you're on vacation trekking in the Himalayas?
 
-When using ruby-jss, you don't have to worry about the details of the connection headers, insecure use of the password on a command-line, parsing or formatting XML or JSON - All of that is handled 'under the hood' for you. You can focus on the objects in your JSS - the computers, devices, groups, policies, packages, profiles, and so on. Your code will reflect them and their attributes at a conceptual level, increasing the writability, readability, and maintainability of your code.
+When using ruby-jss, you don't have to worry about the details like connection headers, parsing or formatting XML or JSON, GET vs PUT vs POST, the URL paths for related API items, and so on.
 
- Ruby's syntax may be a bit different from bash, but it isn't hard to learn, especially when you have API tasks to automate.
+All of that is handled 'under the hood' for you. You can focus on the objects in your JSS - the computers, devices, groups, policies, packages, profiles, etc, and their properties and actions. Your code will reflect them and their attributes at a conceptual level, increasing the writability, readability, and maintainability of your code.
 
- Not only will it be easier to write programs to automate repeated tasks, you can also use ruby-jss with Interactive Ruby, a.k.a. `irb` to act as a sort of live 'shell' to your Jamf Pro server.
+Ruby's syntax may be a bit different from Bash, but it isn't hard to learn, especially when you have API tasks to automate. If you have experience with Python or Javascript, it'll be even easier.
 
- This allows you to easily perform all sorts of one-off tasks using the Classic API in real-time.
+Not only will it be easier to write programs to automate repeated tasks, you can also use ruby-jss with Interactive Ruby, a.k.a. `irb` to act as a sort of live 'shell' to your Jamf Pro server. This allows you to easily perform all sorts of one-off tasks using the Classic API in real-time.
 
 ## The JNUC Interactive Lab
 
 In the 2019 JNUC interactive lab *Hands on, Real-time Classic API Using ruby-jss* we're going to do just that.
 
-We'll use `irb` and ruby-jss to connect to a Jamf Pro server and do things in realtime.
+We'll use `irb` and ruby-jss to connect to a live Jamf Pro server and do things in realtime.
 
-The things we do in irb are directly translatable to writing programs to run as needed. Just like bash code can be run live in a shell, or executed from a file, so can ruby be run live in irb, or exectuted from a file; the code is the same in both situations.
+The things we do in irb are apply directly to writing programs for automating repeated tasks. Just like bash code can be run live in a shell, or executed from a file, so can ruby be run live in irb, or exectuted from a file; the code is the same in both situations.
 
 Here's what we'll cover:
 
-* installing ruby-jss and launching irb
-* ruby-jss basics
-  - connecting to the API
-  - listing objects
-  - fetching objects
-  - changing and updating objects
-  - deleting objects
-* ruby basics
-  - classes & methods
-  - collections: Arrays & Hashes
-  - iterators
-* real-life examples
-  - updating extension attribute values
-  - maintaining 'dynamic' static groups between object types
-* a quick look at the documentation, and how to read it.
+* Installing ruby-jss and launching irb
+* Realtime ruby-jss tasks
+  - Listing Jamf Pro Objects
+  - Fetching Jamf Pro Objects
+  - Changing & Updating Jamf Pro Objects
+  - Deleting Jamf Pro Objects
+* Ruby Basics we'll see along the way
+  - Classes (object types) & Methods (functions)
+  - Collections: Arrays & Hashes
+  - Iterators: Easy looping through collections
+* Scripted Tasks
+  - Maintaining 'dynamic' static groups between object types
+* A quick look at the documentation, and how to read it.
 
 More advanced stuff we won't cover in the lab, but may be mentioned:
 
