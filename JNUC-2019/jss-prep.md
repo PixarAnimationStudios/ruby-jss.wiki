@@ -52,12 +52,9 @@ end
 # make sure our computer ext attr is what we want
 ea_name = 'JNUC-2019-LabUser'
 ea_id = JSS::ComputerExtensionAttribute.valid_id ea_name, :refresh
-JSS::ComputerExtensionAttribute.delete ea_id if ea_id ; pp JSS.api.object_list_cache
+JSS::ComputerExtensionAttribute.delete ea_id if ea_id # ; pp JSS.api.object_list_cache
 
-sleep 5 # let the JSS catch up
-
-# TODO  Note concerns of speed/timing to sam
-
+sleep 60 # let the JSS catch up
 
 ea = nil
 ea = JSS::ComputerExtensionAttribute.make name: ea_name
@@ -66,20 +63,49 @@ ea.description = 'The name of the lab attendee who created this computer'
 ea.input_type = 'Text Field'
 ea.save
 
+###############
+
 # Clean up any items made in testing
+
+# Computer Group
 grp_name = 'my-awesome-computer-group'
+
+# get the group's id
 grp_id = JSS::ComputerGroup.valid_id grp_name
+
+# delete the group, this will refresh the cached list of groups
 JSS::ComputerGroup.delete grp_id if grp_id
 
+# TESTING Cloud stuff...
+# counter
+secs_passed = 0
+
+# check every second to see if the name or id are still being returned
+# by the API's full list
+loop do
+  puts "After #{secs_passed} seconds, re-reading from JSSResource/computergroups each time:"
+  puts "  id #{grp_id} is in the list: #{JSS::ComputerGroup.all_ids.include? grp_id}"
+  puts "  name #{grp_name} is in the list: #{JSS::ComputerGroup.all_names.include? grp_name}"
+  sleep 1
+  secs_passed += 1
+
+  # refresh the cached list of groups again
+  JSS::ComputerGroup.all :refresh
+end
+
+sleep 60 # let the JSS catch up
+
+# Computers
 comp_base_name = 'my-awesome-computer'
 victim_ids = JSS::Computer.map_all_ids_to(:name, :refresh).select { |id, name| name.start_with? comp_base_name }.keys
 JSS::Computer.delete victim_ids
 
-# Make sure there's a 'vip' user ext attrib
-
+# Make sure there's a 'vip' User ext attrib
 ea_name = 'vip'
 ea_id = JSS::UserExtensionAttribute.valid_id ea_name, :refresh
-JSS::UserExtensionAttribute.delete ea_id if ea_id ; pp JSS.api.object_list_cache
+JSS::UserExtensionAttribute.delete ea_id if ea_id # ; pp JSS.api.object_list_cache
+
+sleep 60 # let the JSS catch up
 
 ea = nil
 ea = JSS::UserExtensionAttribute.make name: ea_name
