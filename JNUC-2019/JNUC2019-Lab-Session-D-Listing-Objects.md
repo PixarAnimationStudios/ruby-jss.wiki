@@ -34,6 +34,7 @@ end ;0
 - Lets look at this line-by-line and see what it did
 
 ```ruby
+# DO NOT PASTE THIS into irb, its just referring to the pasted stuff above
 JSS::ComputerGroup.all.each do |grp_data|
 ```
 
@@ -65,6 +66,7 @@ pp JSS::ComputerGroup.all ;0
 - back to that first line of code
 
 ```ruby
+# DO NOT PASTE THIS into irb, its just referring to the pasted stuff above
 JSS::ComputerGroup.all.each do |grp_data|
 ```
 
@@ -81,6 +83,7 @@ JSS::ComputerGroup.all.each do |grp_data|
 - The whole block of code we're running for each Hash is
 
 ```ruby
+# DO NOT PASTE THIS into irb, its just referring to the pasted stuff above
 do |grp_data|
   next if grp_data[:is_smart]
   puts "Static Group: #{grp_data[:name]}"
