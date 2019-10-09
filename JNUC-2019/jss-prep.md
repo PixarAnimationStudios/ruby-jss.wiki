@@ -55,7 +55,7 @@ ea_name = 'JNUC-2019-LabUser'
 ea_id = JSS::ComputerExtensionAttribute.valid_id ea_name, :refresh
 
 # examine it to make sure it is what we want
-pp JSS::ComputerExtensionAttribute.fetch id: ea_id
+pp JSS::ComputerExtensionAttribute.fetch id: ea_id ; 0
 
 # if not, delete and recreate it
 JSS::ComputerExtensionAttribute.delete ea_id if ea_id # ; pp JSS.api.object_list_cache
@@ -87,7 +87,7 @@ ugrp_name = 'VIPs'
 grp_id = JSS::UserGroup.valid_id ugrp_name, :refresh
 
 # Fetch it and examine it to make sure its OK
-pp JSS::UserGroup.fetch( name: ugrp_name)
+pp JSS::UserGroup.fetch( name: ugrp_name) ;0
 
 # It not, delete and recreate it
 JSS::UserGroup.delete grp_id if grp_id
@@ -105,7 +105,7 @@ grp.save
 ea_name = 'vip'
 ea_id = JSS::UserExtensionAttribute.valid_id ea_name, :refresh
 # examine it to make sure it is what we want
-pp JSS::UserExtensionAttribute.fetch id: ea_id
+pp JSS::UserExtensionAttribute.fetch id: ea_id ;0
 
 # if not, delete and recreate it
 JSS::UserExtensionAttribute.delete ea_id if ea_id # ; pp JSS.api.object_list_cache
@@ -123,17 +123,19 @@ sleep 60
 ugrp = JSS::UserGroup.fetch name: ugrp_name ;0
 
 if ugrp.members.size < 5
-user_ids = []
-until user_ids.size == 5
-  id = JSS::User.all_ids.sample
-  user_ids << id unless user_ids.include? id
-end
+  user_ids = []
+  until user_ids.size == 5
+    id = JSS::User.all_ids.sample
+    user_ids << id unless user_ids.include? id
+  end
 
-user_ids.each do |uid|
-  user = JSS::User.fetch id: uid
-  user.set_ext_attr ea_name, 'yes'
-  user.save
-end
+
+  user_ids.each do |uid|
+    user = JSS::User.fetch id: uid
+    user.set_ext_attr ea_name, 'yes'
+    user.save
+  end
+end # if
 
 # delete the groups used for the script, if present
 cgrp_id = JSS::ComputerGroup.valid_id 'ChrissVIP-Computers', :refresh
