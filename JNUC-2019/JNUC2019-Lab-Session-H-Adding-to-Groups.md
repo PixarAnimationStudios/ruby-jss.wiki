@@ -13,7 +13,7 @@
   - We'll do that later in a script.
 
 
-- The `change_membership` is a little different from most methods that change objects.
+- The `change_membership` method is a little different from most methods that change objects.
   - It uses the ability of the API to add and remove group members directly and immediately
 
 ```ruby

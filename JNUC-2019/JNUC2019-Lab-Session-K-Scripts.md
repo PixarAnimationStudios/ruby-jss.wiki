@@ -11,6 +11,7 @@
 
 - Its great to have a live, interactive shell to do things in your JS
 
+
 - Now lets save some ruby into a script we can run whenever we need
 
 
@@ -25,13 +26,18 @@
   - A Mobile Device group of devices assigned to those VIPs
 
 
+
 - In the Jamf UI, you can't create Computer or Device smart groups based on a User extension attribute
+
 
 - Here's a script to automatically maintain static Computer and Device groups
 
+
 - To make this work here in the lab, we'll each have to create our own computer and device groups, so when we can update the
 
+
 - The user group and user EA already exists
+
 
 - Think up a couple of unique names for your two groups and create them now:
 
@@ -45,14 +51,18 @@ JSS::MobileDeviceGroup.make(name: 'ChrissVIP-Devices', type: :static).save ;0
 
 - Notice that I'm using `make` and `save` on one line
 
-- Doing so requires that I use parentheses around the parameters for `make`, otherwise ruby wouldn't understand the whole line.
+
+- Doing so requires parentheses around the parameters for `make`, otherwise ruby wouldn't understand the whole line.
 
 
-- Open up a text editor and paste in the script below.
-  - If needed, open another terminal window, don't quit irb yet.
+- Open a new terminal window, we'll use it to run our script, leaving our irb terminal in place
 
 
-- Change the COMPUTER_GROUP and DEVICE_GROUP values to the names of the groups you just created.
+- Open up a text editor and paste in the script below
+  - If you want to use vi or emacs, use the new terminal window.
+
+
+- In the script change the COMPUTER_GROUP and DEVICE_GROUP values to the names of the groups you just created.
   - make sure to stay inside the quotes
 
 ```ruby
@@ -83,7 +93,7 @@ user_group.member_ids.each do |user_id|
   # fetch the user object
   user = JSS::User.fetch id: user_id
 
-  puts "----- Processing user: #{user.name}"
+  puts "--- Processing user: #{user.name}"
 
   # loop thru their computers, adding to the computer group
   user.computers.each do |comp|
@@ -99,33 +109,46 @@ user_group.member_ids.each do |user_id|
 
 end # user_group.member_ids.each
 
-puts '----- Done with users'
+puts '--- Done with users'
 
 # add_member doesn't save immediately like change_membership
 # so we need to save the group changes
 comp_group.save
-puts '----- Saved Computer Group'
+puts '--- Saved Computer Group'
 
 dev_group.save
-puts '----- Saved Mobile Device Group'
+puts '--- Saved Mobile Device Group'
 
 puts 'All Done!'
-
 ```
 
 - Save the script some where on your computer
 
-- make the file executable, `chmod 755 /path/to/script`
+- make the file executable
+  - In the new terminal, type `chmod 755 /path/to/script`
 
 
 - before we run the script, take a moment to look through it
   - The comments explain what its doing
 
 
-- Now you can run it by name `/path/to/scripts`
+- Now you can run it by name in the new terminal: `/path/to/scripts`
+
 
 - You'll be prompted for the password, use anything
 
+
+- when it's finished, lets check in irb to see if the groups now have members
+
+```ruby
+pp JSS::ComputerGroup.fetch(name: 'ChrissVIP-Computers').member_names ;
+# [Array of names]
+# => 0
+
+pp JSS::MobileDeviceGroup.fetch(name: 'ChrissVIP-Devices').member_names ;0
+# [Array of names]
+# => 0
+```
 
 - In the real world, this script would be more robust and refined
   - catching errors and reporting them properly
