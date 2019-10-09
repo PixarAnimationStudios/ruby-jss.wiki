@@ -132,7 +132,7 @@ pp JSS::MobileDevice.all_wifi_mac_addresses ;0
 # => 0
 ```
 
-- These methods are really just manipulationg the same array of Hashes that you get from `all`
+- These methods are really just manipulating the same array of Hashes that you get from `all`
 
 - If you call one of the `all` methods more than once, first is slow, others are fast
 
@@ -144,7 +144,7 @@ pp JSS::MobileDevice.all_wifi_mac_addresses ;0
 - here's the same list we just looked at
   - when we run it again, its fast, when we provide :refresh, its slower
 
-```
+```ruby
 pp JSS::MobileDevice.all_wifi_mac_addresses ;0
 # [array of macaddrs]
 # => 0

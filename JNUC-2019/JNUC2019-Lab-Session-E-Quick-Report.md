@@ -10,13 +10,32 @@
 
 - But occasionally you'll want something a bit more complex
 
+
 - For example, A report of device name, serial, and username for all iPads that are managed & supervised, whose users also have a managed Mac laptop.
 
+
+- first we need a list of all the managed laptops
 
 ```ruby
 mgd_laptops = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] } ;0
 # => 0
+```
 
+- Use the `all_laptops` method to get the list of laptops
+
+- But we only want the managed ones, so we use another iterator `select` to filter them out.
+  - Like `each` select loops thru and passes each hash into a block of code.
+  - `select` remembers the ones where the block evaluated to `true`
+  - our code block look at the `:managed` value in each Hash, which is true or false
+  - `select` then returns a new array, with only the hashes that were 'true'
+
+
+- and we store that in the variable `mdg_laptops` to use later.
+
+
+- Lets look at the contents of `mdg_laptops` and how many laptops it contains:
+
+```ruby
 pp mgd_laptops ;0
 # [array of hashes]
 # =>0
@@ -25,49 +44,42 @@ mgd_laptops.size
 # => 85
 ```
 
-- Use the `all_laptops` method to get the list of laptops
-
-- But we only want the managed ones, so we use another iterator `select` to filter them out.
-
-- Like `each` select loops thru and passes each hash into a block of code.
-
-- `select` remembers the ones where the block evaluated to `true`
-
-- our code block look at the `:managed` value in each Hash, which is true or false
-
-- `select` then returns a new array, with only the hashes that were 'true'
-
-- and we store that in the variable `mdg_laptops` to use later.
-
+- But we really want an array of usernames, not an array of hashes, so:
 
 ```ruby
 mgd_laptop_users = mgd_laptops.map { |macinfo| macinfo[:username] }  ;0
 # => 0
+```
 
+- Here we're using yet another iterator: `map`
+  - This loops thru the Array, building a new Array with the value calculated in the code block
+  - `map` then returns the new array
+  - Our code block is just extracting the :username value from each Hash
+
+
+- We get an Array of usernames, which we store in the var. `mgd_laptop_users` to use later
+
+
+- here it is:
+
+```ruby
 pp mgd_laptop_users ;0
 # [array of usernames]
 # => 0
 ```
 
-- Now we're using yet another iterator: `map`
-
-- This loops thru the Hashes in the Array, building another Array with the value calculated in the code block
-
-- `map` then returns the new array
-
-- Our code block is just extracting the :username value from each Hash
-
-- We get an Array of usernames, which we store in the var. `mgd_laptop_users` to use later
-
+- Now its time to get our list of iPads, we need all the ones that are managed and supervised
 
 ```ruby
 mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && ipad[:supervised] } ;0
 # => 0
 ```
 
-- We use `select` again, on the Array of `all_ipads` to select the ones that are both managed and supervised
+- We use `select` again, on the Array of `all_ipads` to get the ones that are both managed and supervised
+
 
 - saving them in the var. `mgd_supd_ipads`
+
 
 - Now that we've gathered the data we need, lets print our report
 
@@ -83,7 +95,7 @@ end ;0
 - Use `each` to loop through our managed, supervised ipads
 
 
-- we skip the ipad unless its user's name is in the list of laptop usernames we saved above
+- Use `next` to skip the ipad unless its user's name is in the array of laptop usernames we saved above
   - Arrays have a method `include?` that returns true or false
 
 
