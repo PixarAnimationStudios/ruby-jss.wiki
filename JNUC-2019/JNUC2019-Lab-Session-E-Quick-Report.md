@@ -6,12 +6,17 @@
 
 
 - The Jamf Pro UI can automate the generation of some reports.
+  - But occasionally you'll want something a bit more complex
 
 
-- But occasionally you'll want something a bit more complex
+- For example, A report of
+  - device name, serial, and username
+  - for all iPads that are
+    - managed & supervised
+    - whose users also have a managed Mac laptop.
 
 
-- For example, A report of device name, serial, and username for all iPads that are managed & supervised, whose users also have a managed Mac laptop.
+- lets extract that data now
 
 
 - first we need a list of all the managed laptops
@@ -21,19 +26,20 @@ mgd_laptops = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] } ;
 # => 0
 ```
 
-- Use the `all_laptops` method to get the list of laptops
+- Use the `all_laptops` method on the Computer class to get the list of laptops
 
-- But we only want the managed ones, so we use another iterator `select` to filter them out.
-  - Like `each` select loops thru and passes each hash into a block of code.
+
+- But we only want the managed ones, so we use another iterator `select` to filter the list.
+  - Like `each`,  `select` loops thru and passes each item of the array into a block of code.
   - `select` remembers the ones where the block evaluated to `true`
-  - our code block look at the `:managed` value in each Hash, which is true or false
+  - our code block just looks at the `:managed` value in each Hash, which contains true or false
   - `select` then returns a new array, with only the hashes that were 'true'
 
 
-- and we store that in the variable `mdg_laptops` to use later.
+- we store the filtered array in the variable `mdg_laptops` to use in the next step.
 
 
-- Lets look at the contents of `mdg_laptops` and how many laptops it contains:
+- First, lets look at the contents of `mdg_laptops` and how many laptops it contains:
 
 ```ruby
 pp mgd_laptops ;0
@@ -53,7 +59,8 @@ mgd_laptop_users = mgd_laptops.map { |macinfo| macinfo[:username] }  ;0
 
 - Here we're using yet another iterator: `map`
   - This loops thru the Array, building a new Array with the value calculated in the code block
-  - `map` then returns the new array
+    - Each item in the new Array is 'mapped' to the corresponding item in the original array
+  - The `map` method then returns the new array
   - Our code block is just extracting the :username value from each Hash
 
 

@@ -26,8 +26,8 @@ group = JSS::ComputerGroup.fetch name: grp_name ;0
 ea_name = 'JNUC-2019-LabUser'
 # => "JNUC-2019-LabUser"
 
-ea_value = 'Chris Lasell'
-# => "Chris Lasell"
+ea_value = 'Jeaux Bleaux'
+# => "Jeaux Bleaux"
 ```
 
 - and now we loop through the group members using `each` on the array of `member_ids` from the group
@@ -35,9 +35,13 @@ ea_value = 'Chris Lasell'
 ```ruby
 group.member_ids.each do |comp_id|
   computer = JSS::Computer.fetch id: comp_id
+
   orig_val = computer.ext_attrs[ea_name]
+
   computer.set_ext_attr ea_name, ea_value
+
   computer.save
+
   puts "Changed EA '#{ea_name}' from '#{orig_val}' to '#{ea_value}' for computer '#{computer.name}' "
 end
 # [ lines of output]
@@ -62,7 +66,7 @@ comp_to_check = JSS::Computer.fetch id: group.member_ids.sample ;0
 # => 0
 
 comp_to_check.ext_attrs[ea_name]
-# => "Chris Lasell"
+# => "Jeaux Bleaux"
 ```
 
 - The `sample` method on an array will return a random item from the array

@@ -6,7 +6,7 @@
 
 ### Creating a Static Group
 
-- Lets create a static group and do some work with it.
+- Let's create a static group and do some work with it.
 
 
 - ruby-jss can be used to create smart groups, but
@@ -17,6 +17,7 @@
   - something that no one else in this room is will to use
 
 ```ruby
+# REPLACE THE NAME IN THE QUOTES WITH SOMETHING UNIQUE
 grp_name = 'my-awesome-computer-group'
 # => "my-awesome-computer-group"
 ```
@@ -33,10 +34,13 @@ pp my_grp ;0
 ```
 
 - For objects in ruby-jss that are 'creatable', you use the `make` class method
-  - you must always provide a name, some classes require other info
+  - You must always provide a name, some classes require other info
+  - Group objects require `type:` which must be either `:static` or `:smart`
 
 
-- this just creates a local instance of the `ComputerGroup` class, and stores it in the variable `my_grp`
+- This just creates a _local_ instance of the `ComputerGroup` class, and stores it in the variable `my_grp`
+  - It isn't yet stored in the JSS, it only exists in ruby's memory
+
 
 - For now, we don't need to set any other values for this group, so lets save it to the JSS
 
@@ -45,6 +49,10 @@ pp my_grp ;0
 my_grp_id = my_grp.save
 # => 61
 ```
+
+- `save` sends changes to the API, either creating or updating the object in the JSS.
+  - You can also use `create` or `update` as appropriate
+
 
 - Whenever you use `save`, or `create` or `update` on a ruby-jss object, you get back the id number of the thing you created or updated.
 
@@ -66,11 +74,12 @@ my_grp_id = my_grp.save
   - again, choose something no one else will
 
 ```ruby
+# REPLACE THE NAME IN THE QUOTES WITH SOMETHING UNIQUE
 comp_base_name = 'my-awesome-computer'
 # => "my-awesome-computer"
 ```
 
-- now make an empty array to hold the ids of the computers we create
+- next make an empty array to hold the ids of the computers we create
 
 ```ruby
 new_comp_ids = []
@@ -82,10 +91,15 @@ new_comp_ids = []
 ```ruby
 5.times do |pass_num|
   comp_name = "#{comp_base_name}-#{pass_num}"
+
   comp_sn = comp_name + "-sn"
+
   comp_udid = `uuidgen`.chomp
+
   comp = JSS::Computer.make name: comp_name, sn: comp_sn, udid: comp_udid; 0
+
   new_comp_ids << comp.save
+
   puts "Created Computer '#{comp_name}'"
   puts "  id: #{new_comp_ids.last}"
   puts "  sn: #{comp_sn}"
@@ -120,6 +134,8 @@ end
 
 ```ruby
 pp JSS::Computer.all_names(:refresh).select { |name| name.start_with? comp_base_name } ;0
+# [array of computer names]
+# => 0
 ```
 
 [Previous](JNUC2019-Lab-Session-F-Fetching-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-H-Adding-to-Groups)

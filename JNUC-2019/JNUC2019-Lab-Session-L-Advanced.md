@@ -7,6 +7,8 @@
 
 - Back to the slides!
 
+----
+
 ### Slide 5: Advanced ruby-jss
 
 - We've only just scratched the surface of using ruby-jss
@@ -27,12 +29,26 @@
 
 - These can be uploaded programmatically
 
-#### Client-side ruby-jss
+- On clients, they can be installed and executed without running a policy
 
-- ruby wrappers for the `jamf` binary and `JamfHelper.app`
+#### Multiple Connections
 
-- Packages and Script objects can be installed and run
+- We've been using the 'default' connection in ruby-jss, which is good for lots of things
 
+- If needed, you can create connections stored in variables, and work with them simultaneously
+
+#### Server Clustering
+
+- If you have an on-prem installation with more than one Tomcat server, you can create one just for automation via the API
+  - This reduces load on the nodes your clients talk to.
+
+#### The Jamf Pro API
+
+- I'm working closely with Sam and his team as the Jamf Pro API continues to solidify
+
+- ruby-jss for JP-API is a deep rewrite, it should be more efficient and flexible
+
+- While the innards will be different, the objects should be very similar.
 
 
 [Previous](JNUC2019-Lab-Session-K-Scripts) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-M-Docs)

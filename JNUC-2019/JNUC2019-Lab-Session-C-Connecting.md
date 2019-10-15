@@ -51,7 +51,7 @@ require 'pp'
 - 'Pretty Print' allows us to examine ruby objects in irb in a more readable format.
 
 
-- Lots of my ruby commands will end with `;0`
+- Lots of these ruby commands will end with `;0`
   - Makes the irb responses even easier to read.
   - When writing scripts there's no need to do it.
 

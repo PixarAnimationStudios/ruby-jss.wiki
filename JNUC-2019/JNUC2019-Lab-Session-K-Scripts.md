@@ -4,21 +4,21 @@
 
 [Previous](JNUC2019-Lab-Session-J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-L-Advanced)
 
-- If there's not time for this, don't have folks run it now
-  - just take a quick look at it, or just mention it
-  - have folks check back here on their own
+- If there's not time for this, we don't do it now
+  - just take a quick look at it
+  - check back here on their own and try it later
 
 
-- Its great to have a live, interactive shell to do things in your JS
+- Its great to have a live, interactive shell to do things in your JSS
 
 
 - Now lets save some ruby into a script we can run whenever we need
 
 
-- We have:
+- In our JSS we have:
   - a User Extension Attribute that marks some users as VIPs
   - a smart user group of those users
-  - our company is volatile, people go in and out of this group a lot
+    - our company is volatile, people go in and out of this group a lot
 
 
 - We want:
@@ -42,9 +42,11 @@
 - Think up a couple of unique names for your two groups and create them now:
 
 ```ruby
+# CHANGE THE NAME IN THE QUOTES TO SOMETHING UNIQUE
 JSS::ComputerGroup.make(name: 'ChrissVIP-Computers', type: :static).save ;0
 # => 0
 
+# CHANGE THE NAME IN THE QUOTES TO SOMETHING UNIQUE
 JSS::MobileDeviceGroup.make(name: 'ChrissVIP-Devices', type: :static).save ;0
 # => 0
 ```
@@ -70,6 +72,7 @@ JSS::MobileDeviceGroup.make(name: 'ChrissVIP-Devices', type: :static).save ;0
 
 require 'ruby-jss'
 
+# CHANGE THE NAMES IN THE QUOTES TO SOMETHING UNIQUE
 COMPUTER_GROUP = 'YOUR GROUP NAME HERE'
 DEVICE_GROUP = 'YOUR GROUP NAME HERE'
 
@@ -150,10 +153,15 @@ pp JSS::MobileDeviceGroup.fetch(name: 'ChrissVIP-Devices').member_names ;0
 # => 0
 ```
 
+- Tada! A useful re-runable tool, in 27 lines of very readable code.
+
+
 - In the real world, this script would be more robust and refined
   - catching errors and reporting them properly
   - adding and removing the members as needed, not clearing and re-adding them every time
   - If automated, output would go to a log file
+
+
 
 
 

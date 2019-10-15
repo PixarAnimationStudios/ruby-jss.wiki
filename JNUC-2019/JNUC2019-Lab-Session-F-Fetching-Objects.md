@@ -8,15 +8,22 @@
 
 - Unfortunately, the list-data for `Policies.all `only includes their name and id.
 
-- For any other info about them, you have to fetch each full policy from the API and look at it
 
-- Alas, its way slower than using the list data
+```ruby
+pp JSS::Policy.all ;0
+# [Array of Hashes]
+# => 0
+```
+
+- For any other info about a policy, you have to fetch the full policy from the API and look at it
+
+- This is slower, but gives us far more power.
 
 ```ruby
 JSS::Policy.all_ids.each do |polid|
   pol = JSS::Policy.fetch id: polid
   next unless pol.trigger_events[:trigger_other]
-  puts "Name: '#{pol.name}', Custom Trigger: '#{pol.trigger_events[:trigger_other]}'"
+  puts "Name: '#{pol.name}'\n  Custom Trigger: '#{pol.trigger_events[:trigger_other]}'"
 end ;0
 # [lines of output]
 # => 0
@@ -33,17 +40,15 @@ end ;0
 
 
 - Policy objects have a `trigger_events` method that returns a hash of event keys
-  - most of them have the value `true` or `false`
-
-
-- Except `:trigger_other` key - it contains either
-  - a string, the custom trigger
-  - `nil` (which acts like 'false')
+  - most of the event keys have the value `true` or `false`
+  - Except `:trigger_other` key, it contains either
+    - a string, the custom trigger
+    - `nil` (which acts like 'false')
 
 
 - so the `next` command skips those that have `nil`
 
-- and we print out a line with the policy name and the trigger string.
+- and we print out two line with the policy name and the trigger string.
 
 
 [Previous](JNUC2019-Lab-Session-E-Quick-Report) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-G-Creating-Objects)

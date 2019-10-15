@@ -19,6 +19,7 @@ sudo gem install ruby-jss --bindir /usr/local/bin
 - Chris introduces himself, gives short history of ruby-jss
   - Notice, as we go, that you will never see or type any XML or JSON
 
+----
 
 ### Slide 3: Lab Objectives
 
@@ -26,6 +27,8 @@ sudo gem install ruby-jss --bindir /usr/local/bin
 - Learn a little about Ruby and irb
 - Write an executable script automating a task
 - Overview of Documentation & Online resources
+
+----
 
 ### Slide 4: Agenda
 
@@ -41,9 +44,16 @@ sudo gem install ruby-jss --bindir /usr/local/bin
   - Where are they, how to read them
 - Q & A
 
+----
 
--- While we can't spend tons of time talking about the Ruby language, I will point out some useful stuff for ruby-newbies
+- While we can't spend tons of time talking about the Ruby language, We will cover some basics as we go.
 
--- Lets just jump right in and do realtime things with a live JSS.
+- Lets just jump right in and do realtime things with a live JSS.
+
+
+- Please open this web page and follow along as we go
+  - You'll be able to copy & paste everything rather than type it all.
+
+
 
 Previous &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-C-Connecting)

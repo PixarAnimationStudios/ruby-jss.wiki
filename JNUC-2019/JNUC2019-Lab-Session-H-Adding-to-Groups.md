@@ -4,6 +4,7 @@
 
 [Previous](JNUC2019-Lab-Session-G-Creating-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-I-Changing-EAs)
 
+- Now we can add the computers we just created to the static group we just created!
 
 - There are a couple of ways to add and remove members from static groups
 
@@ -21,9 +22,13 @@ my_grp.change_membership add_members: new_comp_ids
 # => array of member data
 ```
 
-- `add_members:` takes an Array of any kind of identifiers; ids, names, serialnumbers, udids...
+- the `add_members:` parameter takes an Array of any kind of identifiers; ids, names, serialnumbers, udids, etc
+  - We already have an array of the ids of our computers: `new_comp_ids`
 
-- There's no need to do a `my_grp.save` when using `change_membership`, the changes are immediately applied to the JSS
+
+- There's no need to use `save` after using `change_membership`
+  - the changes are immediately applied to the JSS
+
 
 - You can also provide a `remove_members:` parameter to add and remove at the same time.
 

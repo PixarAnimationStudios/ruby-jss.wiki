@@ -59,7 +59,7 @@ pp JSS::ComputerGroup.all ;0
 # => 0
 ```
 
-- The Hashes in the `all` Array have at least `:id` and `:name`
+- The Hashes in the `all` Array have several keyed values, at least `:id` and `:name`
   - some classes have more info, as you can see groups have `:is_smart`
 
 
@@ -70,7 +70,7 @@ pp JSS::ComputerGroup.all ;0
 JSS::ComputerGroup.all.each do |grp_data|
 ```
 
-- We then called the `each` method on the array.
+- We then called the `each` method on the array that we get from `all`.
 
 
 - `each` is an 'iterator' method - it loops through the items in an array
@@ -78,9 +78,9 @@ JSS::ComputerGroup.all.each do |grp_data|
   - that var. is used in the block of code you provide
 
 
-- we use the variable `grp_data` to hold each hash as we loop thru
+- we use the variable `grp_data` to hold each hash as we loop thru they array of hashes
 
-- The whole block of code we're running for each Hash is
+- Here's the block of code we run for each hash in the array
 
 ```ruby
 # DO NOT PASTE THIS into irb, its just referring to the pasted stuff above
@@ -95,9 +95,14 @@ end
 
 - The second line prints a string containing the group name to stdout
   - Note how embedding stuff into strings is similar to bash.
+    - dbl quotes
+    - inside #{}
 
 
 - the `end` marks the end of the code block started by `do`
+
+- Thats all it takes to list the static groups
+
 
 - While that's a totally valid way to do that, ruby-jss has some built-in shortcuts
 
@@ -110,7 +115,8 @@ JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 ```
 
 - Blocks of code can use curly-braces, rather than `do` and `and`
-  - Preferred when the block is one line, for multi-line blocks, `do` and `end` are standard
+  - Braces are preferred when the block is one short line
+  - for multi-line blocks, or a single long line, `do` and `end` are standard
 
 
 - The Group classes in ruby-jss have shortcut methods `all_smart` and `all_static`, which filter the Array you get from `all`
@@ -122,6 +128,9 @@ JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
   - `all_ids`, and `all_names` are there for all object classes
   -  Some have others, e.g. `all_serial_numbers`, `all_mac_addresses` and so on.
 
+
+- lets have a look
+
 ```ruby
 pp JSS::DistributionPoint.all_names ;0
 # [array of names]
@@ -132,9 +141,9 @@ pp JSS::MobileDevice.all_wifi_mac_addresses ;0
 # => 0
 ```
 
-- These methods are really just manipulating the same array of Hashes that you get from `all`
+- These methods are really just manipulating the same Array of Hashes that you get from `all`
 
-- If you call one of the `all` methods more than once, first is slow, others are fast
+- If you call one of these list methods more than once, first is slow, others are fast
 
 - The `all` method caches the data in RAM the first time its used on a class.
 
