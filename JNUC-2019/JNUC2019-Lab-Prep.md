@@ -81,7 +81,7 @@ If you already have ruby-jss installed, please update it
 sudo gem update ruby-jss --bindir /usr/local/bin
 ```
 
-**IMPORTANT** Please make sure you have installed ruby-jss version 1.1.4 or higher. It contains fixes for some bugs discovered while creating this lab!
+**IMPORTANT** Please make sure you have installed ruby-jss version 1.2.0 or higher. It contains fixes for some bugs discovered while creating this lab!
 
 the `--bindir` is needed because by default, `gem install` will try to put executables into `/usr/bin`,
 which is protected by SIP on macOS and will cause an error.
