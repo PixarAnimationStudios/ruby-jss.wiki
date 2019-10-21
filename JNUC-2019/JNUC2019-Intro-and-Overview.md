@@ -1,6 +1,7 @@
 # Hands On, Real-time Classic API Using ruby-jss
 ## Jamf Nation User Conference 2019, Hyatt Regency Minneapolis
 **[Interactive Lab](images/InteractiveLab.png), Thursday, Nov. 14, 10:15am, Regency Room**
+
 [(Home)](JNUC-2019)
 
 ## Welcome to ruby-jss
@@ -75,7 +76,7 @@ In the 2019 JNUC interactive lab *Hands on, Real-time Classic API Using ruby-jss
 
 We'll use `irb` and ruby-jss to connect to a live Jamf Pro server and do things in realtime.
 
-The things we do in irb are apply directly to writing programs for automating repeated tasks. Just like bash code can be run live in a shell, or executed from a file, so can ruby be run live in irb, or exectuted from a file; the code is the same in both situations.
+The things we do in irb apply directly to writing programs for automating repeated tasks. Just like bash code can be run live in a shell, or executed from a file, so can ruby be run live in irb, or exectuted from a file; the code is the same in both situations.
 
 Here's what we'll cover:
 
