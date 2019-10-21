@@ -21,11 +21,13 @@ If you plan on attending the lab, please do the following before you arrive.
 
 Doing so will allow more time for learning about ruby-jss itself.
 
-**IMPORTANT** Please make sure you have installed ruby-jss version 1.2.0 or higher. It contains fixes for some bugs discovered while creating this lab!
-
 - [Introduce yourself to ruby](#introduce-yourself-to-ruby)
 - [Install the XCode command-line tools](#install-the-xcode-command-line-tools)
 - [Install ruby-jss](#install-ruby-jss)
+
+
+**IMPORTANT** Please make sure you have installed ruby-jss version 1.2.0 or higher. It contains fixes for some bugs discovered while creating this lab!
+
 
 ### Introduce yourself to ruby
 
