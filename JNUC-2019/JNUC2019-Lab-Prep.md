@@ -1,6 +1,7 @@
 # Hands On, Real-time Classic API Using ruby-jss
 ## Jamf Nation User Conference 2019, Hyatt Regency Minneapolis
 **Interactive Lab, Thursday, Nov. 14, 10:15am, Regency Room**
+[(Home)](JNUC-2019)
 
 ## Prepare for Attending the Lab
 
@@ -17,9 +18,7 @@ sudo gem update ruby-jss --bindir /usr/local/bin
 
 ----
 
-If you plan on attending the lab, please do the following before you arrive.
-
-Doing so will allow more time for learning about ruby-jss itself.
+If you plan on attending the lab, please do the following before you arrive. Doing so will allow more time for learning about ruby-jss itself.
 
 - [Introduce yourself to ruby](#introduce-yourself-to-ruby)
 - [Install the XCode command-line tools](#install-the-xcode-command-line-tools)
@@ -31,24 +30,23 @@ Doing so will allow more time for learning about ruby-jss itself.
 
 ### Introduce yourself to ruby
 
-If you don't use ruby very much, familiarizing yourself with the language before the lab may be useful.
-Ruby isn't difficult to learn, especially if you are familiar with Python or JavaScript.
+If you don't use ruby very much, familiarizing yourself with the language before the lab may be useful. Ruby isn't difficult to learn, especially if you are familiar with Python or JavaScript.
 
 Ruby is (for now) already installed on every Mac as part of the OS. You'll find it at `/usr/bin/ruby`.
 
-Along with ruby, you'll find `irb`, short for 'Interactive Ruby', a [repl](https://en.wikipedia.org/wiki/Read–eval–print_loop) that allows you to run ruby
-code and see the results in realtime. We'll be using irb for most of the lab.
+Along with ruby, you'll find `irb`, short for 'Interactive Ruby', a [repl](https://en.wikipedia.org/wiki/Read–eval–print_loop) that allows you to run ruby code and see the results in realtime. We'll be using irb for most of the lab.
 
 The [Links and Resources](JNUC2019-Links-and-Resources) page lists some useful online tutorials and ruby references to get you
 started with ruby and irb.
 
 Particularly appropriate for this lab, my JNUC 2016 presentation 'Alleviating the Apprehension of Coding in Ruby' is [available online](https://www.youtube.com/watch?v=aUyzu5-zkcM).
-That presentation was more focused on the ruby language, while this lab is more focused on ruby-jss itself.
+That presentation was an introduction to the ruby language, while this lab is more focused on ruby-jss itself.
 
 You're also welcome to join the [#ruby channel in the worldwide MacAdmins Slack Workspace](https://macadmins.slack.com/messages/C067VRKMY) where
 you can ask questions and learn more about ruby from those who use it.
 
 ### Install the XCode command-line tools
+(macOS only)
 
 While there's no need for XCode itself, if you don't already have them installed, you'll need
 to install the XCode command-line tools on your mac.
@@ -91,4 +89,12 @@ If you don't have the folder /usr/local/bin, create it first using `mkdir -p /us
 It will install ruby-jss, and several other gems that ruby-jss needs, into the default gem folder
 `/Library/Ruby/Gems/<ruby-version>/`.
 
-For mac0S 10.13 & 10.14, the ruby version is 2.3, older macOS will have ruby 2.0, and 10.15 has ruby 2.6
+For mac0S 10.13 & 10.14, the ruby version is 2.3, older macOS will have ruby 2.0, and 10.15 has ruby 2.6.
+
+To confirm that its installed and working, run this:
+
+```
+ruby -r ruby-jss -e 'puts JSS::VERSION'
+```
+
+You should see the version number displayed.

@@ -1,26 +1,34 @@
 # Hands On, Real-time Classic API Using ruby-jss
 ## Jamf Nation User Conference 2019, Hyatt Regency Minneapolis
 **Interactive Lab, Thursday, Nov. 14, 10:15am, Regency Room**
+[(Home)](JNUC-2019)
 
-**Please Install ruby-jss ASAP**
+----
+
+**Please install or update ruby-jss ASAP**
 ```
 xcode-select --install
 sudo gem install ruby-jss --bindir /usr/local/bin
 ```
-
-If you already have it installed, make sure you're on the latest version:
+or
 
 ```
 sudo gem update ruby-jss --bindir /usr/local/bin
 ```
 
-Since this is an interactive lab, and not a presentation, there aren't many slides.
+----
 
-These pages are the basic script for the lab, and we'll be working directly from them.
+Welcome tho the lab!
 
-Please have them open during the lab to help you follow along and to speed things up by copying and pasting lines of code into a terminal.
+These pages contain the full hands-on content of the lab, and we'll be working directly from them during the session.
+
+Please have them open during the lab:
+- to help you follow along
+- to speed things up by copying and pasting lines of code into a terminal
 
 You can also come back afterwards for reference.
+
+### Lab Session
 
 - [Intro](JNUC2019-Lab-Session-B-intro)
 - [Launching irb & connecting to the Classic API ](JNUC2019-Lab-Session-C-Connecting)
