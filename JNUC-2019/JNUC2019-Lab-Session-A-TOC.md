@@ -1,20 +1,11 @@
 # Hands On, Real-time Classic API Using ruby-jss
 ## Jamf Nation User Conference 2019, Hyatt Regency Minneapolis
-**Interactive Lab, Thursday, Nov. 14, 10:15am, Regency Room**
+**[Interactive Lab](images/InteractiveLab.png), Thursday, Nov. 14, 10:15am, Regency Room**
 [(Home)](JNUC-2019)
 
 ----
 
-**Please install or update ruby-jss ASAP**
-```
-xcode-select --install
-sudo gem install ruby-jss --bindir /usr/local/bin
-```
-or
-
-```
-sudo gem update ruby-jss --bindir /usr/local/bin
-```
+**Please install or update ruby-jss ASAP!**  See the [Lab Preparation](JNUC2019-Lab-Prep) page.
 
 ----
 
