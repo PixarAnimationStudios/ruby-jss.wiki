@@ -42,15 +42,13 @@ JSS::ComputerGroup.all.each do |grp_data|
 
 - The JSS module has lots of classes that represent objects in Jamf Pro
   - A 'class' is a _kind of thing_ defined in ruby
-  - Here we're using the class `ComputerGroup`
-  - Modules are separated from the classes, modules, and constants in them by `::`
-    - This is like the slashes in a file path
+  - `JSS::ComputerGroup` refers to the class `ComputerGroup` defined in the module `JSS`
 
 
-- The ruby-jss classes for Jamf Pro objects have methods for dealing with summary-lists from the API
+- The `all` method of these classes retrieves the summary-list of all Jamf Pro objects in that class
   - A 'method' is like a function, a command you send to an object or ruby itself
     - Some methods _do_ something, all methods _return_ something
-  - JSS object classes have an `all` that method returns those summary lists
+  - Here, we're retrieving the list of all computer groups in Jamf Pro
 
 
 - The list is an array, and its items are hashes
@@ -67,7 +65,7 @@ pp JSS::ComputerGroup.all ;0
 - The summary-hashes in the `all` array have several keyed values
   - All classes at least `:id` and `:name`
   - Some classes have more info in their summary hash
-    - The Group classes have `:is_smart`
+    - The group classes have `:is_smart`
 
 
 - Back to that first line of code
