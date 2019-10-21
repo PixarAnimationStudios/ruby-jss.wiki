@@ -10,7 +10,9 @@ While the API's existence is a boon for automating lots of Jamf Pro-related task
 
 Take, for example, the task of changing the assigned user for all computers in a smart group
 
-**bash**
+
+**bash:**
+
 ```bash
 GROUP_NAME='myGroupName'
 NEW_COMPUTER_USER='jbleaux'
@@ -34,7 +36,9 @@ for (( i=1; i <= $member_count; i++ )); do
 done
 ```
 
-**ruby using ruby-jss**
+
+**ruby using ruby-jss:**
+
 ```ruby
 require 'ruby-jss'
 
