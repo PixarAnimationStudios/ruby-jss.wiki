@@ -30,9 +30,7 @@ member_count=`echo "$raw_group_xml" | xmllint --xpath 'count(/computer_group/com
 
 for (( i=1; i <= $member_count; i++ )); do
   computer_id=`echo "$raw_group_xml" | xmllint --xpath "/computer_group/computers/computer[$i]/id/text()" -`
-
   change_xml="<computer><location><username>$NEW_COMPUTER_USER</username><realname>$NEW_COMPUTER_USER_REAL_NAME</realname></location></computer>"
-
   curl -H 'Content-Type: application/xml' -u "${API_USER}:${API_PW}" -X PUT "${API_URL_BASE}/computers/id/${computer_id}" -d "$change_xml"
 done
 ```

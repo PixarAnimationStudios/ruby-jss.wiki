@@ -3,14 +3,10 @@
 
 ## Lab Session Contents - 11 - Advanced ruby-jss
 
-[Previous](JNUC2019-Lab-Session-K-Scripts) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-M-Docs)
+[Previous](JNUC2019-Lab-Session-L-Docs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
 
 
-- Back to the slides!
-
-----
-
-### Slide 5: Advanced ruby-jss
+### Slide 6: Advanced ruby-jss
 
 - We've only just scratched the surface of using ruby-jss
 
@@ -51,5 +47,7 @@
 
 - While the innards will be different, the objects should be very similar.
 
+----
+### Slide 7: Thank You!!!
 
-[Previous](JNUC2019-Lab-Session-K-Scripts) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-M-Docs)
+[Previous](JNUC2019-Lab-Session-L-Docs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;

@@ -3,11 +3,13 @@
 
 ## Lab Session Contents - 12 - Documentation and Resources
 
-[Previous](JNUC2019-Lab-Session-L-Advanced) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Next
+[Previous](JNUC2019-Lab-Session-K-Scripts) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-M-Advanced)
 
+- Back to the slides!
 
-### Slide 6: Documentation and Resources
+----
 
+### Slide 5: Documentation and Resources
 
 #### ruby-jss Documentation
 
@@ -31,7 +33,4 @@ The [Links and Resources page](https://github.com/PixarAnimationStudios/ruby-jss
 
 - If you enjoy coding in ruby and would like to help expand ruby-jss, please do! I'm happy to help!
 
-----
-### Slide 7: Thank You!!!
-
-[Previous](JNUC2019-Lab-Session-L-Advanced) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Next
+[Previous](JNUC2019-Lab-Session-K-Scripts) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-M-Advanced)

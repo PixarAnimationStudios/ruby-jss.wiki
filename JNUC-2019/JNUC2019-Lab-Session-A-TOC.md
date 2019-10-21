@@ -32,7 +32,7 @@ You can also come back afterwards for reference.
   - [Changing an Extention Attribute Value](JNUC2019-Lab-Session-I-Changing-EAs)
   - [Deleting Things](JNUC2019-Lab-Session-J-Deleting-Things)
 - [Saving & Running a Scripted Task](JNUC2019-Lab-Session-K-Scripts)
-- [Advanced ruby-jss](JNUC2019-Lab-Session-L-Advanced)
-- [Documentation and Resources](JNUC2019-Lab-Session-M-Docs)
+- [Documentation and Resources](JNUC2019-Lab-Session-L-Docs)
+- [Advanced ruby-jss](JNUC2019-Lab-Session-M-Advanced)
 
 [Lets get started...](JNUC2019-Lab-Session-B-intro)
