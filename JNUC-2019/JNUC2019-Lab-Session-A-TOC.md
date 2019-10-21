@@ -5,17 +5,15 @@
 
 ----
 
-**Please install or update ruby-jss ASAP!**  See the [Lab Preparation](JNUC2019-Lab-Prep) page.
+*Please install or update ruby-jss.*  See the [Lab Preparation](JNUC2019-Lab-Prep) page.
 
 ----
 
 Welcome tho the lab!
 
-These pages contain the full hands-on content of the lab, and we'll be working directly from them during the session.
+These pages contain the full hands-on content of the lab, and we'll be working directly from them during the session. The bullet-points on the pages approximate what I'll be saying as we go.
 
-Please have them open during the lab:
-- to help you follow along
-- to speed things up by copying and pasting lines of code into a terminal
+Please have them open during the lab, to help you follow along and to speed things up by copying and pasting lines of code into a terminal
 
 You can also come back afterwards for reference.
 

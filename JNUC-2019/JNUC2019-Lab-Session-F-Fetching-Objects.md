@@ -5,9 +5,11 @@
 
 [Previous](JNUC2019-Lab-Session-E-Quick-Report) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-G-Creating-Objects)
 
-- Lets get a report of all policies with custom triggers...
+----
 
-- Unfortunately, the list-data for `Policies.all `only includes their name and id.
+- Let's get a report of all policies with custom triggers
+
+- Unfortunately, the summary-list data from `Policies.all` only includes their name and id:
 
 
 ```ruby
@@ -16,9 +18,11 @@ pp JSS::Policy.all ;0
 # => 0
 ```
 
-- For any other info about a policy, you have to fetch the full policy from the API and look at it
+#### Fetching all policies
 
-- This is slower, but gives us far more power.
+- For any other info about a policy, we must fetch the full policy from the API and look at it
+
+- This is slower, but gives us far more info to work with than the summary-lists
 
 ```ruby
 JSS::Policy.all_ids.each do |polid|
@@ -34,22 +38,24 @@ end ;0
 
 
 - Each time thru, we use the id to fetch the full Policy object
-  - we store it in the variable `pol`
+  - We store it in the variable `pol`
 
 
-- `pol` contains an object - an 'instance' of the class `JSS::Policy`
+- `pol` contains an object, an 'instance' of the class `JSS::Policy`
+  - Instances of classes have their own methods, separate from the methods of the class itself
 
 
 - Policy objects have a `trigger_events` method that returns a hash of event keys
-  - most of the event keys have the value `true` or `false`
-  - Except `:trigger_other` key, it contains either
-    - a string, the custom trigger
-    - `nil` (which acts like 'false')
+  - Most of the event keys have the value `true` or `false`
+  - Except the `:trigger_other` key, it contains either
+    - A string, the custom trigger
+    - `nil` (which means 'nothing' and acts like 'false')
 
 
-- so the `next` command skips those that have `nil`
+- So the `next` line skips those that have no custom trigger
 
-- and we print out two line with the policy name and the trigger string.
+- Finally we print out two line with the policy name and the trigger string.
 
+----
 
 [Previous](JNUC2019-Lab-Session-E-Quick-Report) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-G-Creating-Objects)

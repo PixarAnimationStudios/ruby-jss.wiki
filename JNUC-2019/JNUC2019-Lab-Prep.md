@@ -48,8 +48,7 @@ you can ask questions and learn more about ruby from those who use it.
 ### Install the XCode command-line tools
 (macOS only)
 
-While there's no need for XCode itself, if you don't already have them installed, you'll need
-to install the XCode command-line tools on your mac.
+While there's no need for XCode itself, if you don't already have them installed, you'll need to install the XCode command-line tools on your Mac.
 
 To do so, run
 
@@ -61,19 +60,21 @@ in a terminal window. You'll be prompted in the GUI to install the latest versio
 
 This is needed because one of the libraries used by ruby-jss has to be compiled.
 
+If you're installing ruby-jss on some other platform, just be sure a c compiler is installed first. (YMMV)
+
 ### Install or update ruby-jss
 
 Along with ruby itself, macOS currently has the `gem` command pre-installed. Gems are ruby software
 packages, and `gem` is the command for installing, updating and maintaining them. Thousands are
 available at [rubygems.org](https://rubygems.org), which is where they are downloaded from by default.
 
-To install ruby-jss, just run this command in a terminal window in an admin account on your mac
+To install ruby-jss, just run this command in a terminal window in an admin account on your Mac:
 
 ```
 sudo gem install ruby-jss --bindir /usr/local/bin
 ```
 
-If you already have ruby-jss installed, please update it
+If you already have ruby-jss installed, please update it:
 
 ```
 sudo gem update ruby-jss --bindir /usr/local/bin
@@ -91,7 +92,7 @@ It will install ruby-jss, and several other gems that ruby-jss needs, into the d
 
 For mac0S 10.13 & 10.14, the ruby version is 2.3, older macOS will have ruby 2.0, and 10.15 has ruby 2.6.
 
-To confirm that its installed and working, run this:
+To confirm that its installed and working, run this in a terminal:
 
 ```
 ruby -r ruby-jss -e 'puts JSS::VERSION'

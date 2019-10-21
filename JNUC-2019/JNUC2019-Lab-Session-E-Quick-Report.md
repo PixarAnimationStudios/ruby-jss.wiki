@@ -5,42 +5,46 @@
 
 [Previous](JNUC2019-Lab-Session-D-Listing-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-F-Fetching-Objects)
 
+----
 
-- The Jamf Pro UI can automate the generation of some reports.
+#### A formatted report
+
+
+- The Jamf Pro UI can automate the generation of some reports
   - But occasionally you'll want something a bit more complex
 
 
-- For example, A report of
+- For example, a report of:
   - device name, serial, and username
-  - for all iPads that are
+  - for all iPads that are...
     - managed & supervised
-    - whose users also have a managed Mac laptop.
+    - whose users also have a managed Mac laptop
 
 
-- lets extract that data now
+- Let's extract that data now
 
 
-- first we need a list of all the managed laptops
+- First we need a list of all the managed laptops:
 
 ```ruby
 mgd_laptops = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] } ;0
 # => 0
 ```
 
-- Use the `all_laptops` method on the Computer class to get the list of laptops
+- Use the `all_laptops` method on the JSS::Computer class to get the list of laptops
 
 
-- But we only want the managed ones, so we use another iterator `select` to filter the list.
-  - Like `each`,  `select` loops thru and passes each item of the array into a block of code.
+- But we only want the managed ones, so we use the iterator method `select` to filter the list
+  - Like `each`,  `select` loops thru and passes each item of the array into a block of code
   - `select` remembers the ones where the block evaluated to `true`
-  - our code block just looks at the `:managed` value in each Hash, which contains true or false
+  - Our code block just looks at the `:managed` value in each hash, which contains `true` or `false`
   - `select` then returns a new array, with only the hashes that were 'true'
 
 
-- we store the filtered array in the variable `mdg_laptops` to use in the next step.
+- We store the filtered array in the variable `mdg_laptops` to use in the next step
 
 
-- First, lets look at the contents of `mdg_laptops` and how many laptops it contains:
+- Look at the contents of `mdg_laptops` and how many laptops it contains:
 
 ```ruby
 pp mgd_laptops ;0
@@ -58,17 +62,17 @@ mgd_laptop_users = mgd_laptops.map { |macinfo| macinfo[:username] }  ;0
 # => 0
 ```
 
-- Here we're using yet another iterator: `map`
-  - This loops thru the Array, building a new Array with the value calculated in the code block
-    - Each item in the new Array is 'mapped' to the corresponding item in the original array
-  - The `map` method then returns the new array
-  - Our code block is just extracting the :username value from each Hash
+- Here we're using yet another iterator, `map`
+  - This loops thru the array, building a new array with the value calculated in the code block
+    - Each item in the new array is 'mapped' to the corresponding item in the original array
+  - The `map` method returns the new array
+  - Our code block is just extracting the :username value from each hash
 
 
-- We get an Array of usernames, which we store in the var. `mgd_laptop_users` to use later
+- We store the array of usernames in the variable `mgd_laptop_users` to use later
 
 
-- here it is:
+- Here it is:
 
 ```ruby
 pp mgd_laptop_users ;0
@@ -83,13 +87,13 @@ mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && i
 # => 0
 ```
 
-- We use `select` again, on the Array of `all_ipads` to get the ones that are both managed and supervised
+- We use `select` again, on the array of `all_ipads` to get the hashes for those that are both managed and supervised
 
 
-- saving them in the var. `mgd_supd_ipads`
+- We save the new array in the variable `mgd_supd_ipads`
 
 
-- Now that we've gathered the data we need, lets print our report
+- Now that we've gathered the data we need, we can print our report:
 
 ```ruby
 mgd_supd_ipads.each do |ipad|
@@ -100,13 +104,15 @@ end ;0
 # => 0
 ```
 
-- Use `each` to loop through our managed, supervised ipads
+- Use `each` to loop through our new array of managed, supervised ipads
 
 
 - Use `next` to skip the ipad unless its user's name is in the array of laptop usernames we saved above
   - Arrays have a method `include?` that returns true or false
 
 
-- and then we print a line of output
+- Then we print a line of output
+
+----
 
 [Previous](JNUC2019-Lab-Session-D-Listing-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-F-Fetching-Objects)
