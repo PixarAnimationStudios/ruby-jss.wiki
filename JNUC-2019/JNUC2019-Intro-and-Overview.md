@@ -63,7 +63,7 @@ Not only your mother, which one will you understand more easily in 2 years, when
 
 When using ruby-jss, you don't have to worry about the details like connection headers, parsing or formatting XML or JSON, GET vs PUT vs POST, the URL paths for related API items, and so on.
 
-All of that is handled 'under the hood' for you. You can focus on the objects in your JSS - the computers, devices, groups, policies, packages, profiles, etc, and their properties and actions. Your code will reflect them and their attributes at a conceptual level, increasing the writability, readability, and maintainability of your code.
+All of that is handled 'under the hood' for you. You can focus on the objects in your JSS - the computers, devices, groups, policies, packages, profiles, etc, and their properties and actions. Your code will reflect them and their attributes at a conceptual level, increasing writability, readability, and maintainability.
 
 Ruby's syntax may be a bit different from Bash, but it isn't hard to learn, especially when you have API tasks to automate. If you have experience with Python or Javascript, it'll be even easier.
 
@@ -79,7 +79,7 @@ The things we do in irb are apply directly to writing programs for automating re
 
 Here's what we'll cover:
 
-* Installing ruby-jss and launching irb
+* Launching irb, loading ruby-jss, connecting to the Classic API
 * Realtime ruby-jss tasks
   - Listing Jamf Pro Objects
   - Fetching Jamf Pro Objects
