@@ -65,7 +65,7 @@ pp JSS::ComputerGroup.all ;0
 - The summary-hashes in the `all` array have several keyed values
   - All classes at least `:id` and `:name`
   - Some classes have more info in their summary hash
-    - The group classes have `:is_smart`
+    - The group classes have `:is_smart`, which contains `true` or `false`
 
 
 - Back to that first line of code
@@ -83,7 +83,7 @@ JSS::ComputerGroup.all.each do |grp_data|
   - That variable is used in the block of code you provide
 
 
-- We use the variable `grp_data` to hold each hash as we loop thru they array of hashes
+- We use the variable `grp_data` to hold each hash as we loop thru the array of hashes
 
 - Here's the block of code we run for each hash in the array:
 
@@ -124,11 +124,11 @@ JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
   - For multi-line blocks, or a single long line, `do` and `end` are standard
 
 
-- The Group classes in ruby-jss have shortcut methods `all_smart` and `all_static`, which filter the array you get from `all`
+- The group classes in ruby-jss have shortcut methods `all_smart` and `all_static`, which filter the array you get from `all`
 
 
 - Other classes have other shortcuts
-  - For example Computers and MobileDevices have methods like `all_managed`, `all_laptops`, `all_ipads`
+  - For example `JSS::Computer` and `JSS::MobileDevice` have methods like `all_managed`, `all_laptops`, `all_ipads`
 
 
 - There are also methods that give you simpler arrays
@@ -154,7 +154,7 @@ pp JSS::MobileDevice.all_wifi_mac_addresses ;0
 
 - The `all` method caches the data in RAM the first time its used on a class
 
-- To refresh the cache and re-read the data from the API, just pass in the :refresh parameter
+- To refresh the cache and re-read the data from the API, just pass in the `:refresh` parameter
 
 
 - Here's the same list we just looked at:

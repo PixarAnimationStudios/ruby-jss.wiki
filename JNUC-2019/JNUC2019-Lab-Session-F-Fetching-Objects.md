@@ -37,7 +37,7 @@ end ;0
 - Here we're using `each` to loop thru the ids of all policies
 
 
-- Each time thru, we use the id to fetch the full Policy object
+- Each time thru, we use the id to fetch the full policy
   - We store it in the variable `pol`
 
 

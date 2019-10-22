@@ -16,7 +16,7 @@
 
 - For example, a report of:
   - device name, serial, and username
-  - for all iPads that are...
+  - for all iPads that are
     - managed & supervised
     - whose users also have a managed Mac laptop
 
@@ -31,14 +31,14 @@ mgd_laptops = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] } ;
 # => 0
 ```
 
-- Use the `all_laptops` method on the JSS::Computer class to get the list of laptops
+- Use the `all_laptops` method on the `JSS::Computer` class to get the list of laptops
 
 
 - But we only want the managed ones, so we use the iterator method `select` to filter the list
   - Like `each`,  `select` loops thru and passes each item of the array into a block of code
   - `select` remembers the ones where the block evaluated to `true`
   - Our code block just looks at the `:managed` value in each hash, which contains `true` or `false`
-  - `select` then returns a new array, with only the hashes that were 'true'
+  - `select` then returns a new array, with only the hashes that were true
 
 
 - We store the filtered array in the variable `mdg_laptops` to use in the next step
