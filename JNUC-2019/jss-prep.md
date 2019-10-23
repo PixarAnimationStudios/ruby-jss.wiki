@@ -3,7 +3,7 @@
 # This file is for chris to prep the JSS at 'tryitout.jamfcloud.com'
 # before the lab session.
 
-# He'll be pasting these lines into an irb session, althoug it could be made to run as a script
+# He'll be pasting these lines into an irb session, although it could be made to run as a script
 
 # Its a good example of a one-off task that he regularly does in irb
 # usin ruby-jss.
@@ -14,9 +14,9 @@ JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
 
 # Make sure that at least one user of a managed & supervised ipad has a laptop also
 # if not, make two
-mgd_laptop_users = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] }.map { |macinfo| macinfo[:username] }
+mgd_laptop_users = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] }.map { |macinfo| macinfo[:username] } ;0
 
-mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && ipad[:supervised] }
+mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && ipad[:supervised] } ;0
 
 reportable_count = mgd_supd_ipads.select { |ipad| mgd_laptop_users.include? ipad[:username] }.size
 
@@ -36,7 +36,7 @@ JSS::Policy.all_ids.each do |polid|
   pol = JSS::Policy.fetch id: polid
   next unless pol.trigger_events[:trigger_other]
   pols_with_cust_triggers << polid
-end
+end ;0
 
 if pols_with_cust_triggers.size < 2
   done = 0
@@ -55,10 +55,14 @@ ea_name = 'JNUC-2019-LabUser'
 ea_id = JSS::ComputerExtensionAttribute.valid_id ea_name, :refresh
 
 # examine it to make sure it is what we want
-pp JSS::ComputerExtensionAttribute.fetch id: ea_id ; 0
+# - input type: Text Field
+# - Data type: String
+# - desc: 'The name of the lab attendee who created this computer'
+pp JSS::ComputerExtensionAttribute.fetch id: ea_id ;0
 
 # if not, delete and recreate it
-JSS::ComputerExtensionAttribute.delete ea_id if ea_id # ; pp JSS.api.object_list_cache
+JSS::ComputerExtensionAttribute.delete ea_id if ea_id
+JSS.api.flushcache
 sleep 60 # let the JSS catch up
 ea = nil
 ea = JSS::ComputerExtensionAttribute.make name: ea_name
@@ -82,11 +86,36 @@ victim_ids = JSS::Computer.map_all_ids_to(:name, :refresh).select { |id, name| n
 
 JSS::Computer.delete victim_ids
 
-# and a 'VIPs' Users smart group that uses it
+# Make sure there's a 'vip' User ext attrib
+ea_name = 'vip'
+ea_id = JSS::UserExtensionAttribute.valid_id ea_name, :refresh
+
+# examine it to make sure it is what we want
+# data_type = 'String'
+# description = 'If yes, this user is a Very Important Pigeon'
+# input_type = 'Text Field'
+pp JSS::UserExtensionAttribute.fetch id: ea_id ;0
+
+# if not, delete and recreate it
+JSS::UserExtensionAttribute.delete ea_id if ea_id # ; pp JSS.api.object_list_cache
+sleep 60 # let the JSS catch up
+ea = nil
+ea = JSS::UserExtensionAttribute.make name: ea_name
+ea.data_type = 'String'
+ea.description = 'If yes, this user is a Very Important Pigeon'
+ea.input_type = 'Text Field'
+ea.save
+
+# and a 'VIPs' Users smart group that uses the vip ext attr
 ugrp_name = 'VIPs'
 grp_id = JSS::UserGroup.valid_id ugrp_name, :refresh
 
 # Fetch it and examine it to make sure its OK
+# Smart group, with 1 criterion:
+#  and_or: :and,
+#  name: 'vip',
+#  search_type: 'is',
+#  value: 'yes'
 pp JSS::UserGroup.fetch( name: ugrp_name) ;0
 
 # It not, delete and recreate it
@@ -101,21 +130,6 @@ crtn_0 = JSS::Criteriable::Criterion.new(
 grp.criteria =  JSS::Criteriable::Criteria.new [crtn_0]
 grp.save
 
-# Make sure there's a 'vip' User ext attrib
-ea_name = 'vip'
-ea_id = JSS::UserExtensionAttribute.valid_id ea_name, :refresh
-# examine it to make sure it is what we want
-pp JSS::UserExtensionAttribute.fetch id: ea_id ;0
-
-# if not, delete and recreate it
-JSS::UserExtensionAttribute.delete ea_id if ea_id # ; pp JSS.api.object_list_cache
-sleep 60 # let the JSS catch up
-ea = nil
-ea = JSS::UserExtensionAttribute.make name: ea_name
-ea.data_type = 'String'
-ea.description = 'If yes, this user is a Very Important Pigeon'
-ea.input_type = 'Text Field'
-ea.save
 
 # make sure at least 5 users have yes in that ea
 # give the JSS time to catch up from creating the group above
