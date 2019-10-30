@@ -100,9 +100,9 @@ mgd_supd_ipads = JSS::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && i
 - Now that we've gathered the data we need, we can print our report:
 
 ```ruby
-mgd_supd_ipads.each do |ipad|
-  next unless mgd_laptop_users.include? ipad[:username]
-  puts "iPad: '#{ipad[:name]}' SN: '#{ipad[:serial_number]}' User: '#{ipad[:username]}' has a managed Mac laptop"
+mgd_supd_ipads.each do |ipad_data|
+  next unless mgd_laptop_users.include? ipad_data[:username]
+  puts "iPad: '#{ipad_data[:name]}' SN: '#{ipad_data[:serial_number]}' User: '#{ipad_data[:username]}' has a managed Mac laptop"
 end ;0
 # [lines of output]
 # => 0

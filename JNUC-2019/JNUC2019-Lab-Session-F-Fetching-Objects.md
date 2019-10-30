@@ -50,7 +50,8 @@ end ;0
 
 - So the `next` line skips those that have no distribution point set
 
-- Then we print out two line with the network segment name and the distribution point.
+- Then we print out two lines with the network segment name and the distribution point
+  - As with `echo -n` in bash, inside double-quotes, `\n` means a return character
 
 - And finally, we pause for some random amount of time between zero and two seconds before going to the next
   - just for this lab, because otherwise we might swamp the API server

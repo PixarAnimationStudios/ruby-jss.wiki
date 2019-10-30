@@ -89,7 +89,7 @@ pp JSS::ComputerGroup.all ;0
 
 ```ruby
 JSS::ComputerGroup.all.each { |grp_data| puts grp_data[:name] } ;0
-# [output of names embedded in strings]
+# [output of names]
 # => 0
 ```
 
@@ -103,7 +103,7 @@ JSS::ComputerGroup.all.each { |grp_data| puts grp_data[:name] } ;0
 
 
 - Between the vertical lines we put the name of the temp. variable we can use inside the block
-  - We use the variable `grp_data` to hold each hash as we loop thru the array of hashes
+  - Here, the variable `grp_data` will hold each hash as we loop thru the array of hashes
 
 
 - `puts` is the same as `echo` in bash, it prints something to standard output followed by a return character
