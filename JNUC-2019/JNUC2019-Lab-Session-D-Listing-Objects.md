@@ -22,39 +22,54 @@
 
 #### Simple Lists of Static and Smart Computer Groups
 
-- Lets start simple, listing the names of all static computer groups, then the smart ones
+- The Classic API provides 'summary-lists' of objects in Jamf Pro
+  - These lists give you some a little bit of identifying info about all of that kind of object
+
+- ruby-jss gives you access to these summary-lists like this
 
 ```ruby
-JSS::ComputerGroup.all.each do |grp_data|
-  next if grp_data[:is_smart]
-  puts "Static Group: #{grp_data[:name]}"
-end ;0
-# [output of names embedded in strings]
+JSS::ComputerGroup.all.sample
+# [a hash of info about a group]
 # => 0
 ```
 
-- Now we can look at this line-by-line and see what it did
+- Lets talk just a moment about ruby itself by looking at that line bit by bit
 
-```ruby
-# DO NOT PASTE THIS into irb, its just referring to the pasted stuff above
-JSS::ComputerGroup.all.each do |grp_data|
-```
+- As mentioned before `JSS` is the module that holds all of ruby-jss
 
-- The JSS module has lots of classes that represent objects in Jamf Pro
-  - A 'class' is a _kind of thing_ defined in ruby
-  - `JSS::ComputerGroup` refers to the class `ComputerGroup` defined in the module `JSS`
+- The double-colon is a separator between modules & classes and their contents, like the slashes of a file path
 
 
-- The `all` method of these classes retrieves the summary-list of all Jamf Pro objects in that class
-  - A 'method' is like a function, a command you send to an object or ruby itself
-    - Some methods _do_ something, all methods _return_ something
-  - Here, we're retrieving the list of all computer groups in Jamf Pro
+- `ComputerGroup` is a 'class' defined in the JSS module
+  - A 'class' in ruby is a 'kind of thing' - in this case, it represent Computer Groups in Jamf Pro
+  - Most of the classes in ruby-jss represent kinds of objects in Jamf Pro
 
 
-- The list is an array, and its items are hashes
-  - An array is an ordered group of things
-  - A hash is a group of key-value pairs, a.k.a. `dict`, `record`, `object`, `associative array`
-  - To see the raw list, try this:
+- Those classes have a method called 'all'
+  - A 'method' is like a 'function', its a command that you send to something, usually with a dot between them
+  - Some methods perform actions, all methods return a value of some kind
+
+
+- The 'all' method returns an array of hashes
+  - An 'array' is a collection of things in a given order, like a list
+    - You access things in the list by their numeric position in the list
+  - A 'hash' is a collection of things that are labeled, a group of _key-value pairs_
+    - You access things in the list by they label, or 'key'
+    - In other languages these are called 'dictionaries', 'records', 'associative arrays', 'maps', or 'objects'
+
+
+- In ruby, arrays have a method called 'sample' which returns a random item from the array
+
+- So what we see from the above is a hash, randomly chosen from the array of hashes we got from `ComputerGroup.all`
+
+
+- As you can see this hash has three things in it, the keys are :id, :name, and :is_smart
+  - ids are integers
+  - names are strings
+  - is_smart is boolean true or false
+
+
+- To see the whole array, try this
 
 ```ruby
 pp JSS::ComputerGroup.all ;0
@@ -62,42 +77,53 @@ pp JSS::ComputerGroup.all ;0
 # => 0
 ```
 
-- The summary-hashes in the `all` array have several keyed values
-  - All classes at least `:id` and `:name`
-  - Some classes have more info in their summary hash
-    - The group classes have `:is_smart`, which contains `true` or `false`
+- The `pp` at the beginning and the `;0` at the end make it easier to read in irb.
+  - In a script, you wouldn't use them
 
 
-- Back to that first line of code
+- Almost always when you have an array, you'll want to loop through it and do something with the items in it
+
+- While ruby has 'for loops' like most languages, it has easier ways to loop through arrays
+
+- The simplest is the `each` method
 
 ```ruby
-# DO NOT PASTE THIS into irb, its just referring to the pasted stuff above
-JSS::ComputerGroup.all.each do |grp_data|
+JSS::ComputerGroup.all.each { |grp_data| puts grp_data[:name] } ;0
+# [output of names embedded in strings]
+# => 0
 ```
 
-- We then called the `each` method on the array that we get from `all`
-
-
-- `each` is an 'iterator' method, it loops through the items in an array
+- `each` is an 'iterator' method, it loops through ('iterates over') the items in a collection
   - Each time thru, the next item is put into a temporary variable
   - That variable is used in the block of code you provide
 
 
-- We use the variable `grp_data` to hold each hash as we loop thru the array of hashes
+- The block of code we're using is in the curly-braces: `{ |grp_data| puts grp_data[:name] }`
 
-- Here's the block of code we run for each hash in the array:
+
+- Between the vertical lines we put the name of the temp. variable we can use inside the block
+  - We use the variable `grp_data` to hold each hash as we loop thru the array of hashes
+
+
+- `puts` is the same as `echo` in bash, it prints something to standard output followed by a return character
+
+- Now lets be more selective and print out just the static groups, and their ids
 
 ```ruby
-# DO NOT PASTE THIS into irb, its just referring to the pasted stuff above
-do |grp_data|
+JSS::ComputerGroup.all.each do |grp_data|
   next if grp_data[:is_smart]
-  puts "Static Group: #{grp_data[:name]}"
-end
+  puts "Static Group Name: #{grp_data[:name]}, ID:  #{grp_data[:id]}"
+end ;0
+# [output of names embedded in strings]
+# => 0
 ```
 
-- Code-blocks start with `do` and end with `end`
+- This time the code block that we're passing to `each` has two lines to execute
+  - So instead of curly braces, we use `do` and `end`
 
-- The first line inside the block skips to the next hash if this is a smart group
+
+- Inside our code block, the first line looks at the `:is_smart` key of the current hash
+  - If it's true, `next` will just skip to the next hash, and nothing is printed
 
 
 - The second line prints a string containing the group name
@@ -106,23 +132,15 @@ end
     - The embedded value is inside `#{}`
 
 
-- Thats all it takes to list the static groups
-
-
 - While that's a totally valid way to do that, ruby-jss has some built-in shortcuts
 
-- Let's list the smart groups, but more concisely, in one line of code:
+- Let's list the smart groups:
 
 ```ruby
 JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 # [lines of output]
 # => 0
 ```
-
-- Blocks of code can use curly-braces, rather than `do` and `and`
-  - Braces are preferred when the block is one short line
-  - For multi-line blocks, or a single long line, `do` and `end` are standard
-
 
 - The group classes in ruby-jss have shortcut methods `all_smart` and `all_static`, which filter the array you get from `all`
 
@@ -131,9 +149,8 @@ JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
   - For example `JSS::Computer` and `JSS::MobileDevice` have methods like `all_managed`, `all_laptops`, `all_ipads`
 
 
-- There are also methods that give you simpler arrays
-  - `all_ids`, and `all_names` are there for all object classes
-  -  Some classes have others, e.g. `all_serial_numbers`, `all_mac_addresses` and so on
+- There are also methods that give you simpler arrays of single values, not entire hashes, like  `all_ids`, and `all_names`
+  - Some classes have others, e.g. `all_serial_numbers`, `all_mac_addresses` and so on
 
 
 - Let's have a look:
