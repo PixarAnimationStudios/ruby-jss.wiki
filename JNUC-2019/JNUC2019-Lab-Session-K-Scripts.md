@@ -3,7 +3,7 @@
 
 ## Lab Session Contents -10 - Scripts
 
-[Previous](JNUC2019-Lab-Session-J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-L-Advanced)
+[Previous](JNUC2019-Lab-Session-J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-L-Docs)
 
 ----
 
@@ -169,4 +169,4 @@ pp JSS::MobileDeviceGroup.fetch(name: 'ChrissVIP-Devices').member_names ;0
 
 ----
 
-[Previous](JNUC2019-Lab-Session-J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-L-Advanced)
+[Previous](JNUC2019-Lab-Session-J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-L-Docs)
