@@ -54,7 +54,7 @@ JSS::ComputerGroup.all.sample
   - An 'array' is a collection of things in a given order, like a list
     - You access things in the list by their numeric position in the list
   - A 'hash' is a collection of things that are labeled, a group of _key-value pairs_
-    - You access things in the list by they label, or 'key'
+    - You access things in the list by their label, or 'key'
     - In other languages these are called 'dictionaries', 'records', 'associative arrays', 'maps', or 'objects'
 
 
