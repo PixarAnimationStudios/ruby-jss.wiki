@@ -98,7 +98,8 @@ JSS::ComputerGroup.all.each { |grp_data| puts grp_data[:name] } ;0
   - That variable is used in the block of code you provide
 
 
-- The block of code we're using is in the curly-braces: `{ |grp_data| puts grp_data[:name] }`
+- The block of code we're using is in the curly-braces:
+  - `{ |grp_data| puts grp_data[:name] }`
 
 
 - Between the vertical lines we put the name of the temp. variable we can use inside the block
