@@ -30,25 +30,6 @@ if reportable_count.zero?
   end
 end
 
-# Make sure at least two policies have custom triggers
-pols_with_cust_triggers = []
-JSS::Policy.all_ids.each do |polid|
-  pol = JSS::Policy.fetch id: polid
-  next unless pol.trigger_events[:trigger_other]
-  pols_with_cust_triggers << polid
-end ;0
-
-if pols_with_cust_triggers.size < 2
-  done = 0
-  while done < 2
-    polid = JSS::Policy.all_ids.sample
-    pol = JSS::Policy.fetch id: polid
-    next if pol.trigger_events[:trigger_other]
-    pol.set_trigger_event(:custom, 'JNUC-2019')
-    pol.save
-    done += 1
-  end
-end
 
 # make sure our computer ext attr is what we want
 ea_name = 'JNUC-2019-LabUser'
@@ -157,5 +138,40 @@ JSS::ComputerGroup.delete cgrp_id if cgrp_id
 
 mgrp_id = JSS::MobileDeviceGroup.valid_id 'ChrissVIP-Devices', :refresh
 JSS::MobileDeviceGroup.delete mgrp_id if mgrp_id
+
+
+# make sure we have our desired network segments
+JSS::NetworkSegment.delete JSS::NetworkSegment.all_ids
+
+ns_min = JSS::NetworkSegment.make(
+  name: 'JAMF Minneapolis',
+  starting_address: '10.10.8.1',
+  ending_address: '10.10.11.254'
+) ;0
+ns_min.save
+
+ns_eau = JSS::NetworkSegment.make(
+  name: 'JAMF Eau Claire',
+  starting_address: '10.10.12.1',
+  ending_address: '10.10.15.254',
+  distribution_point: 'jamfshare'
+) ;0
+ns_eau.save
+
+ns_ams = JSS::NetworkSegment.make(
+  name: 'Amsterdam Office',
+  starting_address: '10.1.1.1',
+  ending_address: '10.10.1.1',
+  distribution_point: 'New York Share'
+) ;0
+ns_ams.save
+
+ns_vpn = JSS::NetworkSegment.make(
+  name: 'VPN',
+  starting_address: '172.16.0.0',
+  ending_address: '172.20.254.254',
+  distribution_point: 'New York Share'
+) ;0
+ns_vpn.save
 
 ```

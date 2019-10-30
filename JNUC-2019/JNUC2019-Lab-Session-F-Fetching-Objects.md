@@ -7,54 +7,54 @@
 
 ----
 
-- Let's get a report of all policies with custom triggers
+- Let's get a report of all network segments with specified distribution points
 
-- Unfortunately, the summary-list data from `Policies.all` only includes their name and id:
+- Unfortunately, the summary-list data from `NetworkSegment.all` only includes their name, id, and start/end address
 
 
 ```ruby
-pp JSS::Policy.all ;0
+pp JSS::NetworkSegment.all ;0
 # [Array of Hashes]
 # => 0
 ```
 
-#### Fetching all policies
+#### Fetching all network segments
 
-- For any other info about a policy, we must fetch the full policy from the API and look at it
+- For any other info about a network segment, we must fetch the full object from the API and look at it
 
 - This is slower, but gives us far more info to work with than the summary-lists
 
 ```ruby
-JSS::Policy.all_ids.each do |polid|
-  pol = JSS::Policy.fetch id: polid
-  next unless pol.trigger_events[:trigger_other]
-  puts "Name: '#{pol.name}'\n  Custom Trigger: '#{pol.trigger_events[:trigger_other]}'"
+JSS::NetworkSegment.all_ids.each do |ns_id|
+  net_seg = JSS::NetworkSegment.fetch id: ns_id
+  next unless net_seg.distribution_point
+  puts "Name: '#{net_seg.name}'\n  Dist. Point: '#{net_seg.distribution_point}'"
+  sleep (rand + 1)
 end ;0
 # [lines of output]
 # => 0
 ```
 
-- Here we're using `each` to loop thru the ids of all policies
+- Here we're using `each` to loop thru the ids of all network segments
 
 
-- Each time thru, we use the id to fetch the full policy
-  - We store it in the variable `pol`
+- Each time thru, we use the id to fetch the full network segment
+  - We store it in the variable `net_seg`
 
 
-- `pol` contains an object, an 'instance' of the class `JSS::Policy`
+- `net_seg` contains an object, an 'instance' of the class `JSS::NetworkSegment`
   - Instances of classes have their own methods, separate from the methods of the class itself
 
 
-- Policy objects have a `trigger_events` method that returns a hash of event keys
-  - Most of the event keys have the value `true` or `false`
-  - Except the `:trigger_other` key, it contains either
-    - A string, the custom trigger
-    - `nil` (which means 'nothing' and acts like 'false')
+- NetworkSegment objects have a `distribution_point` method that returns the name of the distribution point, or nil if none is assigned
 
+- So the `next` line skips those that have no distribution point set
 
-- So the `next` line skips those that have no custom trigger
+- Then we print out two line with the network segment name and the distribution point.
 
-- Finally we print out two line with the policy name and the trigger string.
+- And finally, we pause for some random amount of time between zero and two seconds before going to the next
+  - just for this lab, because otherwise we might swamp the API server
+  - which is a special, public one that has more limits than a commercial one
 
 ----
 
