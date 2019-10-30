@@ -31,17 +31,21 @@ mgd_laptops = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] } ;
 # => 0
 ```
 
-- Use the `all_laptops` method on the `JSS::Computer` class to get the list of laptops
+- `mgd_laptops` is a variable in which we'll store some data to use later
+  - You assign a value to a variable using `=`
 
 
-- But we only want the managed ones, so we use the iterator method `select` to filter the list
+- Use the `all_laptops` method on the `JSS::Computer` class to get the array of summary-hashs of the laptops
+
+
+- But we only want the managed ones, so we use another iterator method `select` to filter the list
   - Like `each`,  `select` loops thru and passes each item of the array into a block of code
   - `select` remembers the ones where the block evaluated to `true`
   - Our code block just looks at the `:managed` value in each hash, which contains `true` or `false`
   - `select` then returns a new array, with only the hashes that were true
 
 
-- We store the filtered array in the variable `mdg_laptops` to use in the next step
+- We store the filtered array in our variable to use in the next step
 
 
 - Look at the contents of `mdg_laptops` and how many laptops it contains:
@@ -63,7 +67,7 @@ mgd_laptop_users = mgd_laptops.map { |macinfo| macinfo[:username] }  ;0
 ```
 
 - Here we're using yet another iterator, `map`
-  - This loops thru the array, building a new array with the value calculated in the code block
+  - This loops thru the `mgd_laptops` array, building a new array with the value calculated in the code block
     - Each item in the new array is 'mapped' to the corresponding item in the original array
   - The `map` method returns the new array
   - Our code block is just extracting the :username value from each hash
@@ -104,7 +108,7 @@ end ;0
 # => 0
 ```
 
-- Use `each` to loop through our new array of managed, supervised ipads
+- Use `each` to loop through our array of managed, supervised ipads
 
 
 - Use `next` to skip the ipad unless its user's name is in the array of laptop usernames we saved above
