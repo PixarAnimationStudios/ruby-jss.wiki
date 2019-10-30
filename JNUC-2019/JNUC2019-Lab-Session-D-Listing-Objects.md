@@ -64,7 +64,7 @@ JSS::ComputerGroup.all.sample
 
 
 - As you can see this hash has three things in it, the keys are :id, :name, and :is_smart
-  - ids are integers
+  - ids are integers, the same one seen in the URL for the objects page in Jamf Pro
   - names are strings
   - is_smart is boolean true or false
 
