@@ -26,8 +26,7 @@ If you plan on attending the lab, please do the following before you arrive. Doi
 - [Install ruby-jss](#install-ruby-jss)
 
 
-**IMPORTANT** Please make sure you have installed ruby-jss version 1.2.0 or higher. It contains fixes for some bugs discovered while creating this lab!
-
+**IMPORTANT** Please make sure you have installed ruby-jss version 1.2.1 or higher. It contains fixes for some bugs discovered while creating this lab!
 
 ### Introduce yourself to ruby
 
