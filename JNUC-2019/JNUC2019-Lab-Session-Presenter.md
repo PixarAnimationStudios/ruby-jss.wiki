@@ -197,14 +197,11 @@ pp JSS::DistributionPoint.all_names ;0
 pp JSS::MobileDevice.all_wifi_mac_addresses ;0
 ```
 
-- These methods are just manipulating the same array of hashes that you get from `all`
+- These methods are just manipulating the array you get from `all`
 
-- These methods cache the data in RAM the first time they are used
+- Because the `all` arrays are used often, they are cached in RAM the first time they are used
 
-- This is for speed, the lists are consulted a lot throughout ruby-jss
-
-- So you need to remember to refresh those lists sometimes using :refresh
-
+- the cache is always used unless you tell one of the `all` methods to refresh
 
 - Here's the same list we just looked at:
   - When we run it again, its fast
