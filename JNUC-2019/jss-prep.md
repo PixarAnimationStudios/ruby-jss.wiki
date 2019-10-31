@@ -9,6 +9,7 @@
 # usin ruby-jss.
 
 require 'ruby-jss'
+require 'pp'
 
 JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
 
@@ -56,52 +57,40 @@ ea.save
 
 # Clean up any items made in testing
 
-# Computer Group
+# remove the Computer Group created during the lab
 grp_name = 'my-awesome-computer-group'
 grp_id = JSS::ComputerGroup.valid_id grp_name
 JSS::ComputerGroup.delete grp_id if grp_id
 
-# Computers
+# remove the computers created during the lat
 comp_base_name = 'my-awesome-computer'
 victim_ids = JSS::Computer.map_all_ids_to(:name, :refresh).select { |id, name| name.start_with? comp_base_name }.keys
 
 JSS::Computer.delete victim_ids
 
-# Make sure there's a 'vip' User ext attrib
+
+# delete the  'VIPs' Users smart group that uses the vip ext attr
+ugrp_name = 'VIPs'
+grp_id = JSS::UserGroup.valid_id ugrp_name, :refresh
+JSS::UserGroup.delete grp_id if grp_id
+
+# delete 'vip' User ext attrib
 ea_name = 'vip'
 ea_id = JSS::UserExtensionAttribute.valid_id ea_name, :refresh
+JSS::UserExtensionAttribute.delete ea_id if ea_id
 
-# examine it to make sure it is what we want
-# data_type = 'String'
-# description = 'If yes, this user is a Very Important Pigeon'
-# input_type = 'Text Field'
-pp JSS::UserExtensionAttribute.fetch id: ea_id ;0
-
-# if not, delete and recreate it
-JSS::UserExtensionAttribute.delete ea_id if ea_id # ; pp JSS.api.object_list_cache
 sleep 60 # let the JSS catch up
-ea = nil
-ea = JSS::UserExtensionAttribute.make name: ea_name
+JSS.api.flushcache
+
+# recreate the vip user ea
+ea = JSS::UserExtensionAttribute.make name: ea_name ;0
 ea.data_type = 'String'
 ea.description = 'If yes, this user is a Very Important Pigeon'
 ea.input_type = 'Text Field'
 ea.save
 
-# and a 'VIPs' Users smart group that uses the vip ext attr
-ugrp_name = 'VIPs'
-grp_id = JSS::UserGroup.valid_id ugrp_name, :refresh
-
-# Fetch it and examine it to make sure its OK
-# Smart group, with 1 criterion:
-#  and_or: :and,
-#  name: 'vip',
-#  search_type: 'is',
-#  value: 'yes'
-pp JSS::UserGroup.fetch( name: ugrp_name) ;0
-
-# It not, delete and recreate it
-JSS::UserGroup.delete grp_id if grp_id
-grp = JSS::UserGroup.make name: ugrp_name, type: :smart
+# recreate the VIPS user smart group
+grp = JSS::UserGroup.make name: ugrp_name, type: :smart ;0
 crtn_0 = JSS::Criteriable::Criterion.new(
   and_or: :and,
   name: 'vip',
@@ -124,13 +113,18 @@ if ugrp.members.size < 5
     user_ids << id unless user_ids.include? id
   end
 
-
   user_ids.each do |uid|
     user = JSS::User.fetch id: uid
     user.set_ext_attr ea_name, 'yes'
     user.save
+    puts "User '#{user.name}' is now a VIP"
   end
 end # if
+
+# confirm membership
+sleep 60
+pp JSS::UserGroup.fetch(name: ugrp_name).members
+
 
 # delete the groups used for the script, if present
 cgrp_id = JSS::ComputerGroup.valid_id 'ChrissVIP-Computers', :refresh
@@ -239,5 +233,9 @@ ns_vpn = JSS::NetworkSegment.make(
 ) ;0
 ns_vpn.save
 
+# confirm changes
+sleep 60
+
+pp JSS::NetworkSegment.all :refresh
 
 ```

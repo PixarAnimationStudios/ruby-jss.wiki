@@ -1,3 +1,7 @@
+```ruby
+
+# This is a collection of all the lines that will be pasted in during the lab session
+
 require 'ruby-jss'
 require 'pp'
 
@@ -116,3 +120,5 @@ JSS::MobileDeviceGroup.make(name: 'ChrissVIP-Devices', type: :static).save ;0
 pp JSS::ComputerGroup.fetch(name: 'ChrissVIP-Computers').member_names ;0
 
 pp JSS::MobileDeviceGroup.fetch(name: 'ChrissVIP-Devices').member_names ;0
+
+```
