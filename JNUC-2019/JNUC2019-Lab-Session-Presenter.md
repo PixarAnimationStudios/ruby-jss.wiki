@@ -1,10 +1,11 @@
 # Hands On, Real-time Classic API Using ruby-jss
 [(Home)](JNUC-2019)
 
-## Lab Session Contents -  Presenter Nots
+## Lab Session Contents -  Presenter Notes
 
 ### Jumping into IRB
 
+- Open Terminal.app or your preferred terminal
 - Run `irb`
 
 ```
@@ -29,7 +30,6 @@ irb(main):001:0>
 
 ```ruby
 require 'ruby-jss'
-# => true
 ```
 
 - Ruby is now aware of a module called `JSS` which contains all of the ruby-jss
@@ -38,7 +38,6 @@ require 'ruby-jss'
 
 ```ruby
 require 'pp'
-# => true
 ```
 
 - 'Pretty Print' allows us to examine ruby objects in irb in a more readable format.
@@ -48,9 +47,6 @@ require 'pp'
 
 ```ruby
 JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
-
-# Enter the password for JSS user jnuc2019@tryitout.jamfcloud.com:
-# => "tryitout.jamfcloud.com"
 ```
 
 - Enter anything you'd like for the password
@@ -85,8 +81,6 @@ JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
 
  ```ruby
  JSS::ComputerGroup.all.sample
- # [a hash of info about a group]
- # => 0
  ```
 
  - Lets talk just a moment about ruby itself by looking at that line bit by bit
@@ -126,8 +120,6 @@ JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
 
 ```ruby
 pp JSS::ComputerGroup.all ;0
-# [ Array of Hashes ]
-# => 0
 ```
 
 - The `pp` at the beginning and the `;0` at the end make it easier to read in irb.
@@ -140,8 +132,6 @@ pp JSS::ComputerGroup.all ;0
 
 ```ruby
 JSS::ComputerGroup.all.each { |grp_data| puts grp_data[:name] } ;0
-# [output of names]
-# => 0
 ```
 
 - `each` is an 'iterator' method, it loops through ('iterates over') the items in a collection
@@ -166,8 +156,6 @@ JSS::ComputerGroup.all.each do |grp_data|
   next if grp_data[:is_smart]
   puts "Static Group Name: #{grp_data[:name]}, ID:  #{grp_data[:id]}"
 end ;0
-# [output of names embedded in strings]
-# => 0
 ```
 
 - Now the code block that we're passing to `each` has two lines to execute
@@ -191,8 +179,6 @@ end ;0
 
 ```ruby
 JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
-# [lines of output]
-# => 0
 ```
 
 - The group classes (computer, mobile device, user) have shortcuts `all_smart` and `all_static`
@@ -211,12 +197,9 @@ JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 
 ```ruby
 pp JSS::DistributionPoint.all_names ;0
-# [array of names]
-# => 0
+
 
 pp JSS::MobileDevice.all_wifi_mac_addresses ;0
-# [array of macaddrs]
-# => 0
 ```
 
 - These methods are just manipulating the same array of hashes that you get from `all`
@@ -234,12 +217,8 @@ pp JSS::MobileDevice.all_wifi_mac_addresses ;0
 
 ```ruby
 pp JSS::MobileDevice.all_wifi_mac_addresses ;0
-# [array of macaddrs appears quickly, from cache]
-# => 0
 
 pp JSS::MobileDevice.all_wifi_mac_addresses :refresh ;0
-# [array of macaddrs is looked up again and re-cached]
-# => 0
 ```
 
  ----
@@ -267,7 +246,6 @@ pp JSS::MobileDevice.all_wifi_mac_addresses :refresh ;0
 
 ```ruby
 mgd_laptops = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] } ;0
-# => 0
 ```
 
 - `mgd_laptops` is a variable in which we'll store some data to use later
@@ -291,18 +269,14 @@ mgd_laptops = JSS::Computer.all_laptops.select { |macinfo| macinfo[:managed] } ;
 
 ```ruby
 pp mgd_laptops ;0
-# [array of hashes]
-# =>0
 
 mgd_laptops.size
-# => 85
 ```
 
 - Thats an array of hashes, but we really want an array of usernames
 
 ```ruby
 mgd_laptop_users = mgd_laptops.map { |macinfo| macinfo[:username] }  ;0
-# => 0
 ```
 
 - We do this with `map`,  another iterator
@@ -318,8 +292,6 @@ mgd_laptop_users = mgd_laptops.map { |macinfo| macinfo[:username] }  ;0
 
 ```ruby
 pp mgd_laptop_users ;0
-# [array of usernames]
-# => 0
 ```
 
 - Lets get our list of iPads, but only those that are managed and supervised
@@ -343,8 +315,6 @@ mgd_supd_ipads.each do |ipad_data|
   next unless mgd_laptop_users.include? ipad_data[:username]
   puts "iPad: '#{ipad_data[:name]}' SN: '#{ipad_data[:serial_number]}' User: '#{ipad_data[:username]}' has a managed Mac laptop"
 end ;0
-# [lines of output]
-# => 0
 ```
 
 - `each` loops through the managed, supervised ipads
@@ -367,8 +337,6 @@ end ;0
 
 ```ruby
 pp JSS::NetworkSegment.all ;0
-# [Array of Hashes]
-# => 0
 ```
 
 - For any other info about a network segment, we must fetch the full object from the API
@@ -382,8 +350,6 @@ JSS::NetworkSegment.all_ids.each do |ns_id|
   puts "Name: '#{net_seg.name}'\n  Dist. Point: '#{net_seg.distribution_point}'"
   sleep (rand + 1)
 end ;0
-# [lines of output]
-# => 0
 ```
 
 - Use `each` to loop thru the ids of all network segments
@@ -420,20 +386,15 @@ end ;0
   - Store it in the variable `grp_name`
 
 ```ruby
-# REPLACE THE NAME IN THE QUOTES WITH SOMETHING UNIQUE
 grp_name = 'my-awesome-computer-group'
-# => "my-awesome-computer-group"
 ```
 
 - Now create our group object in ruby and store it in a variable
 
 ```ruby
 my_grp = JSS::ComputerGroup.make name: grp_name, type: :static ;0
-# => 0
 
 pp my_grp ;0
-# [group info]
-# => 0
 ```
 
 - To create new objects in Jamf Pro, use the `make` method for the class you want
@@ -449,7 +410,6 @@ pp my_grp ;0
 
 ```ruby
 my_grp_id = my_grp.save
-# => 61
 ```
 
 - `save` creates or updates an object on the server
@@ -475,16 +435,13 @@ my_grp_id = my_grp.save
   - Store it in `comp_base_name`
 
 ```ruby
-# REPLACE THE NAME IN THE QUOTES WITH SOMETHING UNIQUE
 comp_base_name = 'my-awesome-computer'
-# => "my-awesome-computer"
 ```
 
 - Make an empty array for the ids of the computers we create, we'll use them later:
 
 ```ruby
 new_comp_ids = []
-# => []
 ```
 
 - Now do a loop 5 times and make new computer records:
@@ -506,8 +463,6 @@ new_comp_ids = []
   puts "  sn: #{comp_sn}"
   puts "  udid: #{comp_udid}"
 end
-# [ lines of output]
-# => 5
 ```
 
 - Oh look! An iterator!
@@ -537,8 +492,6 @@ end
 
 ```ruby
 pp JSS::Computer.all_names(:refresh).select { |name| name.start_with? comp_base_name } ;0
-# [array of computer names]
-# => 0
 ```
 
 ----
@@ -567,7 +520,6 @@ pp JSS::Computer.all_names(:refresh).select { |name| name.start_with? comp_base_
 
 ```ruby
 my_grp.change_membership add_members: new_comp_ids
-# => array of member data
 ```
 
 - The `add_members:` parameter takes an array of identifiers
@@ -595,14 +547,12 @@ my_grp.change_membership add_members: new_comp_ids
 
 ```ruby
 ea_name = 'JNUC-2019-LabUser'
-# => "JNUC-2019-LabUser"
 ```
 
 - put your desired value into a variable
 
 ```ruby
 ea_value = 'Jeaux Bleaux'
-# => "Jeaux Bleaux"
 ```
 
 - `member_ids` on the group give an array of id numbers
@@ -621,8 +571,6 @@ my_grp.member_ids.each do |comp_id|
 
   puts "Changed EA '#{ea_name}' from '#{orig_val}' to '#{ea_value}' for computer '#{computer.name}' "
 end
-# [ lines of output]
-# => [ array of member ids, from 'each' ]
 ```
 
 - In the loop, fetch the Computer by id
@@ -639,10 +587,8 @@ end
 
 ```ruby
 comp_to_check = JSS::Computer.fetch id: my_grp.member_ids.sample ;0
-# => 0
 
 comp_to_check.ext_attrs[ea_name]
-# => "Jeaux Bleaux"
 ```
 
 ----
@@ -659,7 +605,6 @@ comp_to_check.ext_attrs[ea_name]
 
 ```ruby
 comp_to_check.delete
-# => nil
 ```
 
 2. If you haven't fetched yet, use the `delete` class method
@@ -670,7 +615,6 @@ comp_to_check.delete
 
 ```ruby
 JSS::Computer.delete my_grp.member_ids
-# => [568]
 ```
 
 - Returns an array of the ids that it did not delete, because they didn't exist
@@ -717,13 +661,9 @@ JSS::Computer.delete my_grp.member_ids
 - Create your groups with unique names:
 
 ```ruby
-# CHANGE THE NAME IN THE QUOTES TO SOMETHING UNIQUE
 JSS::ComputerGroup.make(name: 'ChrissVIP-Computers', type: :static).save ;0
-# => 0
 
-# CHANGE THE NAME IN THE QUOTES TO SOMETHING UNIQUE
 JSS::MobileDeviceGroup.make(name: 'ChrissVIP-Devices', type: :static).save ;0
-# => 0
 ```
 
 - We're using `make` and `save` on one line
@@ -748,8 +688,8 @@ JSS::MobileDeviceGroup.make(name: 'ChrissVIP-Devices', type: :static).save ;0
 require 'ruby-jss'
 
 # CHANGE THE NAMES IN THE QUOTES TO SOMETHING UNIQUE
-COMPUTER_GROUP = 'YOUR GROUP NAME HERE'
-DEVICE_GROUP = 'YOUR GROUP NAME HERE'
+COMPUTER_GROUP = 'ChrissVIP-Computers'
+DEVICE_GROUP = 'ChrissVIP-Devices'
 
 # Connect to the Classic API
 JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
@@ -816,12 +756,8 @@ puts 'All Done!'
 
 ```ruby
 pp JSS::ComputerGroup.fetch(name: 'ChrissVIP-Computers').member_names ;0
-# [Array of names]
-# => 0
 
 pp JSS::MobileDeviceGroup.fetch(name: 'ChrissVIP-Devices').member_names ;0
-# [Array of names]
-# => 0
 ```
 
 - A useful tool, in 27 lines of readable code.
