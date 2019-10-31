@@ -67,7 +67,7 @@ mgd_laptop_users = mgd_laptops.map { |macinfo| macinfo[:username] }  ;0
 ```
 
 - Here we're using yet another iterator, `map`
-  - This loops thru the `mgd_laptops` array, building a new array with the value calculated in the code block
+  - This loops thru the `mgd_laptops` array, building a new array with values calculated in the code block
     - Each item in the new array is 'mapped' to the corresponding item in the original array
   - The `map` method returns the new array
   - Our code block is just extracting the :username value from each hash

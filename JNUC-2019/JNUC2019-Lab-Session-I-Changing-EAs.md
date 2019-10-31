@@ -15,21 +15,15 @@
 
 - This would work for smart groups, as well as static groups
 
-- First, fetch the group you're interested in, we'll use the group we just created
-
-```ruby
-group = JSS::ComputerGroup.fetch name: grp_name ;0
-# => 0
-```
-
-- Here's the extension attribute we'll change, put its name into a variable:
+- Here's the extension attribute we'll change
+  - put its name into a variable:
 
 ```ruby
 ea_name = 'JNUC-2019-LabUser'
 # => "JNUC-2019-LabUser"
 ```
 
-- Now put your desired value into a variable also, use any text you'd like:
+- Now put your desired value into a variable also, use any text you'd like
 
 ```ruby
 ea_value = 'Jeaux Bleaux'
@@ -39,7 +33,7 @@ ea_value = 'Jeaux Bleaux'
 - Now we loop through the group members using `each` on the array of `member_ids` from the group:
 
 ```ruby
-group.member_ids.each do |comp_id|
+my_grp.member_ids.each do |comp_id|
   computer = JSS::Computer.fetch id: comp_id
 
   orig_val = computer.ext_attrs[ea_name]
@@ -49,6 +43,8 @@ group.member_ids.each do |comp_id|
   computer.save
 
   puts "Changed EA '#{ea_name}' from '#{orig_val}' to '#{ea_value}' for computer '#{computer.name}' "
+
+  sleep (rand + 1)
 end
 # [ lines of output]
 # => [ array of member ids, from 'each' ]
@@ -72,19 +68,12 @@ end
 - To check our work, re-fetch one of the computers, and look at the value
 
 ```ruby
-comp_to_check = JSS::Computer.fetch id: group.member_ids.sample ;0
+comp_to_check = JSS::Computer.fetch id: my_grp.member_ids.sample ;0
 # => 0
 
 comp_to_check.ext_attrs[ea_name]
 # => "Jeaux Bleaux"
 ```
-
-- The `sample` method on an array will return a random item from the array
-  - Using it with `group.member_ids` will give us one of the ids from our group
-
-- Use that id to re-fetch the computer object
-
-- Then we look at the value of the EA
 
 ----
 

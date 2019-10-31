@@ -25,13 +25,13 @@ comp_to_check.delete
 - This is faster if you haven't fetched, because fetching an object can be slow
 
 ```ruby
-JSS::Computer.delete group.member_ids
+JSS::Computer.delete my_grp.member_ids
 # => [568]
 ```
 
 - This method returns another array of the ids that it did not delete, because they didn't exist
 
-- In this case, thats the id of the individual one we just deleted above
+- In this case, that's the id of the individual one we deleted above
 
 ----
 

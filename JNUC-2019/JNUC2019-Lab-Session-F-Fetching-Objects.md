@@ -54,8 +54,8 @@ end ;0
   - As with `echo -n` in bash, inside double-quotes, `\n` means a return character
 
 - And finally, we pause for some random amount of time between zero and two seconds before going to the next
-  - just for this lab, because otherwise we might swamp the API server
-  - which is a special, public one that has more limits than a commercial one
+  - Just for this lab, because otherwise we might swamp the API server
+    - Which is a special, public API that has more limits than a private one
 
 ----
 

@@ -23,7 +23,7 @@
 #### Simple Lists of Static and Smart Computer Groups
 
 - The Classic API provides 'summary-lists' of objects in Jamf Pro
-  - These lists give you some a little bit of identifying info about all of that kind of object
+  - These lists give you a little bit of identifying info about all of the objects on the server
 
 - ruby-jss gives you access to these summary-lists like this
 
@@ -46,15 +46,15 @@ JSS::ComputerGroup.all.sample
 
 
 - Those classes have a method called 'all'
-  - A 'method' is like a 'function', its a command that you send to something, usually with a dot between them
+  - A 'method' is like a function, a command that you send to something, usually with a dot between them
   - Some methods perform actions, all methods return a value of some kind
 
 
 - The 'all' method returns an array of hashes
   - An 'array' is a collection of things in a given order, like a list
-    - You access things in the list by their numeric position in the list
+    - You access things in the array by their numeric position in the list
   - A 'hash' is a collection of things that are labeled, a group of _key-value pairs_
-    - You access things in the list by their label, or 'key'
+    - You access things in the hash by their label, or 'key'
     - In other languages these are called 'dictionaries', 'records', 'associative arrays', 'maps', or 'objects'
 
 

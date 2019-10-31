@@ -24,7 +24,7 @@ grp_name = 'my-awesome-computer-group'
 # => "my-awesome-computer-group"
 ```
 
-- Now create our group object in ruby:
+- Now create our group object in ruby, and store it in another variable
 
 ```ruby
 my_grp = JSS::ComputerGroup.make name: grp_name, type: :static ;0
@@ -40,7 +40,7 @@ pp my_grp ;0
   - Group objects require the `type:` parameter which must be either `:static` or `:smart`
 
 
-- This creates a _local_ instance of the `JSS::ComputerGroup` class, and stores it in the variable `my_grp`
+- This creates a _local_ instance of the `JSS::ComputerGroup` class
   - It isn't yet stored in the JSS, it only exists in ruby's memory
 
 
@@ -111,7 +111,7 @@ end
 ```
 
 - Oh look! An iterator method!
-  - They aren't just for Arrays, `times` works with integers.
+  - They aren't just for arrays, `times` works with integers.
 
 
 - We use the base-name and pass-number thru the loop to create a unique name and serialnumber
@@ -121,7 +121,7 @@ end
   - The `chomp` method removes the trailing newline we got from the shell
 
 
-- Then we make our local ruby Computer instance
+- Then we `make` our local ruby Computer instance
   - Again, until we save it, it only exists in local memory, not in the JSS
 
 

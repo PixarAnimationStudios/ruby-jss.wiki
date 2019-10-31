@@ -73,7 +73,7 @@ JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
   - The JSS module has a method (function) `api` that returns the default APIConnection
   - The APIConnection has a method `connect` that takes the parameters needed to connect to the server
   - We call that method, passing in the server name & user name, and we tell it to prompt us for the password
-    - If you know the password, you can pass it directly, in quotes. Just beware of security issues
+    - If you know the password, you can pass it directly, in quotes, just beware of security issues
   - If the password is correct, the connection is made, and the `connect` method returns the server name
 
 ----
