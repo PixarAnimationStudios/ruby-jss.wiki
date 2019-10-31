@@ -53,7 +53,7 @@ JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
 
 
 - Here's what we did:
-  - The `JSS.api` is the default connection to the API
+  - `JSS.api` is the default connection to the API
   - We tell it to  `connect` giving it the values needed: server, user and password
   - If you know the password, you can pass it directly, in quotes, Just beware of security issues
   - If the password is correct, the connection is made, and the `connect` method returns the server name
@@ -87,10 +87,10 @@ JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
 
 
  - `ComputerGroup` is a 'class' defined in the JSS module
-   - A 'class' in ruby is a 'kind of thing' - in this case, it represent Computer Groups in Jamf Pro
+   - A 'class' in ruby is a 'kind of thing' - this one represents Computer Groups in Jamf Pro
 
 
- - Those classes have a method called 'all'
+ - Most JSS classes have a method called 'all'
    - A 'method' is like a 'function', a command that you send to something, usually with a dot between them
 
 
@@ -111,9 +111,9 @@ JSS.api.connect server: 'tryitout.jamfcloud.com', user: 'jnuc2019', pw: :prompt
 
 
  - This hash has three things in it
-   - ids are integers, the same one seen in the URL for the objects page in Jamf Pro
-   - names are strings
-   - is_smart is boolean true or false
+   - ids , the same one seen in the URL for the objects page in Jamf Pro
+   - names
+   - is_smart
 
 
 - To see the whole array, try this
@@ -181,23 +181,18 @@ end ;0
 JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 ```
 
-- The group classes (computer, mobile device, user) have shortcuts `all_smart` and `all_static`
+- The group classes have shortcuts `all_smart` and `all_static`
   - they filter the array you get from `all`
 
 
-- Other classes have other shortcuts
-  - `JSS::Computer` and `JSS::MobileDevice` have methods like `all_managed`, `all_laptops`, `all_ipads`
+- Other classes have other shortcuts that filter the `all` array
 
-
-- There are methods that give you simpler arrays, like  `all_ids`, and `all_names`
-  - Some classes have others, e.g. `all_serial_numbers`, `all_mac_addresses`
-
-
-- Let's have a look:
+- Let's look at a few
 
 ```ruby
-pp JSS::DistributionPoint.all_names ;0
+pp JSS::MobileDevice.all_supervised ;0
 
+pp JSS::DistributionPoint.all_names ;0
 
 pp JSS::MobileDevice.all_wifi_mac_addresses ;0
 ```

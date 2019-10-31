@@ -20,6 +20,8 @@ end ;0
 
 JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 
+pp JSS::MobileDevice.all_supervised ;0
+
 pp JSS::DistributionPoint.all_names ;0
 
 pp JSS::MobileDevice.all_wifi_mac_addresses ;0

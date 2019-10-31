@@ -146,7 +146,7 @@ JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 - The group classes in ruby-jss have shortcut methods `all_smart` and `all_static`, which filter the array you get from `all`
 
 
-- Other classes have other shortcuts
+- Other classes have other shortcuts that filter it in different ways
   - For example `JSS::Computer` and `JSS::MobileDevice` have methods like `all_managed`, `all_laptops`, `all_ipads`
 
 
@@ -157,6 +157,10 @@ JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 - Let's have a look:
 
 ```ruby
+pp JSS::MobileDevice.all_supervised ;0
+# [array of hashes]
+# => 0
+
 pp JSS::DistributionPoint.all_names ;0
 # [array of names]
 # => 0
