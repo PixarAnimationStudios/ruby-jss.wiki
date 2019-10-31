@@ -139,8 +139,73 @@ JSS::ComputerGroup.delete cgrp_id if cgrp_id
 mgrp_id = JSS::MobileDeviceGroup.valid_id 'ChrissVIP-Devices', :refresh
 JSS::MobileDeviceGroup.delete mgrp_id if mgrp_id
 
+# make sure we have our desired dist points
+unless JSS::DistributionPoint.all_names.include? 'New York Share'
+  nyshare_dp_xml = <<~ENDXML
+    <?xml version="1.0" encoding="UTF-8"?>
+    <distribution_point>
+      <name>New York Share</name>
+      <ip_address>ny.company.com</ip_address>
+      <is_master>false</is_master>
+      <enable_load_balancing>false</enable_load_balancing>
+      <ssh_username/>
+      <ssh_password>definintely NOT a password</ssh_password>
+      <connection_type>SMB</connection_type>
+      <share_name>Caspershare</share_name>
+      <workgroup_or_domain>COMPANY</workgroup_or_domain>
+      <share_port>139</share_port>
+      <read_only_username>casperinstall</read_only_username>
+      <read_only_password>definintely NOT a password</read_only_password>
+      <read_write_username>casperwrite</read_write_username>
+      <read_write_password>definintely also NOT a password</read_write_password>
+      <http_downloads_enabled>true</http_downloads_enabled>
+      <http_url>http://ny.company.com/CasperShare/</http_url>
+      <context>CasperShare</context>
+      <protocol>http</protocol>
+      <port>80</port>
+      <no_authentication_required>false</no_authentication_required>
+      <username_password_required>true</username_password_required>
+      <http_username>casperinstall</http_username>
+      <http_password>definintely NOT a password</http_password>
+    </distribution_point>
+  ENDXML
+  JSS.api.post_rsrc 'distributionpoints/id/0', nyshare_dp_xml
+end #unless
+
+unless JSS::DistributionPoint.all_names.include? 'jamfshare'
+  jshare_dp_xml = <<~ENDXML
+    <?xml version="1.0" encoding="UTF-8"?>
+    <distribution_point>
+      <name>jamfshare</name>
+      <ip_address>samira.local</ip_address>
+      <is_master>false</is_master>
+      <enable_load_balancing>false</enable_load_balancing>
+      <ssh_username/>
+      <ssh_password>definintely NOT a password</ssh_password>
+      <connection_type>SMB</connection_type>
+      <share_name>jamfshare</share_name>
+      <workgroup_or_domain/>
+      <share_port>139</share_port>
+      <read_only_username>jamfread</read_only_username>
+      <read_only_password>definintely NOT a password</read_only_password>
+      <read_write_username>jamfwrite</read_write_username>
+      <read_write_password>definintely also NOT a password</read_write_password>
+      <http_downloads_enabled>true</http_downloads_enabled>
+      <http_url>https://samira.local:80/jamfshare/</http_url>
+      <context>jamfshare</context>
+      <protocol>https</protocol>
+      <port>80</port>
+      <no_authentication_required>false</no_authentication_required>
+      <username_password_required>true</username_password_required>
+      <http_username>jamfread</http_username>
+      <http_password>definintely NOT a password</http_password>
+    </distribution_point>
+  ENDXML
+  JSS.api.post_rsrc 'distributionpoints/id/0', jshare_dp_xml
+end #unless
 
 # make sure we have our desired network segments
+
 JSS::NetworkSegment.delete JSS::NetworkSegment.all_ids
 
 ns_min = JSS::NetworkSegment.make(
@@ -173,5 +238,6 @@ ns_vpn = JSS::NetworkSegment.make(
   distribution_point: 'New York Share'
 ) ;0
 ns_vpn.save
+
 
 ```
