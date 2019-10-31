@@ -1,12 +1,11 @@
 ```ruby
 
-# This file is for chris to prep the JSS at 'tryitout.jamfcloud.com'
+# This file is for chris to prep the Jamf Pro server at 'tryitout.jamfcloud.com'
 # before the lab session.
 
 # He'll be pasting these lines into an irb session, although it could be made to run as a script
 
-# Its a good example of a one-off task that he regularly does in irb
-# usin ruby-jss.
+# Its a good example of a one-off task that he regularly does in irb using ruby-jss.
 
 require 'ruby-jss'
 require 'pp'
@@ -31,31 +30,20 @@ if reportable_count.zero?
   end
 end
 
-
-# make sure our computer ext attr is what we want
+# delete the computer EA
 ea_name = 'JNUC-2019-LabUser'
 ea_id = JSS::ComputerExtensionAttribute.valid_id ea_name, :refresh
-
-# examine it to make sure it is what we want
-# - input type: Text Field
-# - Data type: String
-# - desc: 'The name of the lab attendee who created this computer'
-pp JSS::ComputerExtensionAttribute.fetch id: ea_id ;0
-
-# if not, delete and recreate it
 JSS::ComputerExtensionAttribute.delete ea_id if ea_id
+
 JSS.api.flushcache
 sleep 60 # let the JSS catch up
-ea = nil
+
+# recreate the computer EA
 ea = JSS::ComputerExtensionAttribute.make name: ea_name
 ea.data_type = 'String'
 ea.description = 'The name of the lab attendee who created this computer'
 ea.input_type = 'Text Field'
 ea.save
-
-###############
-
-# Clean up any items made in testing
 
 # remove the Computer Group created during the lab
 grp_name = 'my-awesome-computer-group'
@@ -134,6 +122,9 @@ mgrp_id = JSS::MobileDeviceGroup.valid_id 'ChrissVIP-Devices', :refresh
 JSS::MobileDeviceGroup.delete mgrp_id if mgrp_id
 
 # make sure we have our desired dist points
+# JSS::DistributionPoint objects are read-only, so we can
+# just use raw XML and JSS.api.post_rsrc
+
 unless JSS::DistributionPoint.all_names.include? 'New York Share'
   nyshare_dp_xml = <<~ENDXML
     <?xml version="1.0" encoding="UTF-8"?>
@@ -199,7 +190,6 @@ unless JSS::DistributionPoint.all_names.include? 'jamfshare'
 end #unless
 
 # make sure we have our desired network segments
-
 JSS::NetworkSegment.delete JSS::NetworkSegment.all_ids
 
 ns_min = JSS::NetworkSegment.make(
