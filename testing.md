@@ -1,15 +1,6 @@
-<style
-type="text/css">
-h1 {color:red;}
-p {color:blue;}
-</style>
-# HEADING
-Hi there 
+<!-- an HTML comment -->
+# HEADING 
 
-<style
-  type="text/css">
-h1 {color:red;}
-
-p {color:blue;}
-</style>
-okay
+<pre style="{color:red}">
+Hi there
+</pre>
