@@ -9,7 +9,6 @@
 ----
 tl;dr
 ```
-xcode-select --install
 sudo gem install ruby-jss --bindir /usr/local/bin
 ```
 or if you already have ruby-jss installed:
