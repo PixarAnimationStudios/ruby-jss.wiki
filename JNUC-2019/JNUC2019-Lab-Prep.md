@@ -21,7 +21,6 @@ sudo gem update ruby-jss --bindir /usr/local/bin
 If you plan on attending the lab, please do the following before you arrive. Doing so will allow more time for learning about ruby-jss itself.
 
 - [Introduce yourself to ruby](#introduce-yourself-to-ruby)
-- [Install the XCode command-line tools](#install-the-xcode-command-line-tools)
 - [Install ruby-jss](#install-ruby-jss)
 
 
@@ -43,23 +42,6 @@ That presentation was an introduction to the ruby language, while this lab is mo
 
 You're also welcome to join the [#ruby channel in the worldwide MacAdmins Slack Workspace](https://macadmins.slack.com/messages/C067VRKMY) where
 you can ask questions and learn more about ruby from those who use it.
-
-### Install the XCode command-line tools
-(macOS only)
-
-While there's no need for XCode itself, if you don't already have them installed, you'll need to install the XCode command-line tools on your Mac.
-
-To do so, run
-
-```
-xcode-select --install
-```
-
-in a terminal window. You'll be prompted in the GUI to install the latest version from the Apple Developer site.
-
-This is needed because one of the libraries used by ruby-jss has to be compiled.
-
-If you're installing ruby-jss on some other platform, just be sure a c compiler is installed first. (YMMV)
 
 ### Install or update ruby-jss
 
