@@ -16,6 +16,7 @@ Please feel free to contribute! Just add a page, then link to it from one of the
 For full documentation, auto-generated from the source code, see [RubyDoc.info](http://www.rubydoc.info/gems/ruby-jss)
 
 ### More Info
-For more info and live chat, check out the
-[#jamf-api](https://macadmins.slack.com/messages/C0EP2SNJX/) and
-[#ruby](https://macadmins.slack.com/messages/C067VRKMY/) channels in the MacAdmins Slack workspace.
+For more info and live chat, check out these channels in the MacAdmins Slack workspace:
+- [#ruby-jss](https://macadmins.slack.com/archives/C03C7F563MK)
+- [#jamf-api](https://macadmins.slack.com/messages/C0EP2SNJX/)
+- [#ruby](https://macadmins.slack.com/messages/C067VRKMY/) 
