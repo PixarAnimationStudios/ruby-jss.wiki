@@ -2,6 +2,10 @@
 
 ## Welcome to ruby-jss
 
+[TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-B-TOC)
+
+----
+
 ```
 NOTE: 
   While there are two APIs, 'Classic' and 'Jamf Pro', ruby-jss takes care of most of 
@@ -79,4 +83,6 @@ Ruby's syntax may be a bit different from Bash, but it isn't hard to learn, espe
 
 Not only will it be easier to write programs to automate repeated tasks, you can also use ruby-jss with Interactive Ruby, a.k.a. `irb` to act as a sort of live 'shell' to your Jamf Pro server. This allows you to easily perform all sorts of one-off tasks using the API in real-time.
 
-[Next](2023-demo-B-TOC)
+---
+[TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-B-TOC)
+

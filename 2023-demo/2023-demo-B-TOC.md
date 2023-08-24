@@ -3,6 +3,10 @@
 
 ##  The Demo
 
+[Previous](2023-demo-A-Overview) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-C-Connecting)
+
+--- 
+
 In the following demo I'll be doing just that! 
 
 I'll use `irb` and ruby-jss in a Terminal session to connect to a live Jamf Pro server and do things in realtime.
@@ -35,4 +39,5 @@ More advanced stuff I won't cover in the demo, but may be mentioned:
 * Security considerations
 * Server Clustering
 
+---
 [Previous](2023-demo-A-Overview) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-C-Connecting)
