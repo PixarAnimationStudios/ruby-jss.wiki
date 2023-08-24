@@ -1,13 +1,12 @@
-# Hands On, Real-time Classic API Using ruby-jss
-[(Home)](JNUC-2019)
+# Hands On, Real-time Jamf APIs Using ruby-jss
 
-## Lab Session Contents - 9 - Deleting Things
+## Deleting Things
 
-[Previous](JNUC2019-Lab-Session-I-Changing-EAs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-K-Scripts)
+[Previous](I-Changing-EAs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](K-Scripts)
 
 ----
 
-- Let's now delete the 5 computers we created for the lab
+- Let's now delete the 5 computers we created for the demo
 
 - There are two ways to delete API objects in ruby-jss
 
@@ -25,7 +24,7 @@ comp_to_check.delete
 - This is faster if you haven't fetched, because fetching an object can be slow
 
 ```ruby
-JSS::Computer.delete my_grp.member_ids
+Jamf::Computer.delete my_grp.member_ids
 # => [568]
 ```
 
@@ -33,6 +32,13 @@ JSS::Computer.delete my_grp.member_ids
 
 - In this case, that's the id of the individual one we deleted above
 
-----
+- To confirm they are gone, look for them by name again, and we should get an empty array
 
-[Previous](JNUC2019-Lab-Session-I-Changing-EAs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-K-Scripts)
+```ruby
+pp Jamf::Computer.all_names(:refresh).select { |name| name.start_with? comp_base_name } ;0
+# []
+# => 0
+```
+
+----
+[Previous](I-Changing-EAs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](K-Scripts)

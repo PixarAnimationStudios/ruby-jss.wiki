@@ -1,17 +1,11 @@
-# Hands On, Real-time Classic API Using ruby-jss
-[(Home)](JNUC-2019)
+# Hands On, Real-time Jamf APIs Using ruby-jss
 
-## Lab Session Contents - 11 - Documentation and Resources
+## Documentation and Resources
 
-[Previous](JNUC2019-Lab-Session-K-Scripts) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-M-Advanced)
-
-----
-
-- Back to the slides!
+[Previous](K-Scripts) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](M-Advanced)
 
 ----
 
-### Slide 5: Documentation and Resources
 
 #### ruby-jss Documentation
 
@@ -19,9 +13,7 @@
 
 - This shows all classes and modules, and their methods and constants
 
-
 - If there's time, we'll take a look at it now
-  - Switch to browser
 
 #### Other Resources
 

@@ -1,8 +1,6 @@
-# Hands On, Real-time Classic API Using ruby-jss
-## Jamf Nation User Conference 2019, Hyatt Regency Minneapolis
-**[Interactive Lab](images/InteractiveLab.png), Thursday, Nov. 14, 10:15am, Regency Room**
+# Hands On, Real-time Jamf APIs Using ruby-jss
 
-[(Home)](JNUC-2019)
+## Documentation and Resources
 
 ## Online info about ruby-jss, and Ruby programming.
 
@@ -24,8 +22,9 @@ Here are some online places where ruby-jss has a presence:
 
 #### Human Contact
 - MacAdmins Slack channels monitored by folks familiar with ruby-jss:
-  - [#jamf-api](https://macadmins.slack.com/messages/C0EP2SNJX/): General Jamf API discussion
-  - [#ruby](https://macadmins.slack.com/messages/C067VRKMY/): For disussing the ruby language
+  - [#ruby-jss](https://macadmins.slack.com/archives/C03C7F563MK): A channel just for ruby-jss
+  - [#jamf-api](https://macadmins.slack.com/archives/C0EP2SNJX/): General Jamf API discussion
+  - [#ruby](https://macadmins.slack.com/archives/C067VRKMY/): For disussing the ruby language
 - [Email the developers](mailto:ruby-jss@pixar.com)
 
 ### The Ruby Language
@@ -45,9 +44,9 @@ Here are a few to get you started:
 #### References & Manuals
 
 * Official References (these links for Ruby v2.3.0, but pages are available for other versions)
-  - [Core Classes and Modules](https://ruby-doc.org/core-2.3.0/)
+  - [Core Classes and Modules](https://ruby-doc.org/core-2.7.0/)
     - These are built-in to ruby, like `String` & `Array`
-  - [Standard Library](https://ruby-doc.org/stdlib-2.3.0/)
+  - [Standard Library](https://ruby-doc.org/stdlib-2.7.0/)
     - These are distributed with ruby, but need to be loaded with `require`
 * [RubyDoc.info](https://www.rubydoc.info)
   - This site hosts auto-generated documentation for the Ruby core, stdlib and thousands of Gems

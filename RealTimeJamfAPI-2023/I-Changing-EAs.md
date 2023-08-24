@@ -1,9 +1,8 @@
-# Hands On, Real-time Classic API Using ruby-jss
-[(Home)](JNUC-2019)
+# Hands On, Real-time Jamf APIs Using ruby-jss
 
-## Lab Session Contents - 8 - Changing an Extention Attribute for the Computers in a Group
+## Changing an Extention Attribute for the Computers in a Group
 
-[Previous](JNUC2019-Lab-Session-H-Adding-to-Groups) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-J-Deleting-Things)
+[Previous](H-Adding-to-Groups) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](J-Deleting-Things)
 
 ----
 
@@ -19,22 +18,22 @@
   - put its name into a variable:
 
 ```ruby
-ea_name = 'JNUC-2019-LabUser'
-# => "JNUC-2019-LabUser"
+ea_name = 'ruby-jss-demo'
+# => "ruby-jss-demo"
 ```
 
-- Now put your desired value into a variable also, use any text you'd like
+- Now put our desired value into a variable also
 
 ```ruby
-ea_value = 'Jeaux Bleaux'
-# => "Jeaux Bleaux"
+ea_value = 'This computer is awesome'
+# => 'This computer is awesome'
 ```
 
 - Now we loop through the group members using `each` on the array of `member_ids` from the group:
 
 ```ruby
 my_grp.member_ids.each do |comp_id|
-  computer = JSS::Computer.fetch id: comp_id
+  computer = Jamf::Computer.fetch id: comp_id
 
   orig_val = computer.ext_attrs[ea_name]
 
@@ -43,23 +42,19 @@ my_grp.member_ids.each do |comp_id|
   computer.save
 
   puts "Changed EA '#{ea_name}' from '#{orig_val}' to '#{ea_value}' for computer '#{computer.name}' "
-
-  sleep (rand + 1)
 end
 # [ lines of output]
 # => [ array of member ids, from 'each' ]
 ```
 
-- In the loop, we fetch the JSS::Computer object by its id
-
+- In the loop, we fetch the Jamf::Computer object by its id
 
 - We store the original value of the EA in a variable, for reporting
-  - JSS::Computer objects have a method `ext_attrs` that returns a hash of EA names (hash keys) to EA values (hash values)
+  - Jamf::Computer objects have a method `ext_attrs` that returns a hash of EA names (hash keys) to EA values (hash values)
   - For us, the original EA value will be blank, since we just created these computer records
 
-
 - We then set the EA to the desired value
-  -  JSS::Computer objects have a method `set_ext_attr` that takes two parameters, the EA name, and the new value
+  -  Jamf::Computer objects have a method `set_ext_attr` that takes two parameters, the EA name, and the new value
 
 - Save our changes for this computer
 
@@ -68,13 +63,13 @@ end
 - To check our work, re-fetch one of the computers, and look at the value
 
 ```ruby
-comp_to_check = JSS::Computer.fetch id: my_grp.member_ids.sample ;0
+comp_to_check = Jamf::Computer.fetch id: my_grp.member_ids.sample ;0
 # => 0
 
 comp_to_check.ext_attrs[ea_name]
-# => "Jeaux Bleaux"
+# => "This computer is awesome"
 ```
 
 ----
 
-[Previous](JNUC2019-Lab-Session-H-Adding-to-Groups) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](JNUC2019-Lab-Session-A-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](JNUC2019-Lab-Session-J-Deleting-Things)
+[Previous](H-Adding-to-Groups) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](J-Deleting-Things)

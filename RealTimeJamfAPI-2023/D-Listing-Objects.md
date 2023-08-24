@@ -63,7 +63,7 @@ Jamf::ComputerGroup.all.sample
 - To see the whole array, try this
 
 ```ruby
-pp JSS::ComputerGroup.all ;0
+pp Jamf::ComputerGroup.all ;0
 # [ Array of Hashes ]
 # => 0
 ```
@@ -79,7 +79,7 @@ pp JSS::ComputerGroup.all ;0
 - The simplest is the `each` method
 
 ```ruby
-JSS::ComputerGroup.all.each { |grp_data| puts grp_data[:name] } ;0
+Jamf::ComputerGroup.all.each { |grp_data| puts grp_data[:name] } ;0
 # [output of names]
 # => 0
 ```
@@ -102,7 +102,7 @@ JSS::ComputerGroup.all.each { |grp_data| puts grp_data[:name] } ;0
 - Now lets be more selective and print out just the static groups, and their ids
 
 ```ruby
-JSS::ComputerGroup.all.each do |grp_data|
+Jamf::ComputerGroup.all.each do |grp_data|
   next if grp_data[:is_smart]
   puts "Static Group Name: #{grp_data[:name]}, ID:  #{grp_data[:id]}"
 end ;0
@@ -129,7 +129,7 @@ end ;0
 - Let's list the smart groups:
 
 ```ruby
-JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
+Jamf::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 # [lines of output]
 # => 0
 ```
@@ -138,7 +138,7 @@ JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 
 
 - Other classes have other shortcuts that filter it in different ways
-  - For example `JSS::Computer` and `JSS::MobileDevice` have methods like `all_managed`, `all_laptops`, `all_ipads`
+  - For example `Jamf::Computer` and `Jamf::MobileDevice` have methods like `all_managed`, `all_laptops`, `all_ipads`
 
 
 - There are also methods that give you simpler arrays of single values, not entire hashes, like  `all_ids`, and `all_names`
@@ -148,16 +148,16 @@ JSS::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 - Let's have a look:
 
 ```ruby
-pp JSS::MobileDevice.all_supervised ;0
-# [array of hashes]
+pp Jamf::MobileDevice.all_supervised.each { |md| puts md[:serial_number] }  ;0
+# [array of SNs]
 # => 0
 
-pp JSS::DistributionPoint.all_names ;0
-# [array of names]
-# => 0
-
-pp JSS::MobileDevice.all_wifi_mac_addresses ;0
+pp Jamf::MobileDevice.all_wifi_mac_addresses ;0
 # [array of macaddrs]
+# => 0
+
+pp Jamf::DistributionPoint.all_names ;0
+# [array of names]
 # => 0
 ```
 
@@ -170,16 +170,16 @@ pp JSS::MobileDevice.all_wifi_mac_addresses ;0
 - To refresh the cache and re-read the data from the API, just pass in the `:refresh` parameter
 
 
-- Here's the same list we just looked at:
-  - When we run it again, its fast
-  - When we provide :refresh, its slower
+- Here's a list we just looked at:
+  - When we run it again, its fast, because it's using cached data
+  - When we provide :refresh, its slower, because it re-reading the data from the API
 
 ```ruby
-pp JSS::MobileDevice.all_wifi_mac_addresses ;0
+pp Jamf::MobileDevice.all_wifi_mac_addresses ;0
 # [array of macaddrs appears quickly, from cache]
 # => 0
 
-pp JSS::MobileDevice.all_wifi_mac_addresses :refresh ;0
+pp Jamf::MobileDevice.all_wifi_mac_addresses :refresh ;0
 # [array of macaddrs is looked up again and re-cached]
 # => 0
 ```

@@ -8,7 +8,7 @@
 
 ### Jumping into IRB
 
-- Switch to terminal window
+- open terminal window
 - Run `irb`
 
 ```
