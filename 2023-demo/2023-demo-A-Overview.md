@@ -58,8 +58,9 @@ require 'ruby-jss'
 GROUP_NAME = 'myGroupName'
 NEW_COMPUTER_USER = 'jbleaux'
 NEW_COMPUTER_USER_REAL_NAME = 'Jeaux Bleaux'
+API_USER = "api_username"
 
-Jamf.connect server: 'jss.server', user: 'api_username', pw: :prompt
+Jamf.connect "https://#{API_USER}@myjss.server:8443/"
 
 computer_group = JSS::ComputerGroup.fetch name: GROUP_NAME
 
