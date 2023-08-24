@@ -62,10 +62,10 @@ API_USER = "api_username"
 
 Jamf.connect "https://#{API_USER}@myjss.server:8443/"
 
-computer_group = JSS::ComputerGroup.fetch name: GROUP_NAME
+computer_group = Jamf::ComputerGroup.fetch name: GROUP_NAME
 
 computer_group.member_ids.each do |comp_id|
-  computer = JSS::Computer.fetch id: comp_id
+  computer = Jamf::Computer.fetch id: comp_id
   computer.username = NEW_COMPUTER_USER
   computer.real_name = NEW_COMPUTER_USER_REAL_NAME
   computer.save
@@ -75,6 +75,8 @@ end
 Which one would your mother understand more easily?
 
 Not only your mother, which one will _you_ understand more easily in 2 years, when you need to make some changes to the script or adapt it for some other purpose?  Or your co-workers who need to work with it while you're on vacation trekking in the Himalayas?
+
+--- 
 
 When using ruby-jss, you don't have to worry about the details like connection headers, tokens, parsing or formatting XML or JSON, GET vs PUT vs POST, the URL paths for related API items, and so on.
 
