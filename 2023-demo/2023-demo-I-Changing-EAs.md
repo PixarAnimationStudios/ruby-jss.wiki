@@ -2,7 +2,7 @@
 
 ## Changing an Extention Attribute for the Computers in a Group
 
-[Previous](H-Adding-to-Groups) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](J-Deleting-Things)
+[Previous](2023-demo-H-Adding-to-Groups) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-J-Deleting-Things)
 
 ----
 
@@ -72,4 +72,4 @@ comp_to_check.ext_attrs[ea_name]
 
 ----
 
-[Previous](H-Adding-to-Groups) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](J-Deleting-Things)
+[Previous](2023-demo-H-Adding-to-Groups) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-J-Deleting-Things)

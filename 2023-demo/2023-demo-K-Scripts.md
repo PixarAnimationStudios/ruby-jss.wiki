@@ -2,7 +2,7 @@
 
 ## Scripts
 
-[Previous](J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](L-Docs)
+[Previous](2023-demo-J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-L-Docs)
 
 ----
 
@@ -114,4 +114,4 @@ puts 'All Done!'
 
 ----
 
-[Previous](J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](L-Docs)
+[Previous](2023-demo-J-Deleting-Things) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-L-Docs)

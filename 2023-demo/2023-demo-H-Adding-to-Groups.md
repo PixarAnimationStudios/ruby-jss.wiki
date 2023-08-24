@@ -2,7 +2,7 @@
 
 ## Adding to a Group
 
-[Previous](G-Creating-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](I-Changing-EAs)
+[Previous](2023-demo-G-Creating-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-I-Changing-EAs)
 
 ----
 
@@ -36,4 +36,4 @@ my_grp.change_membership add_members: new_comp_ids
 - You will get an error if you try to add something that doesn't exist in the JSS
 
 ----
-[Previous](G-Creating-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](I-Changing-EAs)
+[Previous](2023-demo-G-Creating-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-I-Changing-EAs)

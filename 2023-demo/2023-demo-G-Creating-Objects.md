@@ -2,7 +2,7 @@
 
 ## Creating Objects
 
-[Previous](F-Fetching-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](H-Adding-to-Groups)
+[Previous](2023-demo-F-Fetching-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-H-Adding-to-Groups)
 
 ----
 
@@ -125,4 +125,4 @@ pp Jamf::Computer.all_names(:refresh).select { |name| name.start_with? comp_base
 ```
 
 ----
-[Previous](F-Fetching-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](H-Adding-to-Groups)
+[Previous](2023-demo-F-Fetching-Objects) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-H-Adding-to-Groups)

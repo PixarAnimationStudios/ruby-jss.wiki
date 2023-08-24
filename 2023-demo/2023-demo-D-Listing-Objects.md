@@ -2,7 +2,7 @@
 
 ##  Listing Objects
 
-[Previous](C-Connecting) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](E-Quick-Report)
+[Previous](2023-demo-C-Connecting) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-E-Quick-Report)
 
 ----
 
@@ -186,5 +186,5 @@ pp Jamf::MobileDevice.all_wifi_mac_addresses :refresh ;0
 ----
 
 
-[Previous](C-Connecting) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](E-Quick-Report)
+[Previous](2023-demo-C-Connecting) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-E-Quick-Report)
 

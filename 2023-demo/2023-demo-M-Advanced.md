@@ -3,13 +3,25 @@
 
 ## Advanced ruby-jss
 
-[Previous](L-Docs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) 
+[Previous](2023-demo-L-Docs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-N-Links-and-Resources)
+
 
 ----
 
 - We've only just scratched the surface of using ruby-jss
 
 - Here are some other things it can do, but are beyond this scope of this short demo
+
+#### MDM commands
+
+- Send them to managed hardware
+- Check the current status of a command
+
+#### Jamf Pro API
+
+- Use uniq features of the JPAPI such as
+  - sorted and filterd 'all' lists
+  - paged 'all' lists
 
 #### Scoping
 
@@ -44,4 +56,4 @@
 
 
 ----
-[Previous](L-Docs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) 
+[Previous](2023-demo-L-Docs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-N-Links-and-Resources)

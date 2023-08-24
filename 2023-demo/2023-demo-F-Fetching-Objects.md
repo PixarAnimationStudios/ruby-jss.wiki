@@ -2,7 +2,7 @@
 
 ## Fetching Objects
 
-[Previous](E-Quick-Report) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](G-Creating-Objects)
+[Previous](2023-demo-E-Quick-Report) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-G-Creating-Objects)
 
 ----
 
@@ -51,4 +51,4 @@ end ;0
 
 ----
 
-[Previous](E-Quick-Report) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](G-Creating-Objects)
+[Previous](2023-demo-E-Quick-Report) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-G-Creating-Objects)

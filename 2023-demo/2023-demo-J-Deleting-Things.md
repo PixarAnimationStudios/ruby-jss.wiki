@@ -2,7 +2,7 @@
 
 ## Deleting Things
 
-[Previous](I-Changing-EAs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](K-Scripts)
+[Previous](2023-demo-I-Changing-EAs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-K-Scripts)
 
 ----
 
@@ -41,4 +41,4 @@ pp Jamf::Computer.all_names(:refresh).select { |name| name.start_with? comp_base
 ```
 
 ----
-[Previous](I-Changing-EAs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](K-Scripts)
+[Previous](2023-demo-I-Changing-EAs) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-K-Scripts)

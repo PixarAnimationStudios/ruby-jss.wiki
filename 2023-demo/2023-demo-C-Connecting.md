@@ -2,7 +2,7 @@
 
 ## IRB and Connecting to the JSS
 
-[Previous](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](D-Listing-Objects)
+[Previous](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-D-Listing-Objects)
 
 ----
 
@@ -18,7 +18,7 @@ irb(main):001:0>
 
 #### A little about irb
 
-- 'irb' stands for interactive ruby, a real-time ruby interpreter
+- 'irb' stands for 'interactive ruby', a real-time ruby interpreter
   - You can type ruby code into it - just like you type bash code into a shell
 
 
@@ -80,5 +80,5 @@ Connection objects in ruby-jss automatically deal with getting a bearer token an
 
 ----
 
-[Previous](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](D-Listing-Objects)
+[Previous](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [Next](2023-demo-D-Listing-Objects)
 
