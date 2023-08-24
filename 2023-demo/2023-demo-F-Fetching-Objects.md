@@ -17,6 +17,8 @@ pp Jamf::NetworkSegment.all ;0
 # => 0
 ```
 
+---
+
 #### Fetching all network segments
 
 - For any other info about a network segment, we must fetch the full object from the API and look at it

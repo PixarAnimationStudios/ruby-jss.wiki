@@ -60,6 +60,7 @@ Jamf::ComputerGroup.all.sample
   - names are strings
   - is_smart is boolean true or false
 
+---
 - To see the whole array, try this
 
 ```ruby
@@ -68,10 +69,10 @@ pp Jamf::ComputerGroup.all ;0
 # => 0
 ```
 
-- The `pp` at the beginning and the `;0` at the end make it easier to read in irb.
+- The `pp` (prettyprint) at the beginning and the `;0` at the end make it easier to read in irb.
   - In a script, you wouldn't use them
 
-
+---
 - Almost always when you have an array, you'll want to loop through it and do something with the items in it
 
 - While ruby has 'for loops' like most languages, it has easier ways to loop through arrays
@@ -99,6 +100,8 @@ Jamf::ComputerGroup.all.each { |grp_data| puts grp_data[:name] } ;0
 
 - `puts` is the same as `echo` in bash, it prints something to standard output followed by a newline character
 
+---
+
 - Now lets be more selective and print out just the static groups, and their ids
 
 ```ruby
@@ -123,6 +126,7 @@ end ;0
     - This happens when the string is double-quoted
     - The embedded value is inside `#{}`
 
+---
 
 - While that's a totally valid way to do that, ruby-jss has some built-in shortcuts
 
@@ -144,7 +148,7 @@ Jamf::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 - There are also methods that give you simpler arrays of single values, not entire hashes, like  `all_ids`, and `all_names`
   - Some classes have others, e.g. `all_serial_numbers`, `all_mac_addresses` and so on
 
-
+---
 - Let's have a look:
 
 ```ruby

@@ -17,7 +17,7 @@ Jamf Pro's REST API provides programmatic access to much of what's available in 
 
 While the API's existence is a boon for automating Jamf Pro-related tasks, using it via bash scripts can be unwieldy, hard to grasp, and difficult to troubleshoot and maintain.
 
-ruby-jss is a framework or 'SDK' for the working with the API in the ruby programming language. It makes working with the API much simpler and faster.
+ruby-jss is a framework or 'SDK' for the working with the API in the ruby programming language. It makes using the API much simpler, faster, and more fun.
 
 Take, for example, the task of changing the assigned user for all computers in a smart group
 

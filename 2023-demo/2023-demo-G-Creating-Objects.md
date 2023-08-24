@@ -48,6 +48,7 @@ my_grp_id = my_grp.save
 
 - Whenever you use `save` on a ruby-jss object, the return value is the id number of the thing you created or updated.
 
+---
 
 #### Creating Five Computers
 

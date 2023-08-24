@@ -19,6 +19,8 @@
 
 - Let's extract that data now
 
+---
+
 - First we need a list of all the managed laptops:
 
 ```ruby
@@ -53,6 +55,7 @@ pp mgd_laptops.sample ;0
 mgd_laptops.size
 # => 85
 ```
+---
 
 - But we really want an array of usernames, not an array of hashes, so:
 
@@ -77,6 +80,8 @@ pp mgd_laptop_users ;0
 # => 0
 ```
 
+---
+
 - Now its time to get our list of iPads, we need all the ones that are managed and supervised
 
 ```ruby
@@ -87,6 +92,8 @@ mgd_supd_ipads = Jamf::MobileDevice.all_ipads.select { |ipad| ipad[:managed] && 
 - We use `select` again, on the array of `all_ipads` to get the hashes for those that are both managed and supervised
 
 - We save the new array in the variable `mgd_supd_ipads`
+
+---
 
 - Now that we've gathered the data we need, we can print our report:
 

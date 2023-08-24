@@ -55,8 +55,9 @@ require 'pp'
 - In this demo, lots of ruby commands I'll paste into irb will end with `;0`
   - This makes the irb responses even easier to read - the return value of the line of code is just `0`
   - When writing scripts there's no need to do it
+---
 
-#### Connecting to the Classic API
+#### Connecting to the API
 
 ```ruby
 Jamf.connect 'https://user@myjamfserver.jamfcloud.com/'
