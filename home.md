@@ -12,6 +12,9 @@ Please feel free to contribute! Just add a page, then link to it from one of the
 
 * [JNUC 2019 Interactive Lab](JNUC-2019) - Info and links for lab participants
 
+* [A live demo you can follow along with](2023-demo-A-Overview) - This is an updated, demo-version of the 2019 JNUC lab.
+
+
 ### Official Documentation
 For full documentation, auto-generated from the source code, see [RubyDoc.info](http://www.rubydoc.info/gems/ruby-jss)
 
