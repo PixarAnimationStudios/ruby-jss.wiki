@@ -37,8 +37,10 @@ mgd_laptops = Jamf::Computer.all_laptops.select { |macinfo| macinfo[:managed] } 
 
 - But we only want the managed ones, so we use another iterator method `select` to filter the list
   - Like `each`,  `select` loops thru and passes each item of the array into a block of code
-  - `select` remembers the ones where the block evaluated to `true`
-  - Our code block just looks at the `:managed` value in each hash, which contains `true` or `false`
+  - `select` remembers the ones where the block evaluates 'truthy'
+    - the value of the block is the value returned by its last line, or the value returned by `next` or `break` if you use them.
+    - when evaluating boolean values, only `false` and `nil` are 'falsey', everything else is 'truthy', including 0 and the empty-string.
+  - Our code block just looks at the `:managed` value in each hash, which contains boolean `true` or `false`
   - `select` then returns a new array, with only the hashes that were true
 
 
@@ -49,7 +51,7 @@ mgd_laptops = Jamf::Computer.all_laptops.select { |macinfo| macinfo[:managed] } 
 
 ```ruby
 pp mgd_laptops.sample ;0
-# [array of hashes]
+# [Hash of device info]
 # =>0
 
 mgd_laptops.size
@@ -66,7 +68,8 @@ mgd_laptop_users = mgd_laptops.map { |macinfo| macinfo[:username] }.uniq  ;0
 
 - Here we're using yet another iterator, `map`
   - This loops thru the `mgd_laptops` array, building a new array with values calculated in the code block
-    - Each item in the new array is 'mapped' to the corresponding item in the original array
+    - The value of the block is the value used in the new array
+    - The arrays are in the same order: each item in the new array is 'mapped' to the corresponding item in the original array
   - The `map` method returns the new array
   - Our code block is just extracting the :username value from each hash
 

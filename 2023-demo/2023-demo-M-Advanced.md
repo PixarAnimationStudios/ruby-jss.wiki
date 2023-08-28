@@ -25,7 +25,9 @@
 
 #### Scoping
 
-- Every object that uses scoping treats it the same way in ruby-jss
+- Every object that uses scoping treats it the same way(*) in ruby-jss
+  - (*) as much as possible - there are a few bugs in the classic API regarding scopes;
+    ruby-jss works around them as much as possible.
 
 - Targets, Limitations, and Exclusions can be edited as needed via a `Scope` object
 
@@ -37,7 +39,7 @@
 
 - We've been using the 'default' connection in ruby-jss, which is good for lots of things
 
-- If needed, you can create connection objectss stored in variables, and work with them simultaneously
+- If needed, you can create independent, multiple connection objects stored in variables, and work with them simultaneously
   - to different servers, or different accounts on the same server
 
 #### Server Clustering
@@ -48,9 +50,9 @@
 
 #### Contribute!
 
-- ruby-jss is open-source software, and it doesn't implement the entire  API
+- ruby-jss is open-source software, and it doesn't implement the entire API
 
-- If you enjoy coding in ruby and would like to help expand ruby-jss, please do,  I'm happy to help
+- If you enjoy coding in ruby and would like to help expand ruby-jss, please do, I'm happy to help
 
 #### Thank You!
 
