@@ -65,5 +65,7 @@ Gems are packages of ruby code, usually libraries, that can be installed and loa
 Gems can be installed and maintained locally using the `gem` package manager in a Terminal.
 
 Almost all open-source ruby gems are hosted on [rubygems.org](https://rubygems.org) and that is the default source used by the `gem` command. It also has a searchable web interface to the thousands of hosted gems, as well as documentation about the `gem` command and creating gems yourself.
+
 ---
+
 [Previous](2023-demo-M-Advanced) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; [TOC](2023-demo-B-TOC) 

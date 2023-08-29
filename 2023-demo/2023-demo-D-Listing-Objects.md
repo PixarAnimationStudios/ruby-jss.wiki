@@ -152,7 +152,7 @@ Jamf::ComputerGroup.all_smart.each { |grp_data| puts grp_data[:name] } ;0
 - Let's have a look:
 
 ```ruby
-pp Jamf::MobileDevice.all_supervised.each { |md| puts md[:serial_number] }  ;0
+Jamf::MobileDevice.all_supervised.each { |md| puts md[:serial_number] } ;0
 # [array of SNs]
 # => 0
 
@@ -179,11 +179,11 @@ pp Jamf::DistributionPoint.all_names ;0
   - When we provide :refresh, its slower, because it re-reading the data from the API
 
 ```ruby
-pp Jamf::MobileDevice.all_wifi_mac_addresses ;0
+pp Jamf::MobileDevice.all_wifi_mac_addresses  ;0
 # [array of macaddrs appears quickly, from cache]
 # => 0
 
-pp Jamf::MobileDevice.all_wifi_mac_addresses :refresh ;0
+pp Jamf::MobileDevice.all_wifi_mac_addresses :refresh  ;0
 # [array of macaddrs is looked up again and re-cached]
 # => 0
 ```
