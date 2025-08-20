@@ -42,7 +42,7 @@ my_grp.member_ids.each do |comp_id|
   computer.save
 
   puts "Changed EA '#{ea_name}' from '#{orig_val}' to '#{ea_value}' for computer '#{computer.name}' "
-end
+end ;0
 # [ lines of output]
 # => [ array of member ids, from 'each' ]
 ```
