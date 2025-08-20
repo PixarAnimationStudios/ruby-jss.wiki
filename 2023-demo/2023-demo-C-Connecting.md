@@ -27,7 +27,7 @@ irb(main):001:0>
 
 - For clarity & easier copy-pasting, in this document:
   - The irb examples will use no prompt
-  - Example output will start with a `#`, so `irb` will ignore it if you play with this on our own and paste it in
+  - Example output will start with a `#`, so `irb` will ignore it if you play with this on your own and paste it in
 
 #### Require ruby-jss
 
@@ -40,7 +40,7 @@ require 'ruby-jss'
 
 - Don't worry if you ever `require` returns `false`, it just means the thing has already been required
 
-- Ruby is now aware of a module called `Jamf` which contains all of the ruby-jss
+- Ruby is now aware of a module called `Jamf` which contains all of the ruby-jss code
   - Note that `JSS` is a synonym for the `Jamf` module, you can use them interchangably. A lot of older code uses JSS.
 
 - While we're requiring, lets do this:
